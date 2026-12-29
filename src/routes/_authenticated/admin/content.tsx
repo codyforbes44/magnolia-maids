@@ -47,10 +47,12 @@ function ContentPage() {
   }
 
   type Json = string | number | boolean | null | { [k: string]: Json } | Json[];
+  type NonNullJson = Exclude<Json, null>;
 
-  function parse(raw: string): Json {
+  function parse(raw: string): NonNullJson {
     try {
-      return JSON.parse(raw) as Json;
+      const parsed = JSON.parse(raw) as Json;
+      return parsed === null ? raw : parsed;
     } catch {
       return raw;
     }

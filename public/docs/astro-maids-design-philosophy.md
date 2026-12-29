@@ -18,5 +18,5 @@ Gloock (headlines), Outfit / Instrument Sans (body and labels).
 (214) 978-6445 · astromaids.com · hello@astromaids.com. QR codes open https://astromaids.com/quote.
 
 ## Messaging
-Grand opening December 1, 2026 · 12+ North Dallas communities served · 15% off for life for our first 100 founding clients.
+Grand opening February 1, 2027 · 12+ North Dallas communities served · 15% off for life for our first 100 founding clients.
 Collateral pricing (biweekly, 2 bed / 2 bath): Fresh $122 · Bright $166 · Deep $280.

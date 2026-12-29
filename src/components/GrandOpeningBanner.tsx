@@ -20,7 +20,7 @@ export function GrandOpeningBanner() {
   const hours = Math.floor((ms % 86_400_000) / 3_600_000);
   return (
     <div className="bg-primary text-primary-foreground text-center text-xs sm:text-sm px-3 py-2">
-      <span className="font-semibold">Grand opening December 1, 2026</span>
+      <span className="font-semibold">Grand opening February 1, 2027</span>
       {now !== null && <span className="opacity-90"> · {days}d {hours}h to go</span>}
       <span className="opacity-90"> · First 100 clients get 15% off for life</span>
       {left !== null && left > 0 && <span className="opacity-90"> · {left} founder spots left</span>}

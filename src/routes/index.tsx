@@ -136,7 +136,7 @@ function Index() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
               </span>
-              <span className="truncate">Opening Dec 1, 2026 · Now booking</span>
+              <span className="truncate">Opening Feb 1, 2027 · Now booking</span>
             </span>
           </div>
 
@@ -203,7 +203,7 @@ function Index() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
               </span>
-              Grand opening December 1, 2026 · Now booking North Dallas, the Park Cities &amp; Collin County
+              Grand opening February 1, 2027 · Now booking North Dallas, the Park Cities &amp; Collin County
             </span>
             <p className="mt-4 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold leading-[1.08]">
               House Cleaning in{" "}
@@ -229,7 +229,7 @@ function Index() {
                 ))}
               </div>
               <div>
-                <div className="font-bold text-foreground">Grand opening Dec 1 · First 100 clients save 15% for life</div>
+                <div className="font-bold text-foreground">Grand opening Feb 1 · First 100 clients save 15% for life</div>
                 <div className="text-xs">Locally owned in Dallas · Mon–Fri 8:00 AM–5:00 PM CST</div>
               </div>
             </div>
@@ -243,7 +243,7 @@ function Index() {
             <div className="absolute -top-4 right-3 sm:right-6 bg-card rounded-2xl shadow-xl border border-border px-3 py-2 sm:px-4 sm:py-3 rotate-3 min-w-[150px] sm:min-w-[170px]">
               <div className="text-[11px] sm:text-xs text-muted-foreground flex items-center gap-1"><Clock className="h-3 w-3" /> This week in Dallas</div>
               <div className="font-display text-sm sm:text-base font-bold">Grand opening</div>
-              <div className="text-[11px] text-muted-foreground">Booking from Dec 1, 2026</div>
+              <div className="text-[11px] text-muted-foreground">Booking from Feb 1, 2027</div>
             </div>
             <div className="absolute bottom-6 right-4 bg-card rounded-2xl shadow-xl border border-border px-4 py-3 -rotate-2">
             <div className="text-xs text-muted-foreground">Biweekly founder · 2bd/2ba</div>

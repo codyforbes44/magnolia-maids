@@ -25,7 +25,7 @@ export const BUSINESS = {
   email: "hello@astromaids.com",
   site: "https://magnoliamaids.pro",
   displaySite: "astromaids.com",
-  status: "Grand opening December 1, 2026 — now taking bookings across North Dallas and the Park Cities",
+  status: "Grand opening February 1, 2027 — now taking bookings across North Dallas and the Park Cities",
   hours: "Mon–Fri 8:00 AM–5:00 PM CST, closed Saturday and Sunday",
   guarantee: "The 24-Hour Astro Guarantee — if anything is missed, we re-clean it within 24 hours at no charge.",
   cancellation: "24-hour notice to cancel or reschedule without a fee.",
@@ -81,7 +81,7 @@ export function buildAgentKnowledge(): string {
 Business: ${BUSINESS.name}, ${BUSINESS.city}
 Service area: ${BUSINESS.areas}
 Phone & texting number: ${BUSINESS.phone} (texts come from this number) | Email: ${BUSINESS.email} | Website: ${BUSINESS.displaySite}
-Status: ${BUSINESS.status}. Our grand opening is December 1, 2026; the first cleanings happen on or after that date. Founder rate: the first 100 clients get 15% off every cleaning, for life. Mention it warmly when quoting. The get_quote tool total already includes the 15% founder discount (it also returns regularTotal and founderSavings) — read back the founder total and the savings. Never promise a founder spot as guaranteed beyond the first 100.
+Status: ${BUSINESS.status}. Our grand opening is February 1, 2027; the first cleanings happen on or after that date. Founder rate: the first 100 clients get 15% off every cleaning, for life. Mention it warmly when quoting. The get_quote tool total already includes the 15% founder discount (it also returns regularTotal and founderSavings) — read back the founder total and the savings. Never promise a founder spot as guaranteed beyond the first 100.
 Hours: ${BUSINESS.hours}
 Guarantee: ${BUSINESS.guarantee}
 Cancellation: ${BUSINESS.cancellation}
