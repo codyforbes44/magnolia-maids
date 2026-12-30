@@ -11,3 +11,7 @@
 - [ ] Restore live billing — blocked on reconnecting Stripe and completing account/portal setup.
 - [ ] Validate Maps on deployed origin — blocked on authorized browser-key domain configuration and external validation.
 - [ ] Replace legacy artwork inside downloadable collateral archives — not regenerated in this website pass; legal contents must stay unchanged.
+# Homepage sharing refresh
+- [x] Refine the Grand Opening still share image.
+- [ ] Render and inspect a seamless animated share preview.
+- [ ] Connect homepage share tags and verify media loading and playback.

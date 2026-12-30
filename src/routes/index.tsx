@@ -1,4 +1,5 @@
 import { headlinePrice, HEADLINE_TERMS } from "@/lib/public-pricing";
+import homeShareImage from "@/assets/astro-maids-home-launch.jpg.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { localBusinessSchema, SITE_URL } from "@/lib/structured-data";
@@ -33,8 +34,14 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Dallas Home Cleaning — North Dallas House Cleaners | Astro Maids" },
       { property: "og:description", content: "Refined, eco-conscious home cleaning for North Dallas and the Park Cities. Flat rates, recurring-plan savings, and a 24-hour guarantee." },
       { property: "og:url", content: "https://astromaids.com/" },
-      { property: "og:image", content: "https://astromaids.com/og-astro-maids-home.jpg" },
-      { name: "twitter:image", content: "https://astromaids.com/og-astro-maids-home.jpg" },
+      { property: "og:image", content: `${SITE_URL}${homeShareImage.url}` },
+      { property: "og:image:secure_url", content: `${SITE_URL}${homeShareImage.url}` },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Astro Maids — North Dallas Home Cleaning. Grand Opening February 1, 2027. First 100 clients receive 15% off for life." },
+      { name: "twitter:image", content: `${SITE_URL}${homeShareImage.url}` },
+      { name: "twitter:image:alt", content: "Astro Maids Grand Opening February 1, 2027 — 15% off for life for the first 100 clients." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
