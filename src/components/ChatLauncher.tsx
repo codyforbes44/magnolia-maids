@@ -50,14 +50,14 @@ export function ChatLauncher() {
               <div>
                 <p className="text-sm font-semibold text-brand">Hi, neighbor! 🤍</p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  I’m Maggie — ask me anything about pricing, Airbnb turnovers, or booking your next cleaning!
+                  I’m Maggie — talk with me face to face or type your question about pricing, Airbnb turnovers, or booking!
                 </p>
                 <button
                   onClick={() => setLoaded(true)}
                   onMouseEnter={prefetch}
                   className="mt-2 min-h-11 rounded-full bg-accent px-3 py-1.5 text-xs font-bold text-primary-foreground hover:opacity-90"
                 >
-                  Chat with Maggie
+                  Talk with Maggie
                 </button>
               </div>
             </div>

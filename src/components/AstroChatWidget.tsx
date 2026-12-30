@@ -1,6 +1,8 @@
 import { useConversation, ConversationProvider, useScribe, CommitStrategy } from "@elevenlabs/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {MessageCircle,Mic,MicOff,X,Send,Sparkles,Maximize2,Minimize2,MapPin,Phone} from "lucide-react";
+import {MessageCircle,Mic,MicOff,X,Send,Sparkles,Maximize2,Minimize2,MapPin,Phone,Video,Volume2,VolumeX} from "lucide-react";
+import { useSimliAvatar } from "@/hooks/use-simli-avatar";
+import { MaggieAvatar } from "./MaggieAvatar";
 import { useMaggieImages } from "@/lib/maggie-images";
 import { buildAgentKnowledge, FIRST_MESSAGE_TEXT, FIRST_MESSAGE_VOICE } from "@/agents/knowledge";
 
@@ -46,6 +48,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
   const [input, setInput] = useState("");
   const [mode, setMode] = useState<"idle" | "voice" | "text">("idle");
   const [switching, setSwitching] = useState(false);
+  const [avatarLoading, setAvatarLoading] = useState(false);
   const messagesRef = useRef<ChatMsg[]>([]);
   const [liveHeard, setLiveHeard] = useState("");
   /** Messages typed before the session finished connecting; flushed on connect. */
@@ -54,7 +57,22 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
   const launcherRef = useRef<HTMLButtonElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
 
+  /** True while Maggie's voice is routed through the live avatar. */
+  const avatarLiveRef = useRef(false);
+  const restoreVoiceRef = useRef<() => void>(() => {});
+  const avatar = useSimliAvatar(() => {
+    // Avatar session ended on its own (time limit, network): keep talking by voice.
+    avatarLiveRef.current = false;
+    restoreVoiceRef.current();
+  });
+
   const conversation = useConversation({
+    onAudio: (base64Audio: string) => {
+      if (avatarLiveRef.current) avatar.sendAudio(base64Audio);
+    },
+    onInterruption: () => {
+      if (avatarLiveRef.current) avatar.clear();
+    },
     onConnect: () => {},
     onDisconnect: () => {},
     onMessage: (msg: any) => {
@@ -150,6 +168,8 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
   }, [expanded]);
 
   const closeWidget = () => {
+    // Closing the chat ends a live video conversation so it doesn't keep running unseen.
+    if (avatar.active) void stopVoice();
     setExpanded(false);
     setOpen(false);
     requestAnimationFrame(() => launcherRef.current?.focus());
@@ -179,29 +199,54 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
     }
   }, [conversation]);
 
+  restoreVoiceRef.current = () => {
+    try {
+      void conversation.setVolume({ volume: 1 });
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
   const startVoice = useCallback(async (resume = false) => {
     try {
       await navigator.mediaDevices.getUserMedia({ audio: true });
+      // Face-to-face first; if the avatar can't load, carry on with voice only.
+      setAvatarLoading(true);
+      const withAvatar = await avatar.start();
+      setAvatarLoading(false);
+      avatarLiveRef.current = withAvatar;
       await conversation.startSession({
         agentId: AGENT_ID,
-        connectionType: "webrtc",
+        // The avatar needs Maggie's raw audio, which only the WebSocket link exposes.
+        connectionType: withAvatar ? "websocket" : "webrtc",
         overrides: sessionOverrides(resume ? " " : FIRST_MESSAGE_VOICE),
       } as any);
+      // The avatar plays Maggie's voice in sync with her lips, so silence the direct copy.
+      if (withAvatar) void conversation.setVolume({ volume: 0 });
       setMode("voice");
       if (resume) sendTranscriptContext();
       void startLiveTranscription();
     } catch (e) {
       console.error(e);
+      setAvatarLoading(false);
+      avatarLiveRef.current = false;
+      avatar.stop();
       pushAgent("I need microphone access to chat by voice. You can also type below!");
       setMode("text");
     }
-  }, [conversation, sendTranscriptContext, startLiveTranscription]);
+  }, [conversation, sendTranscriptContext, startLiveTranscription, avatar]);
+
+  const stopAvatar = useCallback(() => {
+    avatarLiveRef.current = false;
+    avatar.stop();
+  }, [avatar]);
 
   const stopVoice = useCallback(async () => {
     stopLiveTranscription();
+    stopAvatar();
     await conversation.endSession();
     setMode("idle");
-  }, [conversation, stopLiveTranscription]);
+  }, [conversation, stopLiveTranscription, stopAvatar]);
 
   const startText = useCallback(async (resume = false) => {
     try {
@@ -230,7 +275,10 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
       setSwitching(true);
       try {
         const wasLive = mode !== "idle";
-        if (mode === "voice") stopLiveTranscription();
+        if (mode === "voice") {
+          stopLiveTranscription();
+          stopAvatar();
+        }
         if (wasLive) {
           try {
             await conversation.endSession();
@@ -244,7 +292,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
         setSwitching(false);
       }
     },
-    [conversation, mode, switching, startVoice, startText, stopLiveTranscription],
+    [conversation, mode, switching, startVoice, startText, stopLiveTranscription, stopAvatar],
   );
 
   const status = conversation.status;
@@ -355,9 +403,10 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={() => void startVoice()}
-              className={`flex items-center justify-center gap-2 rounded-full bg-accent font-bold text-primary-foreground hover:opacity-90 ${big ? "px-4 py-3.5 text-base" : "px-3 py-2.5 text-sm"}`}
+              disabled={avatarLoading}
+              className={`disabled:opacity-70 flex items-center justify-center gap-2 rounded-full bg-accent font-bold text-primary-foreground hover:opacity-90 ${big ? "px-4 py-3.5 text-base" : "px-3 py-2.5 text-sm"}`}
             >
-              <Mic className="h-4 w-4" /> Talk
+              <Video className="h-4 w-4" /> {avatarLoading ? "Connecting…" : "Talk to Maggie"}
             </button>
             <button
               onClick={() => void startText()}
@@ -392,6 +441,16 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
                 <Sparkles className="h-3.5 w-3.5" /> Text
               </button>
             </div>
+            {avatar.active && (
+              <button
+                onClick={avatar.toggleMuted}
+                aria-pressed={avatar.muted}
+                aria-label={avatar.muted ? "Unmute Maggie" : "Mute Maggie"}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200"
+              >
+                {avatar.muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+              </button>
+            )}
             <button
               onClick={() => void stopVoice()}
               className="flex items-center justify-center gap-1.5 rounded-full bg-slate-800 px-3 py-2 text-xs font-bold text-primary-foreground hover:opacity-90"
@@ -419,7 +478,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
         </div>
 
         <p className="mt-2 text-center text-[10px] text-muted-foreground">
-          Maggie, your Astro Maids neighbor · Powered by ElevenLabs · Dallas, TX
+          Maggie is an AI assistant for Astro Maids · Voice by ElevenLabs · Video by Simli
         </p>
       </div>
     </div>
@@ -427,6 +486,10 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
 
   return (
     <>
+      {/* Elements the live avatar session plays into; the visible picture is <MaggieAvatar>. */}
+      <video ref={avatar.videoRef} autoPlay playsInline muted aria-hidden="true" tabIndex={-1} className="pointer-events-none fixed left-0 top-0 h-px w-px opacity-0" />
+      <audio ref={avatar.audioRef} autoPlay aria-hidden="true" />
+
       {/* Proactive nudge bubble */}
       {showNudge && !open && (
         <div className="fixed bottom-24 right-5 z-50 max-w-[260px] animate-in fade-in slide-in-from-bottom-2">
@@ -443,13 +506,13 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
               <div>
                 <p className="text-sm font-semibold text-brand">Hi, neighbor! 🤍</p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  I’m Maggie — ask me anything about pricing, Airbnb turnovers, or booking your next cleaning!
+                  I’m Maggie — talk with me face to face or type your question about pricing, Airbnb turnovers, or booking!
                 </p>
                 <button
                   onClick={openWidget}
                   className="mt-2 rounded-full bg-accent px-3 py-1.5 text-xs font-bold text-primary-foreground hover:opacity-90"
                 >
-                  Chat with Maggie
+                  Talk with Maggie
                 </button>
               </div>
             </div>
@@ -505,6 +568,14 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
               </div>
             </div>
 
+            {avatar.stream && (
+              <div className="relative h-48 shrink-0 bg-brand-navy">
+                <MaggieAvatar stream={avatar.stream} className="h-full w-full object-cover object-top" />
+                <span className="absolute left-2 top-2 rounded-full bg-brand-navy/70 px-2 py-0.5 text-[10px] font-semibold text-primary-foreground backdrop-blur">
+                  AI assistant · live video
+                </span>
+              </div>
+            )}
             {renderMessages(false)}
             {renderControls(false)}
           </div>
@@ -523,14 +594,18 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
         >
           {/* Maggie panel */}
           <div className="relative h-[32vh] w-full shrink-0 overflow-hidden bg-gradient-to-b from-brand-blue/30 to-brand-navy/20 md:h-auto md:w-1/2 md:flex-1">
-            <img
-              src={maggie.portrait}
-              alt="Maggie, your Astro Maids neighbor"
-              width={896}
-              height={1344}
-              decoding="async"
-              className={`h-full w-full object-cover object-[50%_18%] transition-transform duration-700 md:object-[50%_15%] ${isSpeaking ? "scale-[1.03]" : "scale-100"}`}
-            />
+            {avatar.stream ? (
+              <MaggieAvatar stream={avatar.stream} className="h-full w-full object-cover object-top" />
+            ) : (
+              <img
+                src={maggie.portrait}
+                alt="Maggie, your Astro Maids neighbor"
+                width={896}
+                height={1344}
+                decoding="async"
+                className={`h-full w-full object-cover object-[50%_18%] transition-transform duration-700 md:object-[50%_15%] ${isSpeaking ? "scale-[1.03]" : "scale-100"}`}
+              />
+            )}
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/60 to-transparent md:via-brand-navy/30" />
             {isSpeaking && (
               <div className="pointer-events-none absolute inset-0 animate-pulse bg-accent/10" />

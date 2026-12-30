@@ -105,6 +105,7 @@ import { Route as ApiPublicHooksSendLeadFollowupsRouteImport } from './routes/ap
 import { Route as ApiPublicHooksSendRemindersRouteImport } from './routes/api/public/hooks/send-reminders'
 import { Route as ApiPublicHooksSlackRouteImport } from './routes/api/public/hooks/slack'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
+import { Route as ApiPublicSimliSessionTokenRouteImport } from './routes/api/public/simli/session-token'
 import { Route as ApiPublicTwilioInboundRouteImport } from './routes/api/public/twilio/inbound'
 import { Route as ApiPublicTwilioStatusRouteImport } from './routes/api/public/twilio/status'
 import { Route as ApiPublicTwilioVoiceRouteImport } from './routes/api/public/twilio/voice'
@@ -636,6 +637,12 @@ const ApiPublicPaymentsWebhookRoute =
     path: '/api/public/payments/webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicSimliSessionTokenRoute =
+  ApiPublicSimliSessionTokenRouteImport.update({
+    id: '/api/public/simli/session-token',
+    path: '/api/public/simli/session-token',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicTwilioInboundRoute = ApiPublicTwilioInboundRouteImport.update({
   id: '/api/public/twilio/inbound',
   path: '/api/public/twilio/inbound',
@@ -758,6 +765,7 @@ export interface FileRoutesByFullPath {
   '/api/public/hooks/send-reminders': typeof ApiPublicHooksSendRemindersRoute
   '/api/public/hooks/slack': typeof ApiPublicHooksSlackRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/public/simli/session-token': typeof ApiPublicSimliSessionTokenRoute
   '/api/public/twilio/inbound': typeof ApiPublicTwilioInboundRoute
   '/api/public/twilio/status': typeof ApiPublicTwilioStatusRoute
   '/api/public/twilio/voice': typeof ApiPublicTwilioVoiceRoute
@@ -857,6 +865,7 @@ export interface FileRoutesByTo {
   '/api/public/hooks/send-reminders': typeof ApiPublicHooksSendRemindersRoute
   '/api/public/hooks/slack': typeof ApiPublicHooksSlackRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/public/simli/session-token': typeof ApiPublicSimliSessionTokenRoute
   '/api/public/twilio/inbound': typeof ApiPublicTwilioInboundRoute
   '/api/public/twilio/status': typeof ApiPublicTwilioStatusRoute
   '/api/public/twilio/voice': typeof ApiPublicTwilioVoiceRoute
@@ -961,6 +970,7 @@ export interface FileRoutesById {
   '/api/public/hooks/send-reminders': typeof ApiPublicHooksSendRemindersRoute
   '/api/public/hooks/slack': typeof ApiPublicHooksSlackRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/api/public/simli/session-token': typeof ApiPublicSimliSessionTokenRoute
   '/api/public/twilio/inbound': typeof ApiPublicTwilioInboundRoute
   '/api/public/twilio/status': typeof ApiPublicTwilioStatusRoute
   '/api/public/twilio/voice': typeof ApiPublicTwilioVoiceRoute
@@ -1065,6 +1075,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/send-reminders'
     | '/api/public/hooks/slack'
     | '/api/public/payments/webhook'
+    | '/api/public/simli/session-token'
     | '/api/public/twilio/inbound'
     | '/api/public/twilio/status'
     | '/api/public/twilio/voice'
@@ -1164,6 +1175,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/send-reminders'
     | '/api/public/hooks/slack'
     | '/api/public/payments/webhook'
+    | '/api/public/simli/session-token'
     | '/api/public/twilio/inbound'
     | '/api/public/twilio/status'
     | '/api/public/twilio/voice'
@@ -1267,6 +1279,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/send-reminders'
     | '/api/public/hooks/slack'
     | '/api/public/payments/webhook'
+    | '/api/public/simli/session-token'
     | '/api/public/twilio/inbound'
     | '/api/public/twilio/status'
     | '/api/public/twilio/voice'
@@ -1331,6 +1344,7 @@ export interface RootRouteChildren {
   ApiPublicHooksSendRemindersRoute: typeof ApiPublicHooksSendRemindersRoute
   ApiPublicHooksSlackRoute: typeof ApiPublicHooksSlackRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
+  ApiPublicSimliSessionTokenRoute: typeof ApiPublicSimliSessionTokenRoute
   ApiPublicTwilioInboundRoute: typeof ApiPublicTwilioInboundRoute
   ApiPublicTwilioStatusRoute: typeof ApiPublicTwilioStatusRoute
   ApiPublicTwilioVoiceRoute: typeof ApiPublicTwilioVoiceRoute
@@ -2012,6 +2026,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/simli/session-token': {
+      id: '/api/public/simli/session-token'
+      path: '/api/public/simli/session-token'
+      fullPath: '/api/public/simli/session-token'
+      preLoaderRoute: typeof ApiPublicSimliSessionTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/twilio/inbound': {
       id: '/api/public/twilio/inbound'
       path: '/api/public/twilio/inbound'
@@ -2242,6 +2263,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicHooksSendRemindersRoute: ApiPublicHooksSendRemindersRoute,
   ApiPublicHooksSlackRoute: ApiPublicHooksSlackRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
+  ApiPublicSimliSessionTokenRoute: ApiPublicSimliSessionTokenRoute,
   ApiPublicTwilioInboundRoute: ApiPublicTwilioInboundRoute,
   ApiPublicTwilioStatusRoute: ApiPublicTwilioStatusRoute,
   ApiPublicTwilioVoiceRoute: ApiPublicTwilioVoiceRoute,
