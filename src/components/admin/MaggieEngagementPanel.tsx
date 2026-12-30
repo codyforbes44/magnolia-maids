@@ -43,7 +43,7 @@ function Toggle({
   );
 }
 
-/** Master + per-audience switches for Maggie's automatic outreach. */
+/** Master + per-audience switches for Miya's automatic outreach. */
 export function MaggieEngagementPanel() {
   const load = useServerFn(getMaggieEngagement);
   const save = useServerFn(setMaggieEngagement);
@@ -58,7 +58,7 @@ export function MaggieEngagementPanel() {
         setSettings(res.settings as Settings);
         setMessenger(res.messenger);
       })
-      .catch((e) => setError(e instanceof Error ? e.message : "Couldn't load Maggie's settings."));
+      .catch((e) => setError(e instanceof Error ? e.message : "Couldn't load Miya's settings."));
   }, [load]);
 
   async function push(patch: {
@@ -81,8 +81,8 @@ export function MaggieEngagementPanel() {
 
   return (
     <SectionCard
-      title="Maggie engagement"
-      description="Turn Maggie's automatic follow-ups on for everyone, or pick which audiences she works."
+      title="Miya engagement"
+      description="Turn Miya's automatic follow-ups on for everyone, or pick which audiences she works."
     >
       {error && <p className="text-sm text-destructive">{error}</p>}
       {!settings ? (
@@ -90,8 +90,8 @@ export function MaggieEngagementPanel() {
       ) : (
         <div className="divide-y divide-border">
           <Toggle
-            label="Let Maggie engage automatically"
-            hint="Master switch. Off means no automatic emails, texts, or calls from Maggie — you can still engage her on an individual contact."
+            label="Let Miya engage automatically"
+            hint="Master switch. Off means no automatic emails, texts, or calls from Miya — you can still engage her on an individual contact."
             checked={settings.enabled}
             onChange={(enabled) => push({ enabled })}
           />
@@ -106,7 +106,7 @@ export function MaggieEngagementPanel() {
           ))}
           <Toggle
             label="Facebook Messenger auto-reply"
-            hint="Maggie answers new Messenger messages within seconds."
+            hint="Miya answers new Messenger messages within seconds."
             checked={messenger}
             onChange={(v) => push({ messenger: v })}
           />

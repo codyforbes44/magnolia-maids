@@ -19,7 +19,7 @@ export type FollowupContent = {
   html: string;
   /** Short SMS body (<=320 chars) when the channel resolves to text. */
   smsBody: string;
-  /** Why Maggie is calling, plus context, when the channel resolves to call. */
+  /** Why Miya is calling, plus context, when the channel resolves to call. */
   callPurpose: string;
   callContext?: string;
   kind?: string;

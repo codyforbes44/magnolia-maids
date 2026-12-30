@@ -1,7 +1,7 @@
 /**
  * Hourly Facebook refresh. Polls the Page for Lead Ads submissions and
  * Messenger activity that a webhook delivery may have missed, feeds anything
- * new through the same ingest paths (so dedupe still applies), and lets Maggie
+ * new through the same ingest paths (so dedupe still applies), and lets Miya
  * pick up unanswered conversations.
  */
 import { graphGet, userToken, ingestLeadgen } from "@/lib/facebook.server";

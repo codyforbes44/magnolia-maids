@@ -80,7 +80,7 @@ export const Route = createFileRoute("/api/public/agent/schedule-callback")({
           const { interactionNoticeEmail } = await import("@/lib/email/interaction-notice");
           const { sendResendEmail, NOTIFY_EMAIL } = await import("@/lib/resend.server");
           const notice = interactionNoticeEmail({
-            title: "Maggie queued a callback",
+            title: "Miya queued a callback",
             emoji: "📞",
             subject: `[Callback queued] ${parsed.data.contact_name} · ${phone}`,
             rows: [

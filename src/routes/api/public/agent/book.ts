@@ -123,7 +123,7 @@ export const Route = createFileRoute("/api/public/agent/book")({
             notes: [
               d.notes,
               sqftBand ? `Home size: ${sqftLabel(sqftBand)}` : null,
-              "Booked by Maggie (voice agent).",
+              "Booked by Miya (voice agent).",
             ]
               .filter(Boolean)
               .join(" — "),
@@ -139,7 +139,7 @@ export const Route = createFileRoute("/api/public/agent/book")({
               slotKey: d.slot,
               summary: `${serviceLabel(d.service)} — ${d.name}`,
               description: [
-                `Booked by Maggie (voice agent)`,
+                `Booked by Miya (voice agent)`,
                 `Client: ${d.name}`,
                 `Email: ${d.email}`,
                 d.phone ? `Phone: ${d.phone}` : null,
@@ -189,7 +189,7 @@ export const Route = createFileRoute("/api/public/agent/book")({
             }),
             sendResendEmail({
               to: NOTIFY_EMAIL,
-              subject: `${admin.subject} (booked by Maggie)`,
+              subject: `${admin.subject} (booked by Miya)`,
               html: admin.html,
               kind: "booking-agent-admin",
               relatedId: saved.id,

@@ -16,4 +16,6 @@
 - Public headline offers use the presentation-only public-pricing helper derived from quoteVisit; preserve undiscounted bases for itemized arithmetic and disclose the offer's home size and frequency.
 - Google Places and geocoding server functions allow signed-in users freely and guests up to a hashed-IP daily cap (maps-guard.server); this keeps public address entry usable without an unbounded billable proxy.
 - Asset renames must update all import/download references and preserve stored legal document bytes.
-- Maggie's live avatar (Simli) is only a face: the ElevenLabs agent stays the single source of voice, knowledge and tools, its audio is forwarded to the avatar, and any avatar failure falls back to plain voice; session tokens are minted server-side behind a guest daily cap (avatar-guard.server).
+- Miya's live avatar (Simli) is only a face: the ElevenLabs agent stays the single source of voice, knowledge and tools, its audio is forwarded to the avatar, and any avatar failure falls back to plain voice; session tokens are minted server-side behind a guest daily cap (avatar-guard.server).
+
+- Keep legacy assistant download URLs in the /docs/$ redirect map when replacing artwork with asset pointers, so saved links continue to work.

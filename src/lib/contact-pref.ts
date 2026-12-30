@@ -1,5 +1,5 @@
 /**
- * How a person wants Astro Maids (and Maggie) to reach back out. Shared by
+ * How a person wants Astro Maids (and Miya) to reach back out. Shared by
  * every public form, the Facebook lead importer, and the follow-up jobs so a
  * lead never gets a text when they asked for a call.
  */
@@ -15,7 +15,7 @@ export const CONTACT_PREF_LABELS: Record<ContactPref, string> = {
 export const CONTACT_PREF_HINTS: Record<ContactPref, string> = {
   email: "We'll send everything in writing.",
   text: "Quick answers straight to your phone.",
-  call: "Maggie or the team will ring you.",
+  call: "Miya or the team will ring you.",
 };
 
 export const DEFAULT_CONTACT_PREF: ContactPref = "email";

@@ -1,10 +1,10 @@
 /**
- * Admin-driven Maggie engagement. Server-only.
+ * Admin-driven Miya engagement. Server-only.
  *
  * Two jobs:
- *  1. Store the "let Maggie engage" switches (master + per source) so the
+ *  1. Store the "let Miya engage" switches (master + per source) so the
  *     automated follow-up jobs know whether they're allowed to run.
- *  2. Engage one specific contact on demand: Maggie drafts a personal note
+ *  2. Engage one specific contact on demand: Miya drafts a personal note
  *     from the record, then it goes out on the channel that person chose.
  */
 import { generateText } from "ai";
@@ -168,7 +168,7 @@ export async function loadRecord(source: EngageSource, id: string): Promise<Enga
   }
 }
 
-const DRAFT_RULES = `You are Maggie, the Astro Maids virtual assistant, writing a personal follow-up to one person.
+const DRAFT_RULES = `You are Miya, the Astro Maids virtual assistant, writing a personal follow-up to one person.
 - Warm, local, concise. No markdown, no headings, no bullet lists.
 - Never invent prices, dates, or promises the business facts don't support.
 - Email version: 2-4 short paragraphs, plain sentences separated by blank lines, no greeting line that repeats their name twice, no signature block.
@@ -182,7 +182,7 @@ export async function draftEngagement(record: EngageRecord, instruction?: string
   const fallback: EngageDraft = {
     subject: "Following up from Astro Maids",
     email: `Just checking in about your recent request with Astro Maids.\n\n${record.context}\n\nReply here or call (214) 978-6445 and we'll take it from there.`,
-    sms: `Hi ${record.name}, it's Maggie at Astro Maids following up on your request. Reply here or call (214) 978-6445. Reply STOP to opt out`,
+    sms: `Hi ${record.name}, it's Miya at Astro Maids following up on your request. Reply here or call (214) 978-6445. Reply STOP to opt out`,
   };
   if (!key) return fallback;
 
@@ -269,7 +269,7 @@ async function logActivity(
       source: "admin",
       email: record.email,
       phone: record.phone,
-      summary: `${sent ? "Maggie reached out" : "Maggie could not reach out"} by ${channel}${by ? ` (started by ${by})` : ""}`,
+      summary: `${sent ? "Miya reached out" : "Miya could not reach out"} by ${channel}${by ? ` (started by ${by})` : ""}`,
       payload: { channel, sent },
     } as never);
   } catch (e) {

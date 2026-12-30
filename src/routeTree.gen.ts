@@ -43,6 +43,7 @@ import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authentic
 import { Route as AboutIndexRouteImport } from './routes/about.index'
 import { Route as AboutCareersRouteImport } from './routes/about.careers'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
+import { Route as DocsSplatRouteImport } from './routes/docs/$'
 import { Route as PayTokenRouteImport } from './routes/pay.$token'
 import { Route as ServiceAreasIndexRouteImport } from './routes/service-areas.index'
 import { Route as ServiceAreasAreaRouteImport } from './routes/service-areas.$area'
@@ -280,6 +281,11 @@ const AboutCareersRoute = AboutCareersRouteImport.update({
 const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
   id: '/checkout/return',
   path: '/checkout/return',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsSplatRoute = DocsSplatRouteImport.update({
+  id: '/docs/$',
+  path: '/docs/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PayTokenRoute = PayTokenRouteImport.update({
@@ -702,6 +708,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/about/careers': typeof AboutCareersRouteWithChildren
   '/checkout/return': typeof CheckoutReturnRoute
+  '/docs/$': typeof DocsSplatRoute
   '/pay/$token': typeof PayTokenRoute
   '/service-areas/$area': typeof ServiceAreasAreaRoute
   '/about/': typeof AboutIndexRoute
@@ -802,6 +809,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/about/careers': typeof AboutCareersRouteWithChildren
   '/checkout/return': typeof CheckoutReturnRoute
+  '/docs/$': typeof DocsSplatRoute
   '/pay/$token': typeof PayTokenRoute
   '/service-areas/$area': typeof ServiceAreasAreaRoute
   '/about': typeof AboutIndexRoute
@@ -907,6 +915,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/about/careers': typeof AboutCareersRouteWithChildren
   '/checkout/return': typeof CheckoutReturnRoute
+  '/docs/$': typeof DocsSplatRoute
   '/pay/$token': typeof PayTokenRoute
   '/service-areas/$area': typeof ServiceAreasAreaRoute
   '/about/': typeof AboutIndexRoute
@@ -1012,6 +1021,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/about/careers'
     | '/checkout/return'
+    | '/docs/$'
     | '/pay/$token'
     | '/service-areas/$area'
     | '/about/'
@@ -1112,6 +1122,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/about/careers'
     | '/checkout/return'
+    | '/docs/$'
     | '/pay/$token'
     | '/service-areas/$area'
     | '/about'
@@ -1216,6 +1227,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/about/careers'
     | '/checkout/return'
+    | '/docs/$'
     | '/pay/$token'
     | '/service-areas/$area'
     | '/about/'
@@ -1318,6 +1330,7 @@ export interface RootRouteChildren {
   SummerOnTheLakeRoute: typeof SummerOnTheLakeRoute
   TermsRoute: typeof TermsRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
+  DocsSplatRoute: typeof DocsSplatRoute
   PayTokenRoute: typeof PayTokenRoute
   ServiceAreasAreaRoute: typeof ServiceAreasAreaRoute
   ServiceAreasIndexRoute: typeof ServiceAreasIndexRoute
@@ -1590,6 +1603,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout/return'
       fullPath: '/checkout/return'
       preLoaderRoute: typeof CheckoutReturnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs/$': {
+      id: '/docs/$'
+      path: '/docs/$'
+      fullPath: '/docs/$'
+      preLoaderRoute: typeof DocsSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pay/$token': {
@@ -2236,6 +2256,7 @@ const rootRouteChildren: RootRouteChildren = {
   SummerOnTheLakeRoute: SummerOnTheLakeRoute,
   TermsRoute: TermsRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
+  DocsSplatRoute: DocsSplatRoute,
   PayTokenRoute: PayTokenRoute,
   ServiceAreasAreaRoute: ServiceAreasAreaRoute,
   ServiceAreasIndexRoute: ServiceAreasIndexRoute,

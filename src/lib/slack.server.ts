@@ -25,7 +25,7 @@ export const SLACK_EVENT_LABELS: Record<SlackEventKind, string> = {
   applications: "Job applicants",
   properties: "Property manager inquiries",
   franchise: "Franchise inquiries",
-  calls: "Finished Maggie calls",
+  calls: "Finished Miya calls",
   messenger: "Messenger threads that need you",
 };
 
@@ -33,7 +33,7 @@ export type SlackSettings = {
   channelId: string | null;
   channelName: string | null;
   answerInChannel: boolean;
-  /** "all" = answer every message in the channel, "mention" = only @Maggie. */
+  /** "all" = answer every message in the channel, "mention" = only @Miya. */
   channelMode: "all" | "mention";
   events: Record<SlackEventKind, boolean>;
 };

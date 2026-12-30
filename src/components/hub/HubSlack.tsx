@@ -16,7 +16,7 @@ export function HubSlack() {
         </p>
         <p className="mt-0.5 text-xs text-muted-foreground">
           {status.data?.settings?.channelName
-            ? `#${status.data.settings.channelName} · Maggie ${
+            ? `#${status.data.settings.channelName} · Miya ${
                 status.data.settings.answerInChannel ? "answers here" : "is quiet here"
               }`
             : "Pick a channel in Admin → Slack"}

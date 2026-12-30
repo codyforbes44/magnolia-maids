@@ -58,7 +58,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
   const launcherRef = useRef<HTMLButtonElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
 
-  /** What Maggie is saying on video right now, shown over her picture. */
+  /** What Miya is saying on video right now, shown over her picture. */
   const [caption, setCaption] = useState("");
   const [captionsOn, setCaptionsOn] = useState(true);
   /** Captions waiting for the avatar to start saying them. */
@@ -145,7 +145,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
     },
   });
 
-  /** Live "what Maggie is hearing" partials, streamed from ElevenLabs Scribe. */
+  /** Live "what Miya is hearing" partials, streamed from ElevenLabs Scribe. */
   const scribe = useScribe({
     modelId: "scribe_v2_realtime",
     commitStrategy: CommitStrategy.VAD,
@@ -237,7 +237,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
   const sendTranscriptContext = useCallback(() => {
     const history = messagesRef.current
       .slice(-12)
-      .map((m) => `${m.role === "user" ? "Customer" : "Maggie"}: ${m.text}`)
+      .map((m) => `${m.role === "user" ? "Customer" : "Miya"}: ${m.text}`)
       .join("\n");
     if (!history) return;
     try {
@@ -250,7 +250,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
   }, [conversation]);
 
   /**
-   * While the avatar carries Maggie's voice, the direct copy is silent so she is
+   * While the avatar carries Miya's voice, the direct copy is silent so she is
    * never heard twice. Safe to call at any time: it does nothing with no session.
    */
   const applyVoiceVolume = () => {
@@ -274,12 +274,12 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
       setHadVideo(false);
       setVideoUnavailable(false);
       resumePendingRef.current = resume;
-      // Maggie's face and voice connect together; her first words wait for the face.
+      // Miya's face and voice connect together; her first words wait for the face.
       setAvatarLoading(true);
       const avatarReady = avatar.start({ buffer: true });
       conversation.startSession({
         agentId: AGENT_ID,
-        // The avatar needs Maggie's raw audio, which only the WebSocket link exposes.
+        // The avatar needs Miya's raw audio, which only the WebSocket link exposes.
         connectionType: "websocket",
         overrides: sessionOverrides(resume ? " " : FIRST_MESSAGE_VOICE),
       } as any);
@@ -300,7 +300,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [conversation, startLiveTranscription, avatar]);
 
-  /** Turns Maggie's video back on mid-conversation; her voice carries on meanwhile. */
+  /** Turns Miya's video back on mid-conversation; her voice carries on meanwhile. */
   const resumeVideo = useCallback(async () => {
     setAvatarLoading(true);
     const ok = await avatar.start({ buffer: false });
@@ -527,7 +527,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
               disabled={avatarLoading}
               className={`disabled:opacity-70 flex items-center justify-center gap-2 rounded-full bg-accent font-bold text-primary-foreground hover:opacity-90 ${big ? "px-4 py-3.5 text-base" : "px-3 py-2.5 text-sm"}`}
             >
-              <Video className="h-4 w-4" /> {avatarLoading ? "Connecting…" : "Talk to Maggie"}
+              <Video className="h-4 w-4" /> {avatarLoading ? "Connecting…" : "Talk to Miya"}
             </button>
             <button
               onClick={() => void startText()}
@@ -576,7 +576,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
               <button
                 onClick={avatar.toggleMuted}
                 aria-pressed={avatar.muted}
-                aria-label={avatar.muted ? "Unmute Maggie" : "Mute Maggie"}
+                aria-label={avatar.muted ? "Unmute Miya" : "Mute Miya"}
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200"
               >
                 {avatar.muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
@@ -596,7 +596,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && sendText()}
-              placeholder={mode === "voice" ? (switching ? "Switching…" : "Or type to Maggie…") : "Type a message…"}
+              placeholder={mode === "voice" ? (switching ? "Switching…" : "Or type to Miya…") : "Type a message…"}
               className={`flex-1 rounded-full border border-slate-200 focus:border-primary focus:outline-none ${big ? "px-5 py-3 text-base" : "px-4 py-2 text-sm"}`}
             />
             <button
@@ -609,7 +609,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
         </div>
 
         <p className="mt-2 text-center text-[10px] text-muted-foreground">
-          Maggie is an AI assistant for Astro Maids · Voice by ElevenLabs · Video by Simli
+          Miya is an AI assistant for Astro Maids · Voice by ElevenLabs · Video by Simli
         </p>
       </div>
     </div>
@@ -633,17 +633,17 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
               <X className="h-4 w-4" />
             </button>
             <div className="flex items-start gap-3">
-              <img loading="lazy" decoding="async" src={maggie.avatar} srcSet={maggie.avatarSrcSet} sizes="40px" width={40} height={40} alt="Maggie, your Astro Maids neighbor" className="h-10 w-10 shrink-0 rounded-full" />
+              <img loading="lazy" decoding="async" src={maggie.avatar} srcSet={maggie.avatarSrcSet} sizes="40px" width={40} height={40} alt="Miya, your Astro Maids neighbor" className="h-10 w-10 shrink-0 rounded-full" />
               <div>
                 <p className="text-sm font-semibold text-brand">Hi, neighbor! 🤍</p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  I’m Maggie — talk with me face to face or type your question about pricing, Airbnb turnovers, or booking!
+                  I’m Miya — talk with me face to face or type your question about pricing, Airbnb turnovers, or booking!
                 </p>
                 <button
                   onClick={openWidget}
                   className="mt-2 rounded-full bg-accent px-3 py-1.5 text-xs font-bold text-primary-foreground hover:opacity-90"
                 >
-                  Talk with Maggie
+                  Talk with Miya
                 </button>
               </div>
             </div>
@@ -657,7 +657,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
         <button
           ref={launcherRef}
           onClick={openWidget}
-          aria-label="Chat with Maggie, your Astro Maids neighbor"
+          aria-label="Chat with Miya, your Astro Maids neighbor"
           className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand-band text-primary-foreground shadow-2xl ring-4 ring-card/60 hover:scale-105 transition-transform"
         >
           <MessageCircle className="h-6 w-6" />
@@ -675,9 +675,9 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
             {/* Header */}
             <div className="flex items-center justify-between bg-gradient-to-r from-brand-navy to-brand-blue px-4 py-3 text-primary-foreground">
               <div className="flex items-center gap-2">
-                <img loading="lazy" decoding="async" src={maggie.avatar} srcSet={maggie.avatarSrcSet} sizes="36px" width={36} height={36} alt="Maggie" className="h-9 w-9 rounded-full" />
+                <img loading="lazy" decoding="async" src={maggie.avatar} srcSet={maggie.avatarSrcSet} sizes="36px" width={36} height={36} alt="Miya" className="h-9 w-9 rounded-full" />
                 <div>
-                  <div className="font-display font-bold leading-tight">Maggie, Astro Maids Assistant</div>
+                  <div className="font-display font-bold leading-tight">Miya, Astro Maids Assistant</div>
                   <div className="flex items-center gap-1.5 text-[11px] opacity-90">
                     <span className={`h-1.5 w-1.5 rounded-full ${connected ? "bg-emerald-300 animate-pulse" : "bg-card/60"}`} />
                     {statusLabel}
@@ -725,10 +725,10 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
           tabIndex={-1}
           role="dialog"
           aria-modal="true"
-          aria-label="Chat with Maggie, your Astro Maids neighbor"
+          aria-label="Chat with Miya, your Astro Maids neighbor"
           className="fixed inset-0 z-[60] flex flex-col bg-card outline-none animate-fade-in md:flex-row"
         >
-          {/* Maggie panel */}
+          {/* Miya panel */}
           <div className="relative h-[32vh] w-full shrink-0 overflow-hidden bg-gradient-to-b from-brand-blue/30 to-brand-navy/20 md:h-auto md:w-1/2 md:flex-1">
             {videoOn ? (
               <>
@@ -738,7 +738,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
             ) : (
               <img
                 src={maggie.portrait}
-                alt="Maggie, your Astro Maids neighbor"
+                alt="Miya, your Astro Maids neighbor"
                 width={896}
                 height={1344}
                 decoding="async"
@@ -753,7 +753,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
               {captionVisible && (
                 <p aria-live="off" className="mb-3 line-clamp-2 max-w-xl text-sm font-medium leading-snug md:line-clamp-4 md:text-lg">{caption}</p>
               )}
-              <h2 className={`font-display text-2xl font-bold leading-tight sm:text-4xl ${videoOn ? "hidden md:block" : ""}`}>Maggie</h2>
+              <h2 className={`font-display text-2xl font-bold leading-tight sm:text-4xl ${videoOn ? "hidden md:block" : ""}`}>Miya</h2>
               <p className={`mt-1 text-sm opacity-90 sm:text-base ${videoOn ? "hidden md:block" : ""}`}>Your Astro Maids neighbor</p>
               <div className="mt-3 flex items-center gap-2 text-xs sm:text-sm">
                 <span className={`h-2 w-2 rounded-full ${connected ? "bg-emerald-300 animate-pulse" : "bg-card/60"}`} />

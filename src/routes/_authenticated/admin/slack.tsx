@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_authenticated/admin/slack")({
   head: () => ({
     meta: [
       { title: "Admin — Slack | Astro Maids" }, { name: "description", content: "Admin — Slack — Astro Maids in Dallas, Texas." }, { property: "og:title", content: "Admin — Slack | Astro Maids" }, { property: "og:description", content: "Admin — Slack — Astro Maids in Dallas, Texas." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-      { name: "description", content: "Slack notifications and Maggie's answers in the Astro Maids workspace." },
+      { name: "description", content: "Slack notifications and Miya's answers in the Astro Maids workspace." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -23,7 +23,7 @@ const EVENT_LABELS: Record<string, string> = {
   applications: "Job applicants",
   properties: "Property manager inquiries",
   franchise: "Franchise inquiries",
-  calls: "Finished Maggie calls",
+  calls: "Finished Miya calls",
   messenger: "Messenger threads that need you",
 };
 
@@ -116,7 +116,7 @@ function SlackAdminPage() {
     <>
       <AdminPageHeader
         title="Slack"
-        description="Maggie posts what's happening into your team channel and answers questions there."
+        description="Miya posts what's happening into your team channel and answers questions there."
         actions={
           <button
             type="button"
@@ -166,7 +166,7 @@ function SlackAdminPage() {
 
         {settings && (
           <>
-            <SectionCard title="Channel" description="Where notifications land and where Maggie listens.">
+            <SectionCard title="Channel" description="Where notifications land and where Miya listens.">
               <label htmlFor="slack-channel" className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 Team channel
               </label>
@@ -185,18 +185,18 @@ function SlackAdminPage() {
                 {status?.channels.map((c) => (
                   <option key={c.id} value={c.id}>
                     #{c.name}
-                    {c.is_member ? "" : " (invite Maggie first)"}
+                    {c.is_member ? "" : " (invite Miya first)"}
                   </option>
                 ))}
               </select>
               {settings.channelId && !status?.channels.find((c) => c.id === settings.channelId)?.is_member && (
                 <p className="mt-2 text-xs text-destructive">
-                  Maggie isn't in this channel yet — run /invite @Maggie there.
+                  Miya isn't in this channel yet — invite the connected Astro Maids assistant using Slack’s app picker.
                 </p>
               )}
             </SectionCard>
 
-            <SectionCard title="Maggie in Slack" description="Mention her in the channel or send her a DM.">
+            <SectionCard title="Miya in Slack" description="Mention her in the channel or send her a DM.">
               <label className="flex items-start gap-3 py-2">
                 <input
                   type="checkbox"
@@ -208,7 +208,7 @@ function SlackAdminPage() {
                   className="mt-1 h-4 w-4 accent-[hsl(var(--primary))]"
                 />
                 <span>
-                  <span className="block text-sm font-semibold">Let Maggie answer in Slack</span>
+                  <span className="block text-sm font-semibold">Let Miya answer in Slack</span>
                   <span className="block text-xs text-muted-foreground">
                     She quotes from live pricing, looks up leads and bookings, and can send a follow-up after you
                     confirm.
@@ -263,7 +263,7 @@ function SlackAdminPage() {
 
         <SectionCard
           title="Received from Slack"
-          description="Everything Slack delivered, and whether Maggie answered it."
+          description="Everything Slack delivered, and whether Miya answered it."
         >
           {events.length === 0 ? (
             <EmptyState

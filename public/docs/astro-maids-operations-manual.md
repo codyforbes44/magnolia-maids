@@ -616,7 +616,7 @@ and the +15% (minimum $25) upper band for condition.
 | Apartment / property inquiry form | B2B turn work | Property inquiries |
 | Careers form | Hiring | Applications |
 | Franchise interest form | Ownership candidates | Franchise inquiries |
-| Chat and voice assistant (Maggie) | Answers questions, quotes from the same engine, hands off to a form | Leads and transcripts |
+| Chat and voice assistant (Miya) | Answers questions, quotes from the same engine, hands off to a form | Leads and transcripts |
 
 **Returning contacts.** If an email or phone number already exists, the new submission is appended
 to the existing record and logged as activity rather than creating a duplicate. The dashboard

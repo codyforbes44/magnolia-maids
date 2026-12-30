@@ -1,10 +1,10 @@
 /**
- * Maggie inside Slack. Server-only.
+ * Miya inside Slack. Server-only.
  *
  * Same brain as the website chat, the phone agent and the Messenger inbox:
  * the knowledge base plus the live pricing/availability/booking endpoints, so
  * numbers can never drift. Slack-specific extras let the team look records up
- * and put Maggie on a follow-up without leaving the channel.
+ * and put Miya on a follow-up without leaving the channel.
  */
 import { streamText, stepCountIs, tool } from "ai";
 import { z } from "zod";
@@ -19,7 +19,7 @@ async function admin() {
   return supabaseAdmin;
 }
 
-const SYSTEM_RULES = `You are Maggie, the Astro Maids assistant, talking with the Astro Maids team inside their private Slack channel.
+const SYSTEM_RULES = `You are Miya, the Astro Maids assistant, talking with the Astro Maids team inside their private Slack channel.
 
 Channel rules:
 - You are talking to coworkers, not customers. Be direct and useful, short paragraphs, light Slack markdown (*bold*, bullet lines) and at most one emoji.
@@ -151,7 +151,7 @@ export async function runMaggieInSlack(args: {
 
     engage_contact: tool({
       description:
-        "Have Maggie draft and SEND a real follow-up to a contact on their preferred channel. Requires explicit approval from the teammate first.",
+        "Have Miya draft and SEND a real follow-up to a contact on their preferred channel. Requires explicit approval from the teammate first.",
       inputSchema: z.object({
         source: z.enum([
           "campaign_leads",
@@ -283,7 +283,7 @@ async function threadHistory(channel: string, threadTs: string, selfId: string |
 /**
  * Handles one Slack Events API callback. Every event is recorded first (so the
  * admin panel can show what arrived and why it was or wasn't answered), then
- * Maggie answers DMs, @mentions, and — when the channel mode allows — plain
+ * Miya answers DMs, @mentions, and — when the channel mode allows — plain
  * messages in the configured team channel.
  */
 export async function handleSlackEvent(args: {
@@ -304,7 +304,7 @@ export async function handleSlackEvent(args: {
   };
 
   if (event.bot_id || event.subtype === "bot_message") return skip("from a bot");
-  if (event.user && args.selfUserId && event.user === args.selfUserId) return skip("Maggie's own message");
+  if (event.user && args.selfUserId && event.user === args.selfUserId) return skip("Miya's own message");
   if (!event.user) return skip("no sender");
   if (event.type !== "app_mention" && event.type !== "message") return skip(`ignored type ${event.type}`);
   // Joins, edits, deletes, file shares with no text, etc.
@@ -381,7 +381,7 @@ export async function handleSlackSlashCommand(args: {
   const question = args.text.trim();
   if (!question) {
     await postToSlack({
-      text: "Ask me something after the command — like `/maggie quote for 3bd 2ba 2200 sqft deep clean`.",
+      text: "Ask me something after the command — like `quote for 3bd 2ba 2200 sqft deep clean`.",
       channelId: args.channelId,
       kind: "slash-help",
     });

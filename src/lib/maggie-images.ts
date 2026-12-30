@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import mascot96 from "@/assets/maggie-avatar-96.webp";
-import mascot192 from "@/assets/maggie-avatar-192.webp";
-import mascot384 from "@/assets/maggie-avatar-384.webp";
-import portrait from "@/assets/maggie-portrait.jpg";
+import mascot96 from "@/assets/miya-avatar-96.webp.asset.json";
+import mascot192 from "@/assets/miya-avatar-192.webp.asset.json";
+import mascot384 from "@/assets/miya-avatar-384.webp.asset.json";
+import portrait from "@/assets/miya-portrait.jpg.asset.json";
 
 export const MAGGIE_BUCKET = "maggie-images";
 export const MAGGIE_AVATAR_KEY = "maggie_avatar_url";
@@ -12,9 +12,9 @@ export const MAGGIE_PORTRAIT_KEY = "maggie_portrait_url";
 export const MAGGIE_SIGNED_URL_TTL = 315_360_000;
 
 export const DEFAULT_MAGGIE_IMAGES = {
-  avatar: mascot96,
-  avatarSrcSet: `${mascot96} 96w, ${mascot192} 192w, ${mascot384} 384w`,
-  portrait,
+  avatar: mascot96.url,
+  avatarSrcSet: `${mascot96.url} 96w, ${mascot192.url} 192w, ${mascot384.url} 384w`,
+  portrait: portrait.url,
 };
 
 export type MaggieImages = {
@@ -42,7 +42,7 @@ export async function fetchMaggieImageOverrides(): Promise<{
   };
 }
 
-/** Admin-managed Maggie artwork with the bundled illustrations as fallback. */
+/** Admin-managed Miya artwork with the bundled illustrations as fallback. */
 export function useMaggieImages(): MaggieImages {
   const [images, setImages] = useState<MaggieImages>({
     avatar: DEFAULT_MAGGIE_IMAGES.avatar,

@@ -153,7 +153,7 @@ function emailShell(greeting: string, lines: string[]) {
   return `<div style="font-family:Georgia,serif;color:#2f3b30;line-height:1.6">
   <p>${greeting}</p>
   ${lines.map((l) => `<p>${l}</p>`).join("")}
-  <p>— Maggie · Astro Maids · ${BUSINESS_PHONE}</p>
+  <p>— Miya · Astro Maids · ${BUSINESS_PHONE}</p>
 </div>`;
 }
 
@@ -202,7 +202,7 @@ async function runCallFollowups(cfg: HubFollowupConfig, budget: number): Promise
     const why = clean(row.purpose as string, 90) ?? "your cleaning";
 
     const smsBody = [
-      `Hi ${name}, it's Maggie with Astro Maids. We tried calling about ${why} and couldn't reach you.`,
+      `Hi ${name}, it's Miya with Astro Maids. We tried calling about ${why} and couldn't reach you.`,
       voicemail ? `Voicemail recap: "${voicemail}"` : null,
       `Reply here or call ${BUSINESS_PHONE} and we'll pick right back up. Reply STOP to opt out.`,
     ]
@@ -286,7 +286,7 @@ async function runThreadFollowups(cfg: HubFollowupConfig, budget: number): Promi
     const snippet = clean(row.last_snippet as string, 120);
 
     const smsBody = [
-      `Hi ${name}, Maggie with Astro Maids here — circling back on your message${snippet ? ` about "${snippet}"` : ""}.`,
+      `Hi ${name}, Miya with Astro Maids here — circling back on your message${snippet ? ` about "${snippet}"` : ""}.`,
       `Still happy to help: reply here or call ${BUSINESS_PHONE}. Reply STOP to opt out.`,
     ].join(" ");
 

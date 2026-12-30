@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-/** Read the Maggie engagement switches (master + per source) plus Messenger. */
+/** Read the Miya engagement switches (master + per source) plus Messenger. */
 export const getMaggieEngagement = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -55,7 +55,7 @@ export const setMaggieEngagement = createServerFn({ method: "POST" })
     return { settings, ...(messenger === undefined ? {} : { messenger }) };
   });
 
-/** Maggie drafts and sends a personal follow-up to one contact, right now. */
+/** Miya drafts and sends a personal follow-up to one contact, right now. */
 export const engageWithMaggie = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: unknown) =>

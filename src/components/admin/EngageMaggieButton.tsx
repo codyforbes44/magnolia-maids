@@ -19,7 +19,7 @@ const CHANNELS: Array<{ value: "auto" | ContactPref; label: string }> = [
 ];
 
 /**
- * Lets an admin put Maggie on one specific contact: she drafts a personal
+ * Lets an admin put Miya on one specific contact: she drafts a personal
  * follow-up from the record and sends it on the chosen channel.
  */
 export function EngageMaggieButton({
@@ -48,12 +48,12 @@ export function EngageMaggieButton({
       setState(res.sent ? "done" : "error");
       setMessage(
         res.sent
-          ? `Maggie reached out by ${CONTACT_PREF_LABELS[res.channel].toLowerCase()}.`
+          ? `Miya reached out by ${CONTACT_PREF_LABELS[res.channel].toLowerCase()}.`
           : `Couldn't send (${res.reason ?? "unknown reason"}).`,
       );
     } catch (e) {
       setState("error");
-      setMessage(e instanceof Error ? e.message : "Maggie couldn't reach out.");
+      setMessage(e instanceof Error ? e.message : "Miya couldn't reach out.");
     }
   }
 
@@ -65,7 +65,7 @@ export function EngageMaggieButton({
         className="tap-target inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-xs font-semibold hover:bg-secondary"
       >
         <Sparkles className="h-3.5 w-3.5" aria-hidden />
-        Engage Maggie
+        Engage Miya
       </button>
 
       {open && (
@@ -101,7 +101,7 @@ export function EngageMaggieButton({
             onClick={run}
             className="tap-target inline-flex items-center gap-2 rounded-xl bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground disabled:opacity-60"
           >
-            {state === "busy" ? "Maggie is writing…" : "Send now"}
+            {state === "busy" ? "Miya is writing…" : "Send now"}
           </button>
         </div>
       )}

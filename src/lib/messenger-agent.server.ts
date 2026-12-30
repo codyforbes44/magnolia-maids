@@ -1,5 +1,5 @@
 /**
- * Maggie in the Facebook Messenger inbox. Server-only: builds her prompt from
+ * Miya in the Facebook Messenger inbox. Server-only: builds her prompt from
  * the same knowledge base the website chat and phone agent use, runs the tool
  * loop against the existing public agent endpoints (so pricing, availability
  * and booking logic can never drift), and sends replies through the Graph API.
@@ -15,7 +15,7 @@ const MODEL = "google/gemini-2.5-flash";
 
 /** Facebook only allows a Page reply within 24 hours of the last user message. */
 export const MESSAGING_WINDOW_MS = 24 * 60 * 60 * 1000;
-/** Maggie hands off after this many replies in a row without you stepping in. */
+/** Miya hands off after this many replies in a row without you stepping in. */
 export const MAX_AI_STREAK = 12;
 
 export type ThreadRow = {
@@ -171,11 +171,11 @@ export async function lookupPersonName(pageId: string, personId: string): Promis
 /* The agent                                                           */
 /* ------------------------------------------------------------------ */
 
-const SYSTEM_RULES = `You are Maggie replying inside the Astro Maids Facebook Messenger inbox.
+const SYSTEM_RULES = `You are Miya replying inside the Astro Maids Facebook Messenger inbox.
 
 Channel rules:
 - Write like a text message: 1-3 short sentences, warm, no markdown, no bullet lists, no headings, at most one emoji.
-- Never claim to be a human. If asked, say you're Maggie, the Astro Maids virtual assistant, and offer to bring in a teammate.
+- Never claim to be a human. If asked, say you're Miya, the Astro Maids virtual assistant, and offer to bring in a teammate.
 - Never invent a price. Call get_quote before stating any total, and repeat its total exactly.
 - Ask for approximate square footage before quoting.
 - Once you know their name plus a phone number or email, call capture_lead so the team has their details.
@@ -278,7 +278,7 @@ export async function runMaggie(args: {
           ...(input.square_feet ? { square_feet: input.square_feet } : {}),
           date: input.date,
           slot: input.slot,
-          notes: [input.notes, "Booked by Maggie in Facebook Messenger."].filter(Boolean).join(" — "),
+          notes: [input.notes, "Booked by Miya in Facebook Messenger."].filter(Boolean).join(" — "),
         }),
     }),
     capture_lead: tool({
@@ -306,7 +306,7 @@ export async function runMaggie(args: {
             phone: input.phone ?? null,
             appendColumn: "message",
             source: "facebook messenger",
-            summary: input.message ?? "Facebook Messenger conversation with Maggie",
+            summary: input.message ?? "Facebook Messenger conversation with Miya",
             values: {
               campaign: "facebook-messenger",
               source: "facebook-messenger",
@@ -372,7 +372,7 @@ type MessagingEvent = {
 };
 
 /**
- * Handles one Messenger webhook event: stores it, then lets Maggie answer when
+ * Handles one Messenger webhook event: stores it, then lets Miya answer when
  * auto-reply is on, the thread isn't paused, and we're inside the 24h window.
  */
 export async function handleMessagingEvent(event: MessagingEvent, origin: string) {
@@ -411,8 +411,8 @@ export async function handleMessagingEvent(event: MessagingEvent, origin: string
   if (!fresh) return; // duplicate webhook delivery
 
   if (echo) {
-    // A reply we sent from the Page (admin or Maggie). Manual replies from the
-    // Facebook inbox pause Maggie so a human stays in control of that thread.
+    // A reply we sent from the Page (admin or Miya). Manual replies from the
+    // Facebook inbox pause Miya so a human stays in control of that thread.
     const wasMaggie =
       existing?.last_ai_reply_at && Date.now() - new Date(existing.last_ai_reply_at).getTime() < 60_000;
     await patchThread(threadId, {
@@ -432,7 +432,7 @@ export async function handleMessagingEvent(event: MessagingEvent, origin: string
     await patchThread(threadId, {
       auto_reply: false,
       needs_attention: true,
-      handoff_reason: "Maggie hit her reply limit on this thread",
+      handoff_reason: "Miya hit her reply limit on this thread",
     });
     return;
   }
@@ -445,7 +445,7 @@ export async function handleMessagingEvent(event: MessagingEvent, origin: string
   const run = await runMaggie({ origin, personName: thread.person_name, history });
 
   if (run.error) {
-    await patchThread(threadId, { needs_attention: true, handoff_reason: `Maggie could not reply: ${run.error}` });
+    await patchThread(threadId, { needs_attention: true, handoff_reason: `Miya could not reply: ${run.error}` });
     return;
   }
 
@@ -480,7 +480,7 @@ async function notifyOwner(personName: string, history: StoredMessage[], reply: 
     const { interactionNoticeEmail } = await import("@/lib/email/interaction-notice");
     const notice = interactionNoticeEmail({
       title: "Facebook Messenger",
-      subject: `Maggie replied to ${personName} on Messenger`,
+      subject: `Miya replied to ${personName} on Messenger`,
       emoji: "💬",
       rows: [
         ["Channel", "Facebook Messenger"],

@@ -86,7 +86,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
   },
   {
     id: "maggie",
-    label: "Maggie & automation",
+    label: "Miya & automation",
     items: [
       {
         to: "/admin/conversations",
@@ -99,7 +99,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         to: "/admin/calls",
         label: "Outbound calls",
         icon: PhoneCall,
-        description: "Queue and manage Maggie's follow-up calls",
+        description: "Queue and manage Miya's follow-up calls",
         keywords: ["dialer", "queue"],
       },
       {
@@ -113,12 +113,12 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         to: "/admin/agents",
         label: "Voice agents",
         icon: Bot,
-        description: "Maggie's prompts, voices, and knowledge base",
+        description: "Miya's prompts, voices, and knowledge base",
         keywords: ["elevenlabs", "prompt", "knowledge"],
       },
       {
         to: "/admin/maggie-images",
-        label: "Maggie images",
+        label: "Miya images",
         icon: ImageIcon,
         description: "Upload the chatbot avatar and fullscreen portrait",
         keywords: ["avatar", "portrait"],
@@ -147,7 +147,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         to: "/admin/slack",
         label: "Slack",
         icon: Hash,
-        description: "Team channel alerts and Maggie's Slack answers",
+        description: "Team channel alerts and Miya's Slack answers",
         keywords: ["channel", "alerts"],
       },
       {

@@ -272,7 +272,7 @@ export function campaignThankYou(l: CampaignLead): Rendered {
       heroTitle: copy.heroTitle,
       heroSubtitle: copy.heroSubtitle,
       accent: copy.accent,
-      footerNote: `Thank you for supporting a brand-new Dallas business. — Maggie & the Astro Maids team`,
+      footerNote: `Thank you for supporting a brand-new Dallas business. — Miya & the Astro Maids team`,
     }),
   };
 }

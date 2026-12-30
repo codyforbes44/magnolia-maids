@@ -1,7 +1,7 @@
 /**
  * Daily content sync.
  *
- * 1. Rebuilds Maggie's ElevenLabs knowledge base from the live app data
+ * 1. Rebuilds Miya's ElevenLabs knowledge base from the live app data
  *    (pricing, services, campaigns, FAQs, service areas, community page) and
  *    re-attaches the fresh document to every agent.
  * 2. Sweeps every public page to make sure it still renders its key content.

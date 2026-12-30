@@ -117,14 +117,14 @@ export const Route = createFileRoute("/api/public/agent/send-email")({
           );
         }
 
-        // Copy the owner inbox with the full contents of what Maggie sent.
+        // Copy the owner inbox with the full contents of what Miya sent.
         try {
           const { interactionNoticeEmail } = await import("@/lib/email/interaction-notice");
           const { NOTIFY_EMAIL } = await import("@/lib/resend.server");
           const notice = interactionNoticeEmail({
-            title: "Maggie emailed a visitor",
+            title: "Miya emailed a visitor",
             emoji: "✉️",
-            subject: `[Maggie email] ${rendered.subject} — ${to}`,
+            subject: `[Miya email] ${rendered.subject} — ${to}`,
             rows: [
               ["Recipient", to],
               ["Name", data.name ?? "—"],

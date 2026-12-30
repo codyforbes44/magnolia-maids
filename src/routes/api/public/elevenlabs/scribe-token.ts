@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 /**
  * Mints a single-use ElevenLabs Scribe realtime token so the browser can show
- * live partial transcription of what the visitor is saying to Maggie.
+ * live partial transcription of what the visitor is saying to Miya.
  * Tokens expire after ~15 minutes and grant transcription only.
  */
 export const Route = createFileRoute("/api/public/elevenlabs/scribe-token")({

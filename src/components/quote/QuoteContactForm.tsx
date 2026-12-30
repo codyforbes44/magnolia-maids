@@ -236,7 +236,7 @@ export function QuoteContactForm({
         <ContactPrefPicker
           value={form.contactPref}
           onChange={(v) => onChange({ contactPref: v })}
-          label="How should Maggie follow up?"
+          label="How should Miya follow up?"
         />
       </div>
     </div>

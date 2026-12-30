@@ -4,7 +4,7 @@ import {PhoneCall} from "lucide-react";
 import { queueOutboundCall } from "@/lib/outbound-calls.functions";
 import { OUTBOUND_AGENT_ID } from "@/lib/agents";
 
-/** Adds a contact to Maggie's outbound follow-up queue from any admin list. */
+/** Adds a contact to Miya's outbound follow-up queue from any admin list. */
 export function QueueCallButton({
   contactName,
   phone,
@@ -59,7 +59,7 @@ export function QueueCallButton({
         className="tap-target inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-xs font-semibold hover:bg-secondary disabled:opacity-60"
       >
         <PhoneCall className="h-3.5 w-3.5" aria-hidden />
-        {state === "busy" ? "Queuing…" : state === "done" ? "Call queued" : "Queue Maggie call"}
+        {state === "busy" ? "Queuing…" : state === "done" ? "Call queued" : "Queue Miya call"}
       </button>
       {message && (
         <p className={`text-xs ${state === "error" ? "text-destructive" : "text-muted-foreground"}`}>{message}</p>

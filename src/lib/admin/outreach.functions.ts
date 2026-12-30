@@ -26,7 +26,7 @@ const input = z.object({
 });
 
 /**
- * Every Maggie touch on one record — emails, texts, and outbound calls —
+ * Every Miya touch on one record — emails, texts, and outbound calls —
  * merged into a single time-ordered outreach timeline for the admin drawer.
  */
 export const getOutreachTimeline = createServerFn({ method: "POST" })
@@ -88,7 +88,7 @@ export const getOutreachTimeline = createServerFn({ method: "POST" })
         id: `call-${c.id}`,
         at: c.last_attempt_at ?? c.created_at,
         channel: "call",
-        title: `Maggie call — ${c.purpose}`,
+        title: `Miya call — ${c.purpose}`,
         detail: [
           c.phone_e164,
           c.outcome ? `outcome: ${c.outcome}` : null,

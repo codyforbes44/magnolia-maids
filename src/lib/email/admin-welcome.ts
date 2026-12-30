@@ -33,7 +33,7 @@ export function renderAdminWelcome(p: AdminWelcomePayload): Rendered {
   const body = `
     ${paragraph(`Welcome, ${esc(first)} — your Astro Maids admin account is live.`)}
     ${paragraph(
-      `Sign in with <strong>${esc(p.email)}</strong> and you'll land in the same workspace the whole business runs on: every lead, booking, applicant and conversation, plus Maggie ready to answer calls and texts on your behalf.`,
+      `Sign in with <strong>${esc(p.email)}</strong> and you'll land in the same workspace the whole business runs on: every lead, booking, applicant and conversation, plus Miya ready to answer calls and texts on your behalf.`,
     )}
     ${p.note ? paragraph(esc(p.note)) : ""}
 

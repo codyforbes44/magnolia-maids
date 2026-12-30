@@ -3,6 +3,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Download, Search } from "lucide-react";
 import { AdminPageHeader } from "@/components/admin/AdminShell";
 import { SectionCard, EmptyState, inputClass } from "@/components/admin/ui";
+import miyaCover from "@/assets/miya-facebook-cover.png.asset.json";
+import miyaCoverMobile from "@/assets/miya-facebook-cover-820x312.png.asset.json";
+import miyaIntro from "@/assets/miya-intro-dallas.png.asset.json";
+import miyaTemplate from "@/assets/miya-intro-template.png.asset.json";
 import brandKitAsset from "@/assets/astro-maids-brand-kit.zip.asset.json";
 
 export const Route = createFileRoute("/_authenticated/admin/documents")({
@@ -224,9 +228,9 @@ const GROUPS: Group[] = [
     description: "Ready-to-post covers and graphics",
     docs: [
       {
-        name: "Facebook cover with Maggie",
+        name: "Facebook cover with Miya",
         description: "Full-size cover image",
-        href: "/docs/astro-maids-facebook-cover-maggie-dallas.png",
+        href: miyaCover.url,
         download: "Astro-Maids-Facebook-Cover.png",
         kind: "PNG",
         size: "417 KB",
@@ -234,7 +238,7 @@ const GROUPS: Group[] = [
       {
         name: "Facebook cover (mobile-safe)",
         description: "820x312 crop for phones",
-        href: "/docs/astro-maids-facebook-cover-maggie-dallas-820x312.png",
+        href: miyaCoverMobile.url,
         download: "Astro-Maids-Facebook-Cover-820x312.png",
         kind: "PNG",
         size: "162 KB",
@@ -296,18 +300,18 @@ const GROUPS: Group[] = [
         size: "212 KB",
       },
       {
-        name: "Maggie intro post",
-        description: "Meet Maggie, Dallas skyline",
-        href: "/docs/astro-maids-maggie-intro-dallas.png",
-        download: "Astro-Maids-Maggie-Intro.png",
+        name: "Miya intro post",
+        description: "Meet Miya, Dallas skyline",
+        href: miyaIntro.url,
+        download: "Astro-Maids-Miya-Intro.png",
         kind: "PNG",
         size: "731 KB",
       },
       {
-        name: "Maggie intro template",
+        name: "Miya intro template",
         description: "Blank message version",
-        href: "/docs/astro-maids-maggie-intro-template.png",
-        download: "Astro-Maids-Maggie-Intro-Template.png",
+        href: miyaTemplate.url,
+        download: "Astro-Maids-Miya-Intro-Template.png",
         kind: "PNG",
         size: "695 KB",
       },

@@ -15,3 +15,10 @@
 - [x] Refine the Grand Opening still share image.
 - [x] Render and inspect a seamless animated share preview.
 - [x] Connect homepage share tags and verify media loading and playback.
+
+# Miya identity update
+- [x] Update visible names, introductions and portrait defaults.
+- [x] Replace legacy portrait overrides and assistant artwork; preserve historical/legal records and old download links.
+- [x] Update and verify concierge/outbound voice-agent identity and knowledge; preserve voices and tools.
+- [x] Verify desktop/phone portraits, admin images, artwork download and 28 tests. Live video/mute/End passed once; a repeat used voice fallback.
+- [ ] Switch to Miya’s final Simli face — waiting for Cody’s new face ID.

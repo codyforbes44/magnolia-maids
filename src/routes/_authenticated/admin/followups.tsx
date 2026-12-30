@@ -151,7 +151,7 @@ function FollowupsPage() {
         <>
           <SectionCard
             title="Automation"
-            description="Maggie texts first when we have written SMS consent, and falls back to email."
+            description="Miya texts first when we have written SMS consent, and falls back to email."
           >
             <div className="space-y-4">
               <label className="flex items-start gap-3 text-sm">
@@ -179,7 +179,7 @@ function FollowupsPage() {
                 <span>
                   <span className="font-semibold">Include the voicemail transcription</span>
                   <span className="block text-xs text-muted-foreground">
-                    Repeats what Maggie left on voicemail inside the reminder text.
+                    Repeats what Miya left on voicemail inside the reminder text.
                   </span>
                 </span>
               </label>

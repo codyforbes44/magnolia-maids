@@ -274,7 +274,7 @@ function PersonDetail({
         },
       }),
     onSuccess: () => {
-      setFlash("Maggie will call them shortly.");
+      setFlash("Miya will call them shortly.");
       refresh();
     },
     onError: (e) => setFlash(e instanceof Error ? e.message : "Couldn't queue that call."),
@@ -318,7 +318,7 @@ function PersonDetail({
                   onClick={() => callMut.mutate()}
                   className="flex items-center justify-center gap-1.5 rounded-full bg-secondary px-3 py-2 text-xs font-bold text-primary disabled:opacity-50"
                 >
-                  <Sparkles className="h-3.5 w-3.5" /> Maggie call
+                  <Sparkles className="h-3.5 w-3.5" /> Miya call
                 </button>
                 <button
                   type="button"

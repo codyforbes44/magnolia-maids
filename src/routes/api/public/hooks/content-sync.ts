@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { runContentSync } from "@/lib/content-sync.server";
 
 /**
- * Daily cron entry point: refreshes Maggie's knowledge base from live app data
+ * Daily cron entry point: refreshes Miya's knowledge base from live app data
  * and verifies every public page still renders its content.
  */
 export const Route = createFileRoute("/api/public/hooks/content-sync")({

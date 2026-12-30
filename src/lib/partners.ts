@@ -3,7 +3,7 @@ import logoAsset from "@/assets/planit-logo.png.asset.json";
 /**
  * Partner perk: every Astro Maids client on a recurring plan gets the
  * plan.It "Family" package free for as long as they stay on the plan.
- * Single source of truth for site copy, emails, and Maggie's knowledge base.
+ * Single source of truth for site copy, emails, and Miya's knowledge base.
  */
 export const PLANIT = {
   name: "plan.It",

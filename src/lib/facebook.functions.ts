@@ -335,7 +335,7 @@ export const sendMessengerReply = createServerFn({ method: "POST" })
       messaging_type: "RESPONSE",
     });
     const res = await graph(`/${data.pageId}/messages`, token, { method: "POST", body });
-    // A human just took this thread over — pause Maggie there.
+    // A human just took this thread over — pause Miya there.
     try {
       const m = await import("@/lib/messenger-agent.server");
       await m.upsertThread({ thread_id: data.recipientId, page_id: data.pageId, person_id: data.recipientId });
@@ -360,7 +360,7 @@ export const sendMessengerReply = createServerFn({ method: "POST" })
   });
 
 /* ------------------------------------------------------------------ */
-/* Maggie in Messenger                                                 */
+/* Miya in Messenger                                                 */
 /* ------------------------------------------------------------------ */
 
 export type MessengerThreadState = {
@@ -371,7 +371,7 @@ export type MessengerThreadState = {
   lastAiReplyAt: string | null;
 };
 
-/** Global auto-reply switch plus per-person Maggie state for the inbox. */
+/** Global auto-reply switch plus per-person Miya state for the inbox. */
 export const getMessengerAgentState = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<{ enabled: boolean; threads: MessengerThreadState[] }> => {
@@ -425,7 +425,7 @@ export const setThreadAutoReply = createServerFn({ method: "POST" })
     return { ok: true as const, autoReply: data.autoReply };
   });
 
-/** Maggie reads the thread and writes a suggested reply — nothing is sent. */
+/** Miya reads the thread and writes a suggested reply — nothing is sent. */
 export const draftMessengerReply = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: { pageId: string; threadId: string; personId: string; personName?: string; origin: string }) =>
@@ -463,7 +463,7 @@ export const draftMessengerReply = createServerFn({ method: "POST" })
       personName: data.personName || "Facebook user",
       history,
     });
-    return { ok: Boolean(run.reply), draft: run.reply, error: run.error ?? (run.reply ? null : "Maggie had nothing to add.") };
+    return { ok: Boolean(run.reply), draft: run.reply, error: run.error ?? (run.reply ? null : "Miya had nothing to add.") };
   });
 
 export const importPagesFromToken = createServerFn({ method: "POST" })

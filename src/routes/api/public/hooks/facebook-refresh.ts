@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 /**
  * Hourly pg_cron job: pulls fresh Facebook Lead Ads submissions and Messenger
- * activity so Maggie engages even when a webhook delivery is missed.
+ * activity so Miya engages even when a webhook delivery is missed.
  */
 export const Route = createFileRoute("/api/public/hooks/facebook-refresh")({
   server: {

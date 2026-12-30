@@ -28,7 +28,7 @@ export const Route = createFileRoute("/_authenticated/admin/calls")({
   head: () => ({
     meta: [
       { title: "Admin — Outbound calls | Astro Maids" }, { name: "description", content: "Admin — Outbound calls — Astro Maids in Dallas, Texas." }, { property: "og:title", content: "Admin — Outbound calls | Astro Maids" }, { property: "og:description", content: "Admin — Outbound calls — Astro Maids in Dallas, Texas." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-      { name: "description", content: "Queue, assign, and review Maggie's outbound follow-up calls." },
+      { name: "description", content: "Queue, assign, and review Miya's outbound follow-up calls." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -152,7 +152,7 @@ function CallsPage() {
     try {
       const res: any = await dialNow({ data: { id } });
       if (res.ok) {
-        setNotice(res.outsideWindow ? "Dialing now (note: outside the 8am–8pm window)." : "Maggie is dialing now.");
+        setNotice(res.outsideWindow ? "Dialing now (note: outside the 8am–8pm window)." : "Miya is dialing now.");
       } else {
         setError(res.error ?? `Call not placed (${res.reason}).`);
       }
@@ -180,7 +180,7 @@ function CallsPage() {
     <div className="space-y-6">
       <AdminPageHeader
         title="Outbound calls"
-        description="Queue Maggie to call leads, clients, and applicants. Calls dial from (214) 978-6445 between 8am and 8pm Central."
+        description="Queue Miya to call leads, clients, and applicants. Calls dial from (214) 978-6445 between 8am and 8pm Central."
         actions={
           <>
           <span className="mr-2 inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-xs font-semibold text-muted-foreground">
@@ -501,7 +501,7 @@ function NewCallForm({ onCreate, onDone }: { onCreate: any; onDone: () => void }
   }
 
   return (
-    <SectionCard title="Queue a new call" description="Maggie will introduce herself, reference the context you give her, and follow the purpose.">
+    <SectionCard title="Queue a new call" description="Miya will introduce herself, reference the context you give her, and follow the purpose.">
       <form
         className="grid gap-4 md:grid-cols-2"
         onSubmit={async (e) => {
@@ -551,7 +551,7 @@ function NewCallForm({ onCreate, onDone }: { onCreate: any; onDone: () => void }
           <input type="datetime-local" value={form.scheduledAt} onChange={(e) => set("scheduledAt", e.target.value)} className={inputClass} />
         </div>
         <div className="md:col-span-2">
-          <label className="text-sm font-semibold">What should Maggie know?</label>
+          <label className="text-sm font-semibold">What should Miya know?</label>
           <textarea
             rows={4}
             value={form.contextNote}

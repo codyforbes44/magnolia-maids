@@ -1,8 +1,8 @@
-/** Server-only helpers for Maggie's outbound follow-up calls. */
+/** Server-only helpers for Miya's outbound follow-up calls. */
 
 const API = "https://api.elevenlabs.io/v1";
 
-/** ElevenLabs phone number registered for Astro Maids: (214) 978-6445 ("Maggie"). */
+/** ElevenLabs phone number registered for Astro Maids: (214) 978-6445 ("Miya"). */
 export const ASTRO_PHONE_NUMBER_ID = "phnum_0901kzt3f9a0ed7b1n9gsd64xvgz";
 
 export const CALL_PURPOSES = [

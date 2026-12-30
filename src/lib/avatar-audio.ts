@@ -1,6 +1,6 @@
 import { AVATAR_MAX_SESSION_SECONDS } from "./avatar-access";
 
-/** Size of each piece of Maggie's voice handed to the avatar: 100 ms of 16 kHz PCM16. */
+/** Size of each piece of Miya's voice handed to the avatar: 100 ms of 16 kHz PCM16. */
 export const AVATAR_FRAME_BYTES = 3200;
 /** Longest a caption waits for the avatar to start saying it. */
 export const CAPTION_MAX_HOLD_MS = 2500;
@@ -55,7 +55,7 @@ export function avatarWarningDelayMs(): number {
 
 export type MaggieStatus = "Ready to help" | "Connecting…" | "Listening" | "Thinking…" | "Speaking…";
 
-/** The status shown under Maggie's face. */
+/** The status shown under Miya's face. */
 export function maggieStatus(input: {
   connected: boolean;
   connecting: boolean;

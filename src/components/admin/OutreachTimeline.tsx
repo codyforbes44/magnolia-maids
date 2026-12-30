@@ -34,7 +34,7 @@ function when(at: string) {
   });
 }
 
-/** Every Maggie touch on this record: what went out, when, how, and whether it landed. */
+/** Every Miya touch on this record: what went out, when, how, and whether it landed. */
 export function OutreachTimeline({ table, id }: { table: Source; id: string }) {
   const load = useServerFn(getOutreachTimeline);
   const [items, setItems] = useState<OutreachItem[] | null>(null);

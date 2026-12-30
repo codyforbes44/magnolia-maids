@@ -89,7 +89,7 @@ export const Route = createFileRoute("/api/public/agent/send-text")({
           .filter(Boolean)
           .join(" ");
 
-        // The caller verbally asked Maggie to text them during a live call —
+        // The caller verbally asked Miya to text them during a live call —
         // record that opt-in so later touches are covered too.
         const { recordSmsOptIn } = await import("@/lib/sms.server");
         await recordSmsOptIn(to, "verbal-agent");
@@ -109,9 +109,9 @@ export const Route = createFileRoute("/api/public/agent/send-text")({
           const { interactionNoticeEmail } = await import("@/lib/email/interaction-notice");
           const { sendResendEmail, NOTIFY_EMAIL } = await import("@/lib/resend.server");
           const notice = interactionNoticeEmail({
-            title: "Maggie texted a visitor",
+            title: "Miya texted a visitor",
             emoji: "💬",
-            subject: `[Maggie text] ${to}`,
+            subject: `[Miya text] ${to}`,
             rows: [
               ["To", to],
               ["Link", link ?? "none"],

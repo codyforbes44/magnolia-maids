@@ -3,7 +3,7 @@ import type { Rendered } from "./templates";
 
 export type AgentMessageInput = {
   name?: string | null;
-  /** Plain-language body Maggie dictated on the call. */
+  /** Plain-language body Miya dictated on the call. */
   message: string;
   subject?: string | null;
   /** Optional quote/booking recap rows. */
@@ -21,21 +21,21 @@ export function agentMessageEmail(i: AgentMessageInput): Rendered {
     .join("");
 
   const body = `
-    ${paragraph(`Hi <strong>${esc(who)}</strong>, it's Maggie from Astro Maids 🌿`)}
+    ${paragraph(`Hi <strong>${esc(who)}</strong>, it's Miya from Astro Maids 🌿`)}
     ${paragraphs}
     ${i.details?.length ? `${heading("Your details")}${kvTable(i.details)}` : ""}
     ${callout(
       "Questions?",
-      `Call or text <a href="tel:${esc(SITE.phone.replace(/[^0-9+]/g, ""))}">${esc(SITE.phone)}</a> — we answer during business hours, and Maggie is on the site around the clock.`,
+      `Call or text <a href="tel:${esc(SITE.phone.replace(/[^0-9+]/g, ""))}">${esc(SITE.phone)}</a> — we answer during business hours, and Miya is on the site around the clock.`,
     )}
   `;
 
   return {
     subject: i.subject?.trim() || "Following up from your Astro Maids chat",
     html: renderLayout(body, {
-      heroTitle: "A note from Maggie",
+      heroTitle: "A note from Miya",
       heroEmoji: "🌸",
-      preview: "Here are the details from your conversation with Maggie.",
+      preview: "Here are the details from your conversation with Miya.",
       ctaUrl: i.ctaUrl || undefined,
       ctaLabel: i.ctaUrl ? i.ctaLabel || "Get my instant quote" : undefined,
     }),

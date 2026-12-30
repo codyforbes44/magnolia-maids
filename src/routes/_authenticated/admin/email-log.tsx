@@ -20,7 +20,7 @@ export const Route = createFileRoute("/_authenticated/admin/email-log")({
       {
         name: "description",
         content:
-          "Read every email Maggie and the Astro Maids site sent, including the full message body, recipient, and delivery status.",
+          "Read every email Miya and the Astro Maids site sent, including the full message body, recipient, and delivery status.",
       },
       { name: "robots", content: "noindex" },
     ],
@@ -86,7 +86,7 @@ function EmailLogPage() {
     <div>
       <AdminPageHeader
         title="Email log"
-        description="Every email sent from the site and by Maggie — open one to read the exact message the customer received."
+        description="Every email sent from the site and by Miya — open one to read the exact message the customer received."
         actions={
           <>
             <button
@@ -117,7 +117,7 @@ function EmailLogPage() {
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard label="Emails" value={rows.length} hint="Most recent 200 matching" />
         <StatCard label="Delivery failures" value={failed} tone={failed ? "warn" : "default"} />
-        <StatCard label="Maggie follow-ups" value={maggie} />
+        <StatCard label="Miya follow-ups" value={maggie} />
       </div>
 
       <SectionCard title="Search" description="Match on recipient, subject, message body, or error.">

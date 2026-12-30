@@ -22,7 +22,7 @@ export function facebookHiringFollowup(i: FacebookHiringFollowupInput, planitCod
   const availability = val(i.availability, "");
 
   const body = `
-    ${paragraph(`Hi <strong>${esc(first)}</strong>, it's Maggie with Astro Maids — thank you for reaching out about ${esc(role)} through our Facebook ad.`)}
+    ${paragraph(`Hi <strong>${esc(first)}</strong>, it's Miya with Astro Maids — thank you for reaching out about ${esc(role)} through our Facebook ad.`)}
     ${paragraph(
       isBlank(area)
         ? `We're a locally owned, upscale home cleaning company based in Dallas, serving North Dallas and Collin County.`
@@ -57,7 +57,7 @@ export function facebookHiringFollowup(i: FacebookHiringFollowupInput, planitCod
       ctaLabel: "See the role details",
       ctaUrl: `${SITE.url}/about/careers`,
       footerNote:
-        "— Maggie & the Astro Maids team · Upscale home cleaning for North Dallas, the Park Cities, and Collin County.",
+        "— Miya & the Astro Maids team · Upscale home cleaning for North Dallas, the Park Cities, and Collin County.",
     }),
   };
 }

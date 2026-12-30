@@ -45,9 +45,9 @@ describe("video limit notice", () => {
   });
 });
 
-describe("status under Maggie's face", () => {
+describe("status under Miya's face", () => {
   const base = { connected: true, connecting: false, speaking: false, voice: true, lastSpeaker: null } as const;
-  it("follows what Maggie is doing", () => {
+  it("follows what Miya is doing", () => {
     expect(maggieStatus({ ...base, connected: false })).toBe("Ready to help");
     expect(maggieStatus({ ...base, connected: false, connecting: true })).toBe("Connecting…");
     expect(maggieStatus({ ...base, speaking: true, lastSpeaker: "user" })).toBe("Speaking…");

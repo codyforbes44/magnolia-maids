@@ -8,7 +8,7 @@ const json = (body: unknown, status = 200) =>
   });
 
 /**
- * Hands the browser a short-lived Simli session token so Maggie's live avatar
+ * Hands the browser a short-lived Simli session token so Miya's live avatar
  * can appear. The Simli key stays on the server; sessions are capped in length
  * and guests are limited per day. Any failure lets the chat fall back to
  * regular voice.

@@ -38,7 +38,7 @@ export function planitCodeCustomer(req: PlanitCodeRequest, code: string): Render
   };
 }
 
-/** Owner copy so Maggie/admin can follow up on the interest. */
+/** Owner copy so Miya/admin can follow up on the interest. */
 export function planitCodeAdmin(req: PlanitCodeRequest, code: string): Rendered {
   const body = `
     ${paragraph(`Someone requested the plan.It ${esc(PLANIT.plan)} code from the perk page.`)}

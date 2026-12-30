@@ -21,7 +21,7 @@ function transcriptHtml(turns: TranscriptTurn[]) {
   const rows = turns
     .map((t) => {
       const agent = /agent|assistant|maggie|ai/i.test(t.role);
-      const who = agent ? "Maggie" : "Visitor";
+      const who = agent ? "Miya" : "Visitor";
       const color = agent ? BRAND.primary : BRAND.ink;
       return `<tr><td style="padding:8px 0;border-bottom:1px solid ${BRAND.hairline};vertical-align:top;width:96px;color:${color};font-weight:700;font-size:13px">${esc(who)}${
         t.time ? `<br /><span style="color:${BRAND.muted};font-weight:400;font-size:11px">${esc(t.time)}</span>` : ""

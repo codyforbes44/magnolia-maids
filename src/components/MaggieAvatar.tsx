@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Maggie's video stage: her portrait while the live avatar connects, fading
+ * Miya's video stage: her portrait while the live avatar connects, fading
  * into the live picture on its first frame. Sound comes from the session's own
  * audio element, so this video stays muted.
  */
@@ -12,7 +12,7 @@ export function MaggieAvatar({
 }: {
   stream: MediaStream | null;
   poster: string;
-  /** Tailwind object-position class that keeps Maggie's face in view when the stage crops. */
+  /** Tailwind object-position class that keeps Miya's face in view when the stage crops. */
   position?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -47,7 +47,7 @@ export function MaggieAvatar({
         muted
         onPlaying={() => setPlaying(true)}
         onTimeUpdate={() => setPlaying(true)}
-        aria-label="Maggie, Astro Maids' AI assistant, live on video"
+        aria-label="Miya, Astro Maids' AI assistant, live on video"
         className={`absolute inset-0 h-full w-full object-cover ${position} transition-opacity ${liveAtMount.current ? "duration-150" : "duration-500"} ${playing ? "opacity-100" : "opacity-0"}`}
       />
     </>

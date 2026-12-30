@@ -229,7 +229,7 @@ function FacebookAdminPage() {
       setAgentEnabled(state.enabled);
       setThreadStates(Object.fromEntries(state.threads.map((t) => [t.threadId, t])));
     } catch {
-      /* Maggie state is optional — the inbox still works without it. */
+      /* Miya state is optional — the inbox still works without it. */
     }
   }
 
@@ -239,7 +239,7 @@ function FacebookAdminPage() {
     setAgentEnabled(next);
     try {
       await saveAutoReply({ data: { enabled: next } });
-      setNotice(next ? "Maggie will now answer new Messenger messages." : "Maggie's auto-replies are paused.");
+      setNotice(next ? "Miya will now answer new Messenger messages." : "Miya's auto-replies are paused.");
     } catch (e: any) {
       setAgentEnabled(!next);
       setError(String(e.message ?? e));
@@ -281,7 +281,7 @@ function FacebookAdminPage() {
         },
       });
       if (res.draft) setDmDraft(res.draft);
-      else setError(res.error ?? "Maggie could not draft a reply.");
+      else setError(res.error ?? "Miya could not draft a reply.");
     } catch (e: any) {
       setError(String(e.message ?? e));
     } finally {
@@ -707,7 +707,7 @@ function FacebookAdminPage() {
                       className="h-4 w-4"
                     />
                     <span>
-                      <span className="font-semibold">Let Maggie answer Messenger automatically</span>
+                      <span className="font-semibold">Let Miya answer Messenger automatically</span>
                       <span className="block text-xs text-muted-foreground">
                         She answers questions, quotes real prices, captures leads and books jobs. Replying yourself
                         pauses her on that conversation.
@@ -754,7 +754,7 @@ function FacebookAdminPage() {
                               )}
                               {maggieState(t.personId)?.autoReply === false && (
                                 <span className="mt-1 ml-1 inline-block rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
-                                  Maggie paused
+                                  Miya paused
                                 </span>
                               )}
                             </button>
@@ -778,7 +778,7 @@ function FacebookAdminPage() {
                                   onChange={(e) => void toggleThreadAutoReply(e.target.checked)}
                                   className="h-3.5 w-3.5"
                                 />
-                                Maggie may auto-reply here
+                                Miya may auto-reply here
                               </label>
                               {maggieState(activeThread.personId)?.handoffReason && (
                                 <span className="text-amber-700">
@@ -838,7 +838,7 @@ function FacebookAdminPage() {
                                 disabled={drafting || !activeThread.personId}
                                 className="rounded-md border border-primary px-4 py-2 text-sm font-semibold text-brand disabled:opacity-60"
                               >
-                                {drafting ? "Thinking…" : "Draft with Maggie"}
+                                {drafting ? "Thinking…" : "Draft with Miya"}
                               </button>
                             </div>
                           </>

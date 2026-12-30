@@ -1039,7 +1039,7 @@ function StepContact({
         <ContactPrefPicker
           value={data.contactPref}
           onChange={(v) => update("contactPref", v)}
-          label="How should Maggie follow up?"
+          label="How should Miya follow up?"
         />
         {error && (
           <p

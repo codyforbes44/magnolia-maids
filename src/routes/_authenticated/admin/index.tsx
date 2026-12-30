@@ -127,7 +127,7 @@ function OverviewPage() {
         created_at: new Date().toISOString(),
       });
       if (r.status === "ok")
-        toast.success("Content synced — Maggie's knowledge base is current.");
+        toast.success("Content synced — Miya's knowledge base is current.");
       else toast.warning(`Content sync: ${r.status}`, { description: r.notes ?? undefined });
     } catch (e) {
       toast.error("Could not run the sync", {
@@ -555,7 +555,7 @@ function OverviewPage() {
       <div className="mt-6">
         <SectionCard
           title="Daily content sync"
-          description="Rebuilds Maggie's knowledge base from live pricing, services, campaigns, FAQs, service areas and the community guide, then checks every public page"
+          description="Rebuilds Miya's knowledge base from live pricing, services, campaigns, FAQs, service areas and the community guide, then checks every public page"
           action={
             <button
               type="button"

@@ -45,7 +45,7 @@ function playPcm16(frames: Uint8Array[]) {
 }
 
 /**
- * Runs Maggie's live Simli avatar. The caller feeds it the agent's spoken audio
+ * Runs Miya's live Simli avatar. The caller feeds it the agent's spoken audio
  * (16 kHz PCM16) and it plays lip-synced video plus the voice. `videoRef` and
  * `audioRef` must be attached to always-mounted elements; show the picture
  * anywhere by rendering `stream` in another <video>.
@@ -241,7 +241,7 @@ export function useSimliAvatar(handlers: { onEnded: () => void; onSpeakingChange
     });
   }, []);
 
-  /** True while Maggie's voice should come from the avatar rather than directly. */
+  /** True while Miya's voice should come from the avatar rather than directly. */
   const routesVoice = useCallback(
     () => phaseRef.current === "live" || (phaseRef.current === "connecting" && bufferingRef.current),
     [],

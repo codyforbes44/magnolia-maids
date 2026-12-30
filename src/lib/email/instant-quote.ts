@@ -39,7 +39,7 @@ export function instantQuoteFollowup(i: InstantQuoteFollowupInput): Rendered {
       heroSubtitle: "Flat rate. No walkthrough. No obligation.",
       ctaLabel: "Get my instant price",
       ctaUrl,
-      footerNote: "— Maggie & the Astro Maids team · Upscale home cleaning for North Dallas, the Park Cities, and Collin County.",
+      footerNote: "— Miya & the Astro Maids team · Upscale home cleaning for North Dallas, the Park Cities, and Collin County.",
     }),
   };
 }

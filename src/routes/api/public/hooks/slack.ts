@@ -64,7 +64,7 @@ export const Route = createFileRoute("/api/public/hooks/slack")({
           );
           return Response.json({
             response_type: "ephemeral",
-            text: "On it — Maggie is looking that up…",
+            text: "On it — Miya is looking that up…",
           });
         }
 

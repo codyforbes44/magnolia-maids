@@ -16,8 +16,8 @@ import {
 export const Route = createFileRoute("/_authenticated/admin/maggie-images")({
   head: () => ({
     meta: [
-      { title: "Admin — Maggie images | Astro Maids" }, { name: "description", content: "Admin — Maggie images — Astro Maids in Dallas, Texas." }, { property: "og:title", content: "Admin — Maggie images | Astro Maids" }, { property: "og:description", content: "Admin — Maggie images — Astro Maids in Dallas, Texas." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-      { name: "description", content: "Upload and manage the chatbot artwork for Maggie." },
+      { title: "Admin — Miya images | Astro Maids" }, { name: "description", content: "Admin — Miya images — Astro Maids in Dallas, Texas." }, { property: "og:title", content: "Admin — Miya images | Astro Maids" }, { property: "og:description", content: "Admin — Miya images — Astro Maids in Dallas, Texas." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
+      { name: "description", content: "Upload and manage the chatbot artwork for Miya." },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -39,7 +39,7 @@ const SLOTS: { slot: Slot; key: string; title: string; description: string; fall
     slot: "portrait",
     key: MAGGIE_PORTRAIT_KEY,
     title: "Fullscreen portrait",
-    description: "Large artwork shown beside the chat in immersive fullscreen mode. Tall image, at least 896×1344.",
+    description: "Large artwork shown beside the chat in immersive fullscreen mode. Square or tall image, at least 512×512.",
     fallback: DEFAULT_MAGGIE_IMAGES.portrait,
     aspect: "h-48 w-32 rounded-2xl object-cover",
   },
@@ -103,7 +103,7 @@ function MaggieImagesPage() {
 
       await saveSetting(key, signed.signedUrl);
       setUrls((prev) => ({ ...prev, [slot]: signed.signedUrl }));
-      setStatus("Image updated — Maggie is using it now.");
+      setStatus("Image updated — Miya is using it now.");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Upload failed.");
     } finally {
@@ -118,7 +118,7 @@ function MaggieImagesPage() {
     try {
       await saveSetting(key, null);
       setUrls((prev) => ({ ...prev, [slot]: null }));
-      setStatus("Reverted to the built-in illustration.");
+      setStatus("Reverted to Miya’s default portrait.");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not reset the image.");
     } finally {
@@ -129,8 +129,8 @@ function MaggieImagesPage() {
   return (
     <div className="space-y-6">
       <AdminPageHeader
-        title="Maggie images"
-        description="Upload the artwork Maggie uses across the chat experience."
+        title="Miya images"
+        description="Upload the artwork Miya uses across the chat experience."
       />
 
       {error && (
@@ -198,7 +198,7 @@ function SlotCard({
         />
         <div className="flex-1 space-y-3">
           <p className="text-xs text-muted-foreground">
-            {current ? "Custom image in use." : "Using the built-in illustration."}
+            {current ? "Custom image in use." : "Using Miya’s default portrait."}
           </p>
           <div className="flex flex-wrap gap-2">
             <button

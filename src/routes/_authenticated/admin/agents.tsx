@@ -23,7 +23,7 @@ export const Route = createFileRoute("/_authenticated/admin/agents")({
       { title: "Admin — Voice agents | Astro Maids" }, { name: "description", content: "Admin — Voice agents — Astro Maids in Dallas, Texas." }, { property: "og:title", content: "Admin — Voice agents | Astro Maids" }, { property: "og:description", content: "Admin — Voice agents — Astro Maids in Dallas, Texas." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
       {
         name: "description",
-        content: "Manage Maggie's voice agents, prompts, voices, and knowledge base.",
+        content: "Manage Miya's voice agents, prompts, voices, and knowledge base.",
       },
       { name: "robots", content: "noindex" },
     ],
@@ -207,7 +207,7 @@ function AgentsPage() {
     <div className="space-y-6">
       <AdminPageHeader
         title="Voice agents"
-        description="Maggie's ElevenLabs agents — prompts, voices, knowledge base, and usage."
+        description="Miya's ElevenLabs agents — prompts, voices, knowledge base, and usage."
         actions={
           <>
             <button className={btn()} onClick={() => void loadAgent(agentId)} disabled={loading}>
@@ -269,7 +269,7 @@ function AgentsPage() {
       ) : (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div className="space-y-6">
-            <SectionCard title="Phone & texting" description="Maggie calls and texts from this Twilio number.">
+            <SectionCard title="Phone & texting" description="Miya calls and texts from this Twilio number.">
               <p className="text-sm"><a className="font-semibold text-primary underline" href="tel:+12149786445">(214) 978-6445</a> · live on Twilio for calls and texts</p>
             </SectionCard>
             <SectionCard title="Conversation" description="How this agent greets and behaves.">
