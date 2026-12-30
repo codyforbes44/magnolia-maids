@@ -5,7 +5,6 @@ import { QuoteCallCTA } from "@/components/QuoteCallCTA";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AccountPromo } from "@/components/AccountPromo";
 import { ShareButtons } from "@/components/ShareButtons";
-import { useInViewOnce, useCountUp } from "@/hooks/useInViewOnce";
 import mascot from "@/assets/astro-mark.webp";
 import dallasHome from "@/assets/dallas-home.jpg";
 import heroAbout from "@/assets/hero-about.webp";
@@ -273,14 +272,12 @@ function AboutPage() {
 }
 
 function StatsStrip() {
-  const { ref, inView } = useInViewOnce<HTMLDivElement>();
-  const hoods = useCountUp(12, inView);
   return (
-    <section ref={ref} className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8 -mt-8 md:-mt-12 relative z-10">
+    <section className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8 -mt-8 md:-mt-12 relative z-10">
       <div className="rounded-2xl sm:rounded-3xl bg-card border border-border shadow-brand p-5 sm:p-6 md:p-8 grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
           { v: "Mon–Fri", l: "8:00 AM–5:00 PM CST" },
-          { v: `${hoods}+`, l: "Communities served" },
+          { v: "12+", l: "Communities served" },
           { v: "100%", l: "Locally owned" },
           { v: "24 hr", l: "Astro Guarantee" },
         ].map((s) => (

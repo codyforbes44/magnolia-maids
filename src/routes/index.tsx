@@ -625,20 +625,16 @@ function Index() {
           <p className="text-primary font-bold text-sm uppercase tracking-wider">Our promises</p>
           <h2 className="mt-2 font-display text-3xl sm:text-4xl md:text-5xl font-semibold">What every Dallas home gets</h2>
         </div>
-        <div className="mt-12 relative">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-background to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-background to-transparent z-10" />
-          <div className="flex gap-6 w-max animate-marquee">
-            {[...promises, ...promises].map((r, i) => (
-              <figure key={i} className="w-[270px] sm:w-[340px] shrink-0 rounded-3xl bg-card border border-border p-5 sm:p-6 shadow-sm hover:shadow-brand transition">
-                <div className="flex items-center justify-between">
-                  <div className="font-display text-lg font-semibold">{r.title}</div>
-                  <span className="text-xl">{r.emoji}</span>
-                </div>
-                <p className="mt-3 text-base leading-relaxed text-muted-foreground">{r.body}</p>
-              </figure>
-            ))}
-          </div>
+        <div className="mt-12 mx-auto max-w-7xl px-4 sm:px-5 md:px-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {promises.map((r) => (
+            <figure key={r.title} className="h-full rounded-3xl bg-card border border-border p-5 sm:p-6 shadow-sm hover:shadow-brand transition">
+              <div className="flex items-center justify-between">
+                <div className="font-display text-lg font-semibold">{r.title}</div>
+                <span className="text-xl">{r.emoji}</span>
+              </div>
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground">{r.body}</p>
+            </figure>
+          ))}
         </div>
       </section>
 

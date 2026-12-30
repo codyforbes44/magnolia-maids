@@ -18,7 +18,7 @@ export const Route = createFileRoute("/airbnb-turnover")({
       {
         name: "description",
         content:
-          "Guest-ready Airbnb turnover cleaning in Dallas from $149. 2-hour flips, hotel-grade linen swap, photo checklists, and restock alerts.",
+          "Guest-ready Airbnb turnover cleaning in Dallas from $139. 2-hour flips, hotel-grade linen swap, photo checklists, and restock alerts.",
       },
       { name: "keywords", content: "Airbnb cleaning Dallas, short-term rental turnover, VRBO cleaning, vacation rental cleaners Collin County, Airbnb turnover service" },
       { property: "og:title", content: "Airbnb Turnover Cleaning in Dallas | Astro Maids" },
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/airbnb-turnover")({
         children: JSON.stringify(serviceSchema({
           name: "Airbnb Turnover Cleaning",
           description: "Same-day, guest-ready turnover cleaning for short-term rentals in Dallas, TX and around Collin County — linen swaps, restaging, and a photo checklist.",
-          price: 119,
+          price: 139,
           url: "/airbnb-turnover",
         })),
       },
@@ -143,6 +143,7 @@ function AirbnbTurnoverPage() {
             <p className="mt-5 text-lg md:text-xl text-primary-foreground/90 max-w-xl">
               Astro Maids is Dallas's short-term rental turnover crew — hotel-grade linens, photo checklists, and restock alerts so your 5-star streak stays untouched.
             </p>
+            <p className="mt-4 text-base font-semibold text-primary-foreground">Turnover pricing starts at $139</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/booking"
@@ -237,10 +238,10 @@ function AirbnbTurnoverPage() {
             <p className="mt-4 text-primary-foreground/90 text-lg max-w-xl">Flat-rate per flip. Linens, restock check, and photo report included. Recurring hosts save up to 15%.</p>
             <ul className="mt-6 grid sm:grid-cols-2 gap-3 text-primary-foreground/95">
               {[
-                "Studio · from $149",
-                "1 BR / 1 BA · from $139",
-                "2 BR / 2 BA · from $219",
-                "3 BR / 2 BA · from $209",
+                "Studio · from $139",
+                "1 BR / 1 BA · from $149",
+                "2 BR / 2 BA · from $209",
+                "3 BR / 2 BA · from $219",
                 "Add linen inventory · +$25",
                 "Same-day rush flip · +$40",
               ].map((l) => (
