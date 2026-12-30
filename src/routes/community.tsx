@@ -206,8 +206,8 @@ function CommunityPage() {
             Living well around <span className="text-accent-strong">North Dallas and Collin County</span>
           </h1>
           <p className="mt-5 max-w-2xl text-base md:text-lg text-primary-foreground/90">
-            Today's forecast, the places we love on the water, and what each season does to a home
-            in North Dallas — gathered by the crew that cleans here every week.
+            Today's forecast, the Dallas places we love, and what each season does to a home
+            in North Dallas — gathered by the founding team opening here February 1, 2027.
           </p>
           <div className="mt-7 flex flex-col sm:flex-row gap-3">
             <Link
@@ -286,7 +286,7 @@ function CommunityPage() {
           </h2>
           <p className="mt-3 text-muted-foreground">
             Hours, fees, and event schedules change with the season, so every entry links to the
-            official source — check it before you load the truck.
+            official source — check it before you head out.
           </p>
         </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -315,7 +315,7 @@ function CommunityPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-5 md:px-8 py-14 md:py-20">
           <div className="max-w-2xl">
             <h2 className="font-display text-3xl sm:text-4xl font-semibold">
-              Hosting on the water this weekend?
+              Hosting in Dallas this weekend?
             </h2>
             <p className="mt-3 text-muted-foreground">
               Short-term rentals near Legacy West, The Star, and SMU fill up fast on event weekends. These are the services
@@ -396,7 +396,7 @@ function CommunityPage() {
       </section>
 
       <QuoteCallCTA
-        heading="Spend the weekend on the water, not on the floors"
+        heading="Spend the weekend out in Dallas, not on the floors"
         body="Flat pricing before you book — or call and we'll quote it with you over the phone."
       />
 

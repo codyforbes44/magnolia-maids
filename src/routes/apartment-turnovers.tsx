@@ -619,7 +619,7 @@ function ApartmentTurnoversPage() {
         <div className="mt-10 rounded-3xl bg-gradient-to-br from-brand-navy to-primary p-8 text-center text-primary-foreground">
           <h3 className="font-display text-2xl font-semibold md:text-3xl">Have units sitting vacant right now?</h3>
           <p className="mx-auto mt-2 max-w-xl text-primary-foreground/90">
-            Call the property turnover desk and we'll get a crew scheduled while the proposal is being written.
+            Call our team and we'll get a crew scheduled while the proposal is being written.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <a

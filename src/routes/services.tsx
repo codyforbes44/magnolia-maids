@@ -72,18 +72,18 @@ export const Route = createFileRoute("/services")({
       {
         name: "description",
         content:
-          "Standard, deep, move-in/out, Collin County Airbnb turnover, event, and office cleaning across Dallas, TX and North Dallas. Vetted, insured crews.",
+          "Fresh, Bright, and Deep cleans, move-in/out, Airbnb turnovers, and event cleaning across Dallas, TX and North Dallas. Vetted, insured crews.",
       },
       {
         name: "keywords",
         content:
-          "cleaning services Dallas TX, deep cleaning Dallas, move out cleaning Dallas Texas, office cleaning Dallas TX, commercial cleaning North Dallas, maid service North Dallas, house cleaners near me Dallas",
+          "cleaning services Dallas TX, deep cleaning Dallas, move out cleaning Dallas Texas, maid service North Dallas, house cleaners near me Dallas",
       },
       { property: "og:title", content: "Cleaning Services in Dallas, TX | Astro Maids" },
       {
         property: "og:description",
         content:
-          "From weekly refreshes and deep cleans to move-outs and after-hours office cleaning, we handle every kind of Dallas space.",
+          "From recurring refreshes and deep cleans to move-outs and Airbnb turnovers, we handle every kind of Dallas home.",
       },
       { property: "og:url", content: "https://astromaids.com/services" },
       { property: "og:image", content: "https://astromaids.com/og-astro-maids.jpg" },
@@ -133,17 +133,17 @@ export const Route = createFileRoute("/services")({
   }),
 });
 
-type ServiceKey = "standard" | "deep" | "airbnb" | "move" | "prep" | "party" | "office";
+type ServiceKey = "standard" | "bright" | "deep" | "airbnb" | "move" | "prep" | "party";
 
 /** Map page tabs → canonical rate keys in src/lib/pricing.ts. */
 const CANON: Record<ServiceKey, CanonServiceKey> = {
   standard: "Standard Clean",
+  bright: "Bright Clean",
   deep: "Deep Clean",
   airbnb: "Airbnb Turnover",
   move: "Move In / Out",
   prep: "Pre-Event Prep",
   party: "Post-Party",
-  office: "Office Cleaning",
 };
 
 const services: Record<
@@ -164,7 +164,7 @@ const services: Record<
     icon: Home,
     title: "Fresh",
     tag: "Signature plan",
-    desc: "Weekly, biweekly, or monthly upkeep so your home always feels fresh.",
+    desc: "Our base clean — weekly, biweekly, or monthly upkeep so your home always feels fresh.",
     baseHours: 1.5,
     hoursPerBed: 0.5,
     best: "Best for tidy homes on a regular rhythm",
@@ -172,8 +172,24 @@ const services: Record<
     items: [
       "Dust & wipe all surfaces",
       "Vacuum & mop floors",
-      "Kitchen & bathrooms refresh",
+      "Kitchen & bathrooms cleaned",
       "Beds made & trash out",
+    ],
+  },
+  bright: {
+    icon: Star,
+    title: "Bright Clean",
+    tag: "Fresh plus detail",
+    desc: "Everything in Fresh, plus the detail work that makes a home look finished.",
+    baseHours: 2.25,
+    hoursPerBed: 0.6,
+    best: "Best for homes that want the details kept up every visit",
+    color: "primary",
+    items: [
+      "Everything in Fresh",
+      "Baseboards & interior doors",
+      "Interior windows",
+      "Appliance fronts",
     ],
   },
   deep: {
@@ -186,25 +202,25 @@ const services: Record<
     best: "Best when it's been a minute since the last clean",
     color: "sage",
     items: [
-      "Everything in Fresh",
-      "Baseboards, vents & fans",
-      "Inside microwave & oven",
-      "Tile, grout & shower scrub",
+      "Everything in Bright",
+      "Vents & light fixtures",
+      "Inside appliances",
+      "Grout scrubbing",
     ],
   },
   airbnb: {
     icon: KeyRound,
     title: "Airbnb Turnover",
-    tag: "Collin County hosts",
+    tag: "Short-term rental hosts",
     desc: "Guest-ready flips between stays for Dallas and Collin County short-term rentals — linens, staging photos, and restock alerts included.",
     baseHours: 1.5,
     hoursPerBed: 0.4,
-    best: "Best for Collin County hosts on tight weekend turnarounds",
+    best: "Best for North Dallas and Collin County hosts on tight turnarounds",
     color: "sage",
     items: [
       "Same-day 2-hour flips",
       "Hotel-grade linen swap",
-      "Sand & lake-grit entry reset",
+      "Entry, patio & trash reset",
       "Photo checklist per turn",
     ],
   },
@@ -256,22 +272,6 @@ const services: Record<
       "Deodorizing & fresh air",
     ],
   },
-  office: {
-    icon: Briefcase,
-    title: "Office Cleaning",
-    tag: "Small business",
-    desc: "Offices, clinics, salons, and Main Street storefronts in Dallas — cleaned after hours or before you open.",
-    baseHours: 2,
-    hoursPerBed: 0.4,
-    best: "Best for small business suites under 5,000 sq ft",
-    color: "forest",
-    items: [
-      "After-hours & weekend crews",
-      "Desks, breakroom & restrooms",
-      "Trash, recycling & restock",
-      "Insured, background-checked staff",
-    ],
-  },
 };
 
 const timeline = [
@@ -293,15 +293,15 @@ const timeline = [
 const faqs = [
   {
     q: "How do you calculate my price?",
-    a: `Every flat rate includes a ${INCLUDED_BEDROOMS} bedroom / ${INCLUDED_BATHROOMS} bathroom home. We add a small amount only for bedrooms and bathrooms above that, then apply your recurring discount. Add-ons are optional. The number you see is the number you pay — no surprises.`,
+    a: `Your price is set by home size (square footage) together with bedrooms and bathrooms — the quote tool asks for all three. Every flat rate starts from a ${INCLUDED_BEDROOMS} bedroom / ${INCLUDED_BATHROOMS} bathroom home under 1,200 sq ft; larger square footage and extra rooms adjust it, then your recurring discount applies. Add-ons are optional. The number you see is the number you pay — no surprises.`,
   },
   {
     q: "Do you bring supplies?",
-    a: "Yes — cleaners, cloths, tools, everything. Eco add-on swaps in plant-based products.",
+    a: "Yes — cleaners, cloths, tools, everything. Eco-safe, plant-based products are included by default at no charge.",
   },
   {
     q: "What if I have a big house?",
-    a: "For homes over 4 bedrooms or specialty spaces, book and note it — we'll confirm a tailored estimate within an hour.",
+    a: "For homes over 4 bedrooms or specialty spaces, book and note it — we'll confirm a tailored estimate within one business hour (Mon–Fri 8–5 CST).",
   },
 ];
 
@@ -329,7 +329,7 @@ function ServicesPage() {
       alive = false;
     };
   }, []);
-  const [selected, setSelected] = useState<AddonKey[]>(["eco"]);
+  const [selected, setSelected] = useState<AddonKey[]>([]);
   const [frequency, setFrequency] = useState<FrequencyKey>("One-time");
   const svc = services[active];
   const rate = getServiceRate(CANON[active]);
@@ -478,20 +478,20 @@ function ServicesPage() {
             {/* Home size */}
             <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
               <Stepper
-                label={active === "office" ? "Private offices / rooms" : "Bedrooms"}
+                label="Bedrooms"
                 value={beds}
                 setValue={setBeds}
                 min={0}
                 max={6}
-                icon={active === "office" ? "🏢" : "🛏️"}
+                icon="🛏️"
               />
               <Stepper
-                label={active === "office" ? "Restrooms" : "Bathrooms"}
+                label="Bathrooms"
                 value={baths}
                 setValue={setBaths}
                 min={1}
                 max={6}
-                icon={active === "office" ? "🚻" : "🛁"}
+                icon="🛁"
               />
             </div>
 
@@ -584,8 +584,8 @@ function ServicesPage() {
           {[
             {
               icon: Leaf,
-              title: "Eco-friendly",
-              desc: "Plant-based, pet-safe products by request.",
+              title: "Eco-safe by default",
+              desc: "Plant-based, pet-safe products included at no charge.",
             },
             {
               icon: Shirt,
@@ -599,7 +599,7 @@ function ServicesPage() {
             },
             {
               icon: Building2,
-              title: "Collin County turnovers",
+              title: "Airbnb turnovers",
               desc: "Guest-ready in a two-hour window.",
             },
           ].map((s) => (
@@ -620,7 +620,7 @@ function ServicesPage() {
             to="/airbnb-turnover"
             className="inline-flex min-h-11 items-center justify-between sm:justify-start gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold hover:border-primary transition"
           >
-            Collin County Airbnb turnovers <ChevronRight className="h-4 w-4 text-primary" />
+            Airbnb turnovers <ChevronRight className="h-4 w-4 text-primary" />
           </Link>
           <Link
             to="/post-event-cleaning"

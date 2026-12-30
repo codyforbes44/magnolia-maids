@@ -245,7 +245,7 @@ export const Route = createFileRoute("/api/public/hooks/send-reminders")({
             to: lead.email,
             subject,
             html,
-            reply_to: "hello@magnoliamaids.pro",
+            reply_to: "hello@astromaids.com",
             templateId: "hold-reminder",
           });
           if (!res.sent) {
@@ -320,7 +320,7 @@ export const Route = createFileRoute("/api/public/hooks/send-reminders")({
                   <p>Valid: <strong>${info.valid ? "yes" : "no"}</strong><br/>
                   Days left: <strong>${info.daysLeft ?? "unknown"}</strong><br/>
                   ${info.error ? `Error: ${info.error}<br/>` : ""}</p>
-                  <p>Reconnect at <a href="https://magnoliamaids.pro/admin/facebook">/admin/facebook</a>.</p>`,
+                  <p>Reconnect at <a href="https://astromaids.com/admin/facebook">/admin/facebook</a>.</p>`,
               });
             }
           } catch (e) {

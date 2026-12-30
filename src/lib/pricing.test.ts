@@ -60,16 +60,16 @@ describe("Founder rate", () => {
 });
 
 describe("Shared itemized estimates", () => {
-  it("shows $169 plus $15 minus $28 founder savings as $156", () => {
+  it("shows $169 plus a $20 add-on minus $28 founder savings as $161", () => {
     const q = quoteVisit({
       service: "Standard Clean",
       frequency: "One-time",
       bedrooms: 2,
       bathrooms: 2,
-      addons: ["eco"],
+      addons: ["bath"],
     });
-    expect(q.lineItems.map((i) => i.amount)).toEqual([169, 15, -28]);
-    expect(q.total).toBe(156);
+    expect(q.lineItems.map((i) => i.amount)).toEqual([169, 20, -28]);
+    expect(q.total).toBe(161);
   });
   it("does not give Deep Clean a recurring discount", () => {
     expect(
@@ -86,7 +86,7 @@ describe("Shared itemized estimates", () => {
             sqft: sqft.key,
             bedrooms: 4,
             bathrooms: 2.5,
-            addons: ["eco", "oven"],
+            addons: ["bath", "oven"],
           });
           expect(q.lineItems.reduce((sum, i) => sum + i.amount, 0)).toBe(q.total);
         }

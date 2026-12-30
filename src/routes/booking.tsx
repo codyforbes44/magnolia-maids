@@ -148,10 +148,10 @@ export const Route = createFileRoute("/booking")({
   }),
 });
 
-const SERVICE_COPY: Record<ServiceKey, { blurb: string; icon: string }> = {
+const SERVICE_COPY: Partial<Record<ServiceKey, { blurb: string; icon: string }>> = {
   "Standard Clean": { blurb: "Fresh, top-to-bottom tidy for a happy home.", icon: "🧼" },
-  "Bright Clean": { blurb: "Standard plus baseboards, vents, linens and detail work.", icon: "🌟" },
-  "Deep Clean": { blurb: "The works — baseboards, grout, inside cabinets.", icon: "✨" },
+  "Bright Clean": { blurb: "Fresh plus baseboards, doors, interior windows and appliance fronts.", icon: "🌟" },
+  "Deep Clean": { blurb: "Bright plus vents, light fixtures, inside appliances and grout scrubbing.", icon: "✨" },
   "Airbnb Turnover": { blurb: "Guest-ready flips with linen swap and photo check.", icon: "🔑" },
   "Move In / Out": { blurb: "Leave it spotless. Start somewhere new.", icon: "📦" },
   "Pre-Event Prep": {
@@ -159,10 +159,6 @@ const SERVICE_COPY: Record<ServiceKey, { blurb: string; icon: string }> = {
     icon: "🌿",
   },
   "Post-Party": { blurb: "You hosted. We'll handle the morning after.", icon: "🎉" },
-  "Office Cleaning": {
-    blurb: "Offices, clinics, and storefronts — after hours or before you open.",
-    icon: "🏢",
-  },
 };
 
 const SERVICES = SERVICE_RATES.map((r) => ({
@@ -583,6 +579,11 @@ function BookingPage() {
                 <Sparkles className="h-3.5 w-3.5" /> You save ${price.savings} per visit
               </div>
             )}
+            <p className="mt-3 text-xs text-primary-foreground/80 relative" data-testid="estimate-range-note">
+              <b>${price.low}</b> is your flat rate for the home details entered, shown at founding-member
+              pricing with your plan savings. <b>${price.high}</b> is the most it can be if the home differs
+              from those details — confirmed with you before your first visit.
+            </p>
             <QuoteBreakdown quote={price.quote} />
             {data.pets && (
               <p className="mt-2 text-xs text-primary-foreground/70 relative">
@@ -593,7 +594,7 @@ function BookingPage() {
               {[
                 "Vetted, insured local crew",
                 "Flat-rate pricing — no surprises",
-                "Reschedule or cancel free with 24 hours' notice",
+                "Free to reschedule, skip or cancel up to 24 hours before your visit",
                 "24-hour Astro Guarantee",
               ].map((f) => (
                 <li key={f} className="flex gap-2">
@@ -608,7 +609,7 @@ function BookingPage() {
             <div className="text-sm">
               <div className="font-bold">Instant hold, no charge</div>
               <p className="text-muted-foreground text-xs mt-1">
-                We'll confirm your slot within the hour. Nothing charged until the day of service.
+                We'll confirm your slot within one business hour (Mon–Fri 8–5 CST). Nothing charged until the day of service.
               </p>
             </div>
           </div>
@@ -1078,8 +1079,8 @@ function SentPanel({
       </h2>
       <p className="mt-3 text-muted-foreground max-w-md mx-auto">
         {sent.confirmationSent
-          ? `A recap just landed in your inbox${sent.textSent ? " and your phone" : ""}. A friendly human will confirm your slot within the hour.`
-          : "A friendly human will confirm your slot within the hour."}{" "}
+          ? `A recap just landed in your inbox${sent.textSent ? " and your phone" : ""}. A friendly human will confirm your slot within one business hour (Mon–Fri 8–5 CST).`
+          : "A friendly human will confirm your slot within one business hour (Mon–Fri 8–5 CST)."}{" "}
         Meanwhile, here's what we heard:
       </p>
       <div className="mt-6 mx-auto max-w-md text-left rounded-2xl border border-border bg-secondary/40 p-5 text-sm space-y-1">
@@ -1113,7 +1114,7 @@ function SentPanel({
           <span className="font-bold">Address:</span> {data.address}
         </div>
         <div>
-          <span className="font-bold">Estimate:</span> ${price.low}–${price.high}
+          <span className="font-bold">Estimate:</span> ${price.low} flat rate (up to ${price.high} if home details differ)
         </div>
       </div>
       {isTurnover && <TurnoverTimeline data={data} />}
@@ -1121,8 +1122,8 @@ function SentPanel({
         <p className="font-bold">What happens next</p>
         <ol className="mt-2 space-y-1.5 text-muted-foreground list-decimal pl-4">
           <li>
-            We confirm your exact arrival window {data.phone ? "by text" : "by email"} within 1
-            business hour.
+            We confirm your exact arrival window {data.phone ? "by text" : "by email"} within one
+            business hour (Mon–Fri 8–5 CST).
           </li>
           <li>You get written confirmation with your flat rate and cleaner's name.</li>
           <li>Cleaning day — we bring every supply. Payment is due the day of service.</li>

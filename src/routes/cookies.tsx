@@ -33,7 +33,7 @@ function CookiesPage() {
     <LegalPage
       eyebrow="Legal"
       title="Cookie Policy"
-      updated="July 26, 2026"
+      updated="December 30, 2026"
       intro="This page explains the small text files ('cookies') and similar technologies that astromaids.com uses, and how you can control them."
       toc={TOC}
     >
@@ -59,7 +59,6 @@ function CookiesPage() {
       <LegalSection id="third-parties" title="Third-party cookies">
         <p>Some pages load content from trusted third parties who may set their own cookies, including:</p>
         <ul className="list-disc pl-5 space-y-1">
-          <li>Google Fonts, for typography.</li>
           <li>Google Maps / Places, for address autocomplete on the booking form.</li>
         </ul>
         <p>These third parties have their own privacy and cookie policies, which we encourage you to review.</p>

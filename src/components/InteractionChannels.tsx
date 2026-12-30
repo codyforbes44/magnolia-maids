@@ -9,7 +9,7 @@ type Channel = {
   note?: string;
 };
 
-/** Every way a Astro Maids client can reach us — single source of copy. */
+/** Every way an Astro Maids client can reach us — single source of copy. */
 export const interactionChannels: Channel[] = [
   {
     icon: MessageSquare,
@@ -33,13 +33,13 @@ export const interactionChannels: Channel[] = [
     icon: Facebook,
     title: "Facebook Messenger",
     body: "Message our page and Miya answers there too — same pricing, same schedule, no repeating yourself.",
-    action: { label: "Message us", href: "https://m.me/MagnoliaMaidsOK" },
+    action: { label: "Message us", href: "https://m.me/AstroMaids" },
   },
   {
     icon: Hash,
     title: "Slack",
     body: "Property managers, hosts, and partners can add Miya to a Slack channel for turnovers and status updates.",
-    action: { label: "Ask about Slack", href: "mailto:hello@magnoliamaids.pro?subject=Slack%20access" },
+    action: { label: "Ask about Slack", href: "mailto:hello@astromaids.com?subject=Slack%20access" },
   },
   {
     icon: LayoutDashboard,

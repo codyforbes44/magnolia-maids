@@ -70,7 +70,7 @@ export const SMS_VARIABLE_DEFAULTS: Record<SmsVariableKey, string> = {
   address: "1420 Astro Ln, Dallas, TX 75225",
   eta: "8:45-9:15 AM",
   reviewUrl: "https://g.page/r/magnolia-maids/review",
-  quoteUrl: "https://magnoliamaids.pro/quote",
+  quoteUrl: "https://astromaids.com/quote",
   ref: "8F3C21AB",
   sitePhone: "(214) 978-6445",
 };

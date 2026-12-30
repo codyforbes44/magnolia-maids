@@ -42,7 +42,7 @@ const FAQS = [
   },
   {
     q: "Do you handle graduation and SMU family weekends?",
-    a: "We do. North Texas State University graduation, move-in, and homecoming weekends fill the calendar fast, along with State Fair weekends and wedding-weekend house rentals. Booking two weeks out is safest for those dates.",
+    a: "We do. SMU graduation, move-in, and homecoming weekends and Highland Park graduation weekends are peak dates, along with State Fair weekends and wedding-weekend house rentals. Booking two weeks out is safest for those dates.",
   },
   {
     q: "Is there a limit on how big the mess can be?",
@@ -59,7 +59,7 @@ const EVENTS = [
   { icon: Snowflake, title: "Holiday gatherings", desc: "Thanksgiving, Christmas, and New Year's — the full kitchen and dining reset." },
   { icon: Church, title: "Church & community", desc: "Small-group nights, potlucks, and fellowship dinners hosted at home." },
   { icon: Heart, title: "Wedding weekends", desc: "Rehearsal dinners, showers, and rented houses that need a spotless handoff." },
-  { icon: Trees, title: "Lake & hunting weekends", desc: "Collin County cabins and hunting camps after a long weekend of company." },
+  { icon: Trees, title: "Long hosting weekends", desc: "Preston Hollow and Park Cities homes after a long weekend of company." },
   { icon: PartyPopper, title: "Birthdays & reunions", desc: "Family reunions, milestone birthdays, and anniversary dinners." },
 ];
 
@@ -303,7 +303,7 @@ function PostEventPage() {
           <h2 className="font-display text-3xl md:text-5xl font-semibold">Know your date? Claim the crew.</h2>
           <p className="mt-4 text-primary-foreground/90 text-lg max-w-xl mx-auto">
             Graduation and holiday weekends fill first in Dallas. Reserve your event date now and we'll confirm the
-            crew and time within the hour.
+            crew and time within one business hour (Mon–Fri 8–5 CST).
           </p>
           <Link
             to="/booking"

@@ -71,19 +71,19 @@ export function bookingConfirmationCustomer(b: BookingDetails, planitCode?: stri
     ${bookingRows(b)}
     ${heading("What happens next")}
     ${nextSteps([
-      { title: "We confirm your details (within 1 business hour)", detail: `A Astro Maids coordinator reviews your request and ${isBlank(b.phone) ? "emails you" : `texts <strong>${esc(val(b.phone))}</strong>`} to lock in an exact arrival window.` },
+      { title: "We confirm your details (within 1 business hour)", detail: `An Astro Maids coordinator reviews your request and ${isBlank(b.phone) ? "emails you" : `texts <strong>${esc(val(b.phone))}</strong>`} to lock in an exact arrival window.` },
       { title: "You get a written confirmation", detail: "Final flat-rate price, arrival window, and your cleaner's name — in writing, before anyone shows up." },
       { title: "Cleaning day", detail: "Your Dallas crew arrives with every supply needed. No prep required — you just unlock the door." },
       { title: "Your 24-hour guarantee window opens", detail: "Payment is due the day of service. If anything falls short, tell us within 24 hours and we re-clean it free." },
     ])}
-    ${callout("Our policies", `<strong>24-hour Astro Guarantee</strong> — if anything falls short, tell us within 24 hours and we re-clean it free.<br />Flat-rate pricing, no card required today — payment is due the day of service.<br />Reschedule or cancel free with 24 hours' notice.`, "success")}
+    ${callout("Our policies", `<strong>24-hour Astro Guarantee</strong> — if anything falls short, tell us within 24 hours and we re-clean it free.<br />Flat-rate pricing, no card required today — payment is due the day of service.<br />Free to reschedule, skip or cancel up to 24 hours before your visit. Inside 24 hours we will always try to move you first at no charge; if a visit is cancelled same-day or our crew is locked out after dispatch, a fee of up to 50% of the visit may apply.`, "success")}
     ${callout("Founder rate", `Our grand opening is <strong>February 1, 2027</strong>. As one of our first 100 clients, you get <strong>15% off every cleaning, for life</strong>.`, "success")}
     ${planitPerkBlock(planitCode)}
     ${paragraph(`Something look wrong? Just reply to this email or call <a href="tel:${esc(SITE.phone.replace(/[^0-9+]/g, ""))}" style="color:${BRAND.forest};">${esc(SITE.phone)}</a> and we'll fix it.`)}
     ${referenceLine(b.id)}
   `;
   return {
-    subject: `We got your Astro Maids request 🤍 — confirming within the hour`,
+    subject: `We got your Astro Maids request 🤍 — confirming within one business hour`,
     html: renderLayout(body, {
       preview: `Your ${val(b.service, "cleaning")} request is in. We'll confirm within 1 business hour.`,
       heroEmoji: "🤍",
@@ -311,7 +311,7 @@ export function careersApplicationCandidate(a: CareersApplication, planitCode?: 
       { title: "Paid 2-hour trial clean", detail: "If we're a fit, you shadow a lead cleaner and get paid for it — no unpaid tryouts, ever." },
       { title: "Offer and onboarding", detail: "Background check, uniform and supply kit, route assignment, and your first week on the schedule." },
     ])}
-    ${callout("Good to know", `W-2 roles are paid hourly with 100% of tips and weekly direct deposit; 1099 routes are paid per job. We go over compensation on your intro call. Uniforms and supplies on us.`, "success")}
+    ${callout("Good to know", `Roles are paid hourly with 100% of tips and weekly direct deposit. We go over compensation on your intro call. Supplies, uniforms, and insurance are provided by Astro Maids.`, "success")}
     ${heading("A perk that starts on day one")}
     ${paragraph(`Every Astro Maids team member gets the plan.It Family plan free — the same household planner we give our clients. Here's the code you'll use once you're on the crew.`)}
     ${planitPerkBlock(planitCode, "team")}
@@ -360,7 +360,7 @@ export function quoteFollowup(name: string, service: string): Rendered {
   const who = displayName(name);
   const svc = val(service, "a clean");
   const body = `
-    ${paragraph(`Hi <strong>${esc(who)}</strong> — noticed you started a Astro Maids quote for <strong>${esc(svc)}</strong> and didn't finish. Life happens! 🌿`)}
+    ${paragraph(`Hi <strong>${esc(who)}</strong> — noticed you started an Astro Maids quote for <strong>${esc(svc)}</strong> and didn't finish. Life happens! 🌿`)}
     ${paragraph(`Want us to lock in a $0-commitment estimate? Reply with a preferred day and we'll do the rest.`)}
     ${callout("Save on every visit", "Flat rates with no hourly surprises — recurring plans save on every cleaning.", "info")}
   `;
@@ -417,7 +417,7 @@ export function referralThanks(name: string, referredName?: string): Rendered {
 export function welcomePostFirstClean(name: string): Rendered {
   const body = `
     ${paragraph(`Welcome to the Astro Maids fam, <strong>${esc(displayName(name, "neighbor"))}</strong>! 🤍`)}
-    ${paragraph(`Your home is officially on our care list. A few perks that come with being a Astro Maids regular:`)}
+    ${paragraph(`Your home is officially on our care list. A few perks that come with being an Astro Maids regular:`)}
     <ul style="padding-left:18px;color:${BRAND.body};font-size:15px;line-height:1.7;">
       <li>Same cleaner every visit whenever possible</li>
       <li>Locked-in pricing — no surprise upcharges</li>
@@ -428,7 +428,7 @@ export function welcomePostFirstClean(name: string): Rendered {
   return {
     subject: `Welcome to the Astro Maids fam 🤍`,
     html: renderLayout(body, {
-      preview: `The perks of being a Astro Maids regular.`,
+      preview: `The perks of being an Astro Maids regular.`,
       heroEmoji: "🎉",
       heroTitle: "Welcome aboard!",
       heroSubtitle: "Here's what's included with your Astro Maids care.",

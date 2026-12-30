@@ -17,8 +17,8 @@ export const BRAND = {
 export const SITE = {
   name: "Astro Maids",
   tagline: "Upscale home cleaning in Dallas, Texas",
-  url: "https://magnoliamaids.pro",
-  supportEmail: "hello@magnoliamaids.pro",
+  url: "https://astromaids.com",
+  supportEmail: "hello@astromaids.com",
   phone: "(214) 978-6445",
   address: "Dallas, TX · Serving North Dallas",
   fromDefault: "Astro Maids <bookings@bookme.bet>",

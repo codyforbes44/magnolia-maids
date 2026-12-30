@@ -2,6 +2,7 @@ import { useConversation, ConversationProvider, useScribe, CommitStrategy } from
 import { useCallback, useEffect, useRef, useState } from "react";
 import {MessageCircle,Mic,MicOff,X,Send,Sparkles,Maximize2,Minimize2,MapPin,Phone,Video,Volume2,VolumeX,Captions,CaptionsOff} from "lucide-react";
 import { useSimliAvatar } from "@/hooks/use-simli-avatar";
+import { LIVE_AVATAR_ENABLED } from "@/lib/avatar-access";
 import { MaggieAvatar } from "./MaggieAvatar";
 import { CAPTION_MAX_HOLD_MS, avatarWarningDelayMs, maggieStatus, shouldHoldCaption } from "@/lib/avatar-audio";
 import { useMaggieImages } from "@/lib/maggie-images";
@@ -275,8 +276,8 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
       setVideoUnavailable(false);
       resumePendingRef.current = resume;
       // Miya's face and voice connect together; her first words wait for the face.
-      setAvatarLoading(true);
-      const avatarReady = avatar.start({ buffer: true });
+      setAvatarLoading(LIVE_AVATAR_ENABLED);
+      const avatarReady = LIVE_AVATAR_ENABLED ? avatar.start({ buffer: true }) : Promise.resolve(false);
       conversation.startSession({
         agentId: AGENT_ID,
         // The avatar needs Miya's raw audio, which only the WebSocket link exposes.
@@ -527,7 +528,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
               disabled={avatarLoading}
               className={`disabled:opacity-70 flex items-center justify-center gap-2 rounded-full bg-accent font-bold text-primary-foreground hover:opacity-90 ${big ? "px-4 py-3.5 text-base" : "px-3 py-2.5 text-sm"}`}
             >
-              <Video className="h-4 w-4" /> {avatarLoading ? "Connecting…" : "Talk to Miya"}
+              {LIVE_AVATAR_ENABLED ? <Video className="h-4 w-4" /> : <Mic className="h-4 w-4" />} {avatarLoading ? "Connecting…" : "Talk to Miya"}
             </button>
             <button
               onClick={() => void startText()}
@@ -538,7 +539,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
           </div>
         )}
 
-        {mode === "voice" && !videoOn && !videoUnavailable && connected && (
+        {LIVE_AVATAR_ENABLED && mode === "voice" && !videoOn && !videoUnavailable && connected && (
           <button
             onClick={() => void resumeVideo()}
             disabled={avatarLoading}
@@ -609,7 +610,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
         </div>
 
         <p className="mt-2 text-center text-[10px] text-muted-foreground">
-          Miya is an AI assistant for Astro Maids · Voice by ElevenLabs · Video by Simli
+          Miya is an AI assistant for Astro Maids · Voice by ElevenLabs{LIVE_AVATAR_ENABLED ? " · Video by Simli" : ""}
         </p>
       </div>
     </div>

@@ -84,7 +84,7 @@ export function propertyInquiryAdmin(p: PropertyInquiry): Rendered {
 /** Manager confirmation: we have the property details, a proposal is coming. */
 export function propertyInquiryManager(p: PropertyInquiry): Rendered {
   const body = `
-    ${paragraph(`Thank you, ${esc(displayName(p.contactName))} — we have the details for <strong>${esc(val(p.propertyName, "your property"))}</strong> and a Astro Maids account lead is reviewing them now.`)}
+    ${paragraph(`Thank you, ${esc(displayName(p.contactName))} — we have the details for <strong>${esc(val(p.propertyName, "your property"))}</strong> and an Astro Maids account lead is reviewing them now.`)}
     ${callout(
       "What happens next",
       "We'll call you the same business day to confirm your unit mix and turnaround window, then walk one vacant unit before sending per-unit pricing in writing.",
@@ -97,7 +97,7 @@ export function propertyInquiryManager(p: PropertyInquiry): Rendered {
       { title: "Walk-through", detail: "A crew lead walks one vacant unit so the per-unit rate reflects your real turn, not a guess." },
       { title: "Written proposal", detail: "Per-unit pricing by floor plan, turnaround commitment, insurance certificate, and monthly invoicing terms." },
     ])}
-    ${paragraph(`Need us sooner? Call <a href="tel:+12149786445" style="color:${"#5a7d5a"};font-weight:600;">(214) 978-6445</a> and ask for the property turnover desk.`)}
+    ${paragraph(`Need us sooner? Call <a href="tel:+12149786445" style="color:${"#5a7d5a"};font-weight:600;">(214) 978-6445</a> and ask for our team.`)}
   `;
   return {
     subject: `We received your turnover request${isBlank(p.propertyName) ? "" : ` — ${val(p.propertyName)}`}`,

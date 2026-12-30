@@ -54,8 +54,8 @@ export const Route = createFileRoute("/about/careers/operations-assistant")({
           title: "Part-Time Operations Assistant (Remote)",
           description: DESC,
           employmentType: "PART_TIME",
-          datePosted: "2026-08-01",
-          validThrough: "2026-12-31",
+          datePosted: "2026-12-30",
+          validThrough: "2027-06-30",
           directApply: true,
           jobLocationType: "TELECOMMUTE",
           hiringOrganization: {

@@ -90,7 +90,7 @@ const FAQS = [
   },
   {
     q: "How much does an Airbnb turnover cost?",
-    a: "Turnovers start at $149 for a studio and scale with bedrooms and bathrooms. Most 2BR/2BA Dallas units run $159–$245 per flip, all-in with linens, restock check, and photo report.",
+    a: "Turnovers start at $139 for a studio and scale with bedrooms and bathrooms. A 2BR/2BA Dallas unit is $209 per flip, all-in with linens, restock check, and photo report.",
   },
   {
     q: "Are you insured and background-checked?",
@@ -135,7 +135,7 @@ function AirbnbTurnoverPage() {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-5 md:px-8 py-12 md:py-24 grid lg:grid-cols-2 gap-10 items-center">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-card/15 backdrop-blur px-4 py-1.5 text-xs font-semibold tracking-wide">
-              <KeyRound className="h-3.5 w-3.5" /> AIRBNB TURNOVER · LAKE NORTH TEXAS
+              <KeyRound className="h-3.5 w-3.5" /> AIRBNB TURNOVER · NORTH DALLAS &amp; COLLIN COUNTY
             </span>
             <h1 className="mt-5 font-display text-4xl md:text-6xl font-semibold leading-[1.05]">
               Guest-ready in <span className="text-accent-strong">2 hours</span>, every single turn.
@@ -167,8 +167,8 @@ function AirbnbTurnoverPage() {
           <div className="relative">
             <div className="relative rounded-3xl bg-card/10 backdrop-blur-xl border border-white/20 p-6 shadow-2xl">
               <div className="flex items-center justify-between text-xs text-primary-foreground/70">
-                <span>Live turnover · Preston Hollow 2BR</span>
-                <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" /> In progress</span>
+                <span>Sample turn · Preston Hollow 2BR</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-card/15 px-2.5 py-0.5 font-semibold">Example timeline</span>
               </div>
               <div className="mt-5 space-y-3">
                 {[
@@ -216,7 +216,7 @@ function AirbnbTurnoverPage() {
       {/* HOW IT WORKS */}
       <section className="bg-gradient-to-b from-sky/30 to-transparent">
         <div className="mx-auto max-w-7xl px-4 sm:px-5 md:px-8 py-20">
-          <h2 className="font-display text-3xl md:text-5xl font-semibold text-foreground text-center">How a Astro Maids turnover works</h2>
+          <h2 className="font-display text-3xl md:text-5xl font-semibold text-foreground text-center">How an Astro Maids turnover works</h2>
           <p className="mt-3 text-center text-lg text-muted-foreground">Set it up once. Your calendar handles the rest.</p>
           <div className="mt-12 grid gap-5 md:grid-cols-4">
             {STEPS.map((s) => (
@@ -250,9 +250,9 @@ function AirbnbTurnoverPage() {
             </ul>
           </div>
           <div className="rounded-3xl bg-card text-foreground p-6 shadow-xl">
-            <div className="text-xs font-semibold text-brand uppercase tracking-wider">Host rate</div>
+            <div className="text-xs font-semibold text-brand uppercase tracking-wider">Flat host rate · 1 BR / 1 BA</div>
             <div className="mt-2 font-display text-5xl font-semibold">$149<span className="text-lg text-muted-foreground font-semibold">/flip</span></div>
-            <p className="mt-2 text-sm text-muted-foreground">Flat per-flip pricing — recurring hosts save more.</p>
+            <p className="mt-2 text-sm text-muted-foreground">One flat price per flip for a 1 BR / 1 BA — not a per-size starting price. Other home sizes follow the rate ladder shown here, and recurring hosts save more.</p>
             <Link
               to="/booking"
               className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-full bg-accent text-accent-foreground px-6 py-3 font-bold hover:scale-[1.02] transition"

@@ -13,6 +13,14 @@ export const submitCampaignLead = createServerFn({ method: "POST" })
     const { saveContactSubmission } = await import("./returning-contact.server");
 
     const meta = CAMPAIGNS[data.campaign];
+    // Keep the neighbor's contact details with the lead so the promised outreach can happen.
+    const neighborContact = [data.referralEmail, data.referralPhone].filter(Boolean).join(" · ");
+    if (neighborContact) {
+      data.message = [
+        `Neighbor contact: ${neighborContact}${data.referralConsent ? " (referrer confirmed they agreed to be contacted)" : ""}`,
+        data.message,
+      ].filter(Boolean).join("\n").slice(0, 2000);
+    }
 
     const saved = await saveContactSubmission({
       table: "campaign_leads",

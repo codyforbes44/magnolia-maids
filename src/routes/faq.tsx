@@ -80,7 +80,7 @@ function FaqPage() {
               </h1>
               <p className="mt-3 text-muted-foreground">
                 Everything North Dallas and the Park Cities homeowners ask us about pricing, scheduling, and
-                what a Astro Maids visit includes — no fine print.
+                what an Astro Maids visit includes — no fine print.
               </p>
             </header>
 

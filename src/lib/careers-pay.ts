@@ -9,6 +9,5 @@ export const PAY = {
   lead: "Competitive hourly pay + bonuses",
   turnover: "Competitive hourly pay + tips",
   w2: "Hourly pay, discussed on your intro call",
-  contractor: "Per-job rate, discussed on your intro call",
-  founding: "Top-of-range on either track",
+  founding: "Top-of-range hourly pay, discussed on your intro call",
 } as const;

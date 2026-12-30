@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {Facebook,Link2,Check,Mail,Share2} from "lucide-react";
 
-export const SITE_URL = "https://magnoliamaids.pro";
+export const SITE_URL = "https://astromaids.com";
 export const OG_IMAGE = `${SITE_URL}/og-astro-maids.jpg`;
 
 type Props = {

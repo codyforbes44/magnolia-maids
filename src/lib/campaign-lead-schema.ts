@@ -23,9 +23,19 @@ export const campaignLeadSchema = z.object({
     .optional()
     .or(z.literal("")),
   referralName: z.string().trim().max(120).optional().or(z.literal("")),
+  referralEmail: z.string().trim().email("Enter a valid email for your neighbor").max(255).optional().or(z.literal("")),
+  referralPhone: z.string().trim().max(40).optional().or(z.literal("")),
+  referralConsent: z.boolean().optional(),
   message: z.string().trim().max(2000).optional().or(z.literal("")),
   contactPref: z.enum(CONTACT_PREFS).default("email"),
   attribution: attributionSchema.partial().optional(),
+}).superRefine((d, ctx) => {
+  if (d.campaign !== "referral-week") return;
+  if (!d.referralName) ctx.addIssue({ code: "custom", path: ["referralName"], message: "Please add your neighbor's name" });
+  if (!d.referralEmail && !d.referralPhone)
+    ctx.addIssue({ code: "custom", path: ["referralEmail"], message: "Add your neighbor's email or phone so we can reach them" });
+  if (!d.referralConsent)
+    ctx.addIssue({ code: "custom", path: ["referralConsent"], message: "Please confirm your neighbor is happy to hear from us" });
 });
 
 export type CampaignLeadInput = z.infer<typeof campaignLeadSchema>;

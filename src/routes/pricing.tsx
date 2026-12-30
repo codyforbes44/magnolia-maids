@@ -1,4 +1,5 @@
 import { HEADLINE_TERMS } from "@/lib/public-pricing";
+import { CANCELLATION_POLICY, ECO_POLICY } from "@/lib/policies";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { SiteNav } from "@/components/SiteNav";
@@ -156,7 +157,7 @@ const TIERS = [
     id: "fresh",
     name: "Fresh",
     service: "Standard Clean" as ServiceKey,
-    tagline: "Weekly upkeep",
+    tagline: "Regular upkeep",
     base: getServiceRate("Standard Clean").base,
     perBed: getServiceRate("Standard Clean").perBed,
     perBath: getServiceRate("Standard Clean").perBath,
@@ -165,7 +166,7 @@ const TIERS = [
       "Dust, vacuum, mop",
       "Kitchen & bathrooms",
       "Trash & tidy",
-      "Eco products available",
+      "Eco-safe products included",
       "Same crew each visit",
     ],
   },
@@ -212,7 +213,7 @@ const COMPARE_ROWS: {
 }[] = [
   { label: "Dust, vacuum & mop", values: [true, true, true] },
   { label: "Kitchen & bathrooms", values: [true, true, true] },
-  { label: "Eco products option", values: [true, true, true] },
+  { label: "Eco-safe products included", values: [true, true, true] },
   { label: "Baseboards & vents", values: [false, true, true] },
   { label: "Inside microwave", values: [false, true, true] },
   { label: "Linens & beds made", values: [false, true, true] },
@@ -233,11 +234,11 @@ const FAQS = [
   },
   {
     q: "Are supplies included?",
-    a: "Yes — pro-grade products, microfiber, and vacuums. Eco or fragrance-free on request.",
+    a: `Yes — pro-grade products, microfiber, and vacuums. ${ECO_POLICY}`,
   },
   {
-    q: "Can I skip a visit?",
-    a: "Absolutely. Pause, skip, or reschedule from your booking email. No fees.",
+    q: "Can I skip, reschedule or cancel a visit?",
+    a: CANCELLATION_POLICY,
   },
   {
     q: "Do prices change over time?",
@@ -283,6 +284,14 @@ function PricingPage() {
           raw: quote.raw + quote.extras,
           final: quote.total,
           saved: quote.totalSavings,
+          oneTime: quoteVisit({
+            service: t.service,
+            frequency: "One-time",
+            bedrooms: beds,
+            bathrooms: baths,
+            sqft,
+            addons,
+          }).total,
           search: toQuoteSearch({
             service: t.service,
             frequency: getServiceRate(t.service).recurring ? frequencyKey : "One-time",
@@ -332,7 +341,7 @@ function PricingPage() {
               <Star className="h-4 w-4 text-silver fill-silver" /> Recurring-plan savings
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Leaf className="h-4 w-4 text-primary" /> Eco products on request
+              <Leaf className="h-4 w-4 text-primary" /> Eco-safe products by default
             </span>
           </div>
         </div>
@@ -513,7 +522,7 @@ function PricingPage() {
             <Perk
               icon={<Leaf className="h-6 w-6" />}
               title="Eco & pet friendly"
-              body="Non-toxic products on request — safe for tiny toes and wet noses."
+              body="Eco-safe, plant-based products included by default at no charge — safe for tiny toes and wet noses."
             />
           </div>
         </div>
@@ -753,7 +762,7 @@ function SavingsStrip({
   freq,
   discount,
 }: {
-  priced: { final: number; name: string; search: QuoteSearch }[];
+  priced: { final: number; oneTime: number; name: string; search: QuoteSearch }[];
   freq: Frequency;
   discount: number;
 }) {
@@ -761,7 +770,9 @@ function SavingsStrip({
   const bright = priced.find((p) => p.name === "Bright")!;
   const visitsPerYear = freq === "weekly" ? 52 : freq === "biweekly" ? 26 : 12;
   const yearly = bright.final * visitsPerYear;
-  const saved = Math.round((bright.final / (1 - discount)) * visitsPerYear - yearly);
+  // Savings against the one-time rate shown for the same home on this page.
+  const saved = (bright.oneTime - bright.final) * visitsPerYear;
+  if (saved <= 0) return null;
   return (
     <section className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8">
       <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-r from-primary/10 via-accent/20 to-silver/20 border border-border p-5 sm:p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -773,7 +784,8 @@ function SavingsStrip({
             You'd save <span className="text-brand">${saved}</span> per year on Bright.
           </div>
           <div className="text-xs sm:text-sm text-muted-foreground">
-            {visitsPerYear} visits × ${bright.final} = ${yearly.toLocaleString()} annually.
+            {visitsPerYear} visits × ${bright.final} = ${yearly.toLocaleString()} a year, instead of{" "}
+            {visitsPerYear} × ${bright.oneTime} at the one-time rate (${bright.oneTime - bright.final} saved per visit).
           </div>
         </div>
         <Link

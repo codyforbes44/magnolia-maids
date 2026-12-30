@@ -1,7 +1,7 @@
 # Astro Maids — Agent Knowledge Base
 
 Upload this file to the ElevenLabs agent's Knowledge Base (or point the agent at
-https://magnoliamaids.pro/astro-maids-knowledge-base.md).
+https://astromaids.com/astro-maids-knowledge-base.md).
 Last updated: August 8, 2026. Source of truth for prices: `src/lib/pricing.ts`;
 source of truth for promotions: `src/lib/campaigns.ts`.
 
@@ -18,8 +18,7 @@ source of truth for promotions: `src/lib/campaigns.ts`.
 | Phone | (214) 978-6445 |
 | Email | hello@astromaids.com |
 | Website | astromaids.com |
-| Facebook | https://www.facebook.com/MagnoliaMaidsOK |
-| X (Twitter) | https://x.com/MagnoliaMaidsOK |
+| Facebook | https://facebook.com/AstroMaids |
 | Status | Open and cleaning homes across North Dallas and the Park Cities |
 | Hours | Mon–Fri 8:00 AM–5:00 PM CST · Saturday closed · Sunday closed |
 | Chat/voice persona | Miya — your friendly Astro Maids neighbor |
@@ -34,10 +33,10 @@ testimonials — we do not publish those.
 ### Policies
 - **The 24-Hour Astro Guarantee:** if anything is missed, we come back and
   re-clean it within 24 hours at no charge.
-- **Cancellation:** 24 hours' notice to cancel or reschedule without a fee.
+- **Cancellation:** Free to reschedule, skip or cancel up to 24 hours before your visit. Inside 24 hours we will always try to move you first at no charge; if a visit is cancelled same-day or our crew is locked out after dispatch, a fee of up to 50% of the visit may apply.
 - **Insurance:** crews are insured and background-checked.
-- **Products:** standard supplies included; plant-based, pet-safe eco products
-  available as an add-on.
+- **Products:** eco-safe, plant-based products are included by default at no
+  charge. There is no eco add-on.
 
 ---
 
@@ -50,7 +49,7 @@ Final quotes can run up to about 15% higher for condition, pets, or heavy build-
 ### How to compute a quote (follow this exactly)
 
 **Always verify with the `get_quote` tool before speaking a total.** Call
-`GET https://magnoliamaids.pro/api/public/quote?service=&bedrooms=&bathrooms=&square_feet=&frequency=`
+`GET https://astromaids.com/api/public/quote?service=&bedrooms=&bathrooms=&square_feet=&frequency=`
 (bathrooms as a decimal, e.g. `2.5`; `square_feet` is the caller's approximate
 home size — always ask for it, home size changes the price) and read back its
 `total` exactly — it is
@@ -163,12 +162,11 @@ All examples assume under 1,200 sq ft (size multiplier 1.00). Fresh and Deep exa
 - Host Weekend bundle, 3bd/2ba: Pre-Event Prep $189 + $25 = $214; Post-Event Clean $219 + $25 = $244; combined $458 minus 10% = **$412**.
 
 Always compute from this table. If the caller wants an exact, itemized number,
-send them to https://magnoliamaids.pro/booking — the wizard shows a live estimate.
+send them to https://astromaids.com/booking — the wizard shows a live estimate.
 
 ### Add-ons
 | Add-on | Price |
 | --- | --- |
-| Eco-friendly products | +$15 |
 | Inside the fridge | +$25 |
 | Inside the oven | +$25 |
 | Laundry & linens | +$35 |
@@ -206,7 +204,7 @@ treatment on carpet and upholstery, deodorizing. The morning-after reset.
 
 **Host Weekend bundle** — Pre-Event Prep + Post-Event Clean booked together for
 10% off the combined total. Details at
-https://magnoliamaids.pro/post-event-cleaning.
+https://astromaids.com/post-event-cleaning.
 Peak dates in Dallas: SMU graduation, move-in and homecoming weekends,
 Thanksgiving and Christmas, wedding weekends, and Collin County / State Fair
 weekends. Advise booking about two weeks ahead for those.
@@ -228,7 +226,7 @@ runs on an 8-stage checklist:
 8. Final walkthrough and host report
 
 Hosts can download the free checklist PDF at
-https://magnoliamaids.pro/airbnb-turnover.
+https://astromaids.com/airbnb-turnover.
 
 ---
 
@@ -258,7 +256,7 @@ student housing, and rental portfolios across North Dallas and the Park Cities.
 - Onboarding: (1) property manager submits the intake form, (2) same-business-day
   callback, (3) walk-through of one vacant unit, (4) written per-unit proposal,
   (5) standing turn schedule.
-- Send property managers to https://magnoliamaids.pro/apartment-turnovers to
+- Send property managers to https://astromaids.com/apartment-turnovers to
   submit property name, address, unit count, floor-plan mix, turns per month,
   turnaround needed, access method, and target start date. They can also call
   (214) 978-6445 and ask for the property turnover desk.
@@ -271,12 +269,12 @@ Each campaign has its own landing page with a short request form. Leads get a
 same-day reply and an emailed calendar hold.
 
 **Dallas Home Cleaning** (year-round) —
-https://magnoliamaids.pro/dallas-home-cleaning
+https://astromaids.com/dallas-home-cleaning
 Flat-rate recurring, Bright and Deep cleans for North Dallas, Preston Hollow and the
 Park Cities. Fresh $122 and Bright $166 for a 2bd/2ba biweekly founding-member visit under 1,200 sq ft; Deep $280 for a one-time founding-member visit. Weekly plans save 20%, biweekly 15%, before the founding-member discount.
 
 **Referral Week** (one week, twice a year) —
-https://magnoliamaids.pro/referral-week
+https://astromaids.com/referral-week
 $25 credit for you and $25 off your neighbor's first clean. No limit on
 referrals. Your credit posts automatically after their first completed visit and
 never expires while you're on the schedule. You don't have to be a current
@@ -286,7 +284,7 @@ referred household. Outside Referral Week we still honor referrals; the credit
 just isn't stacked.
 
 **Holiday Ready** (November 1 through December 20) —
-https://magnoliamaids.pro/holiday-ready
+https://astromaids.com/holiday-ready
 Pre-holiday Deep Clean from $280 (2bd/2ba under 1,200 sq ft, founding member), same or next-day post-event reset from $219,
 and 10% off when both are booked together (the Host Weekend bundle). We clean
 the day before and the day after a holiday, not on the holiday itself. Book two
@@ -337,7 +335,7 @@ We are hiring house cleaners in Dallas. Candidates can choose their track:
   routes, top-of-range pay for the track, and priority for Team Lead
   promotions.
 
-Send candidates to https://magnoliamaids.pro/about/careers, or take their name,
+Send candidates to https://astromaids.com/about/careers, or take their name,
 phone, email, availability, and preferred track (W-2, 1099, or full-time crew)
 for a recruiter callback.
 
@@ -353,22 +351,22 @@ contact details for a callback.
 
 | URL | What's there |
 | --- | --- |
-| https://magnoliamaids.pro | Home — services overview, flat-rate pricing, recurring-plan savings |
-| https://magnoliamaids.pro/services | All services and what's included |
-| https://magnoliamaids.pro/pricing | Flat-rate pricing builder and frequency discounts |
-| https://magnoliamaids.pro/airbnb-turnover | Airbnb turnover page + free 8-stage checklist PDF |
-| https://magnoliamaids.pro/apartment-turnovers | Apartment & property management unit turnovers — quote-only intake form for property managers |
-| https://magnoliamaids.pro/move-out-cleaning | Single-home move-out / move-in deposit-safe cleaning |
-| https://magnoliamaids.pro/post-event-cleaning | Pre-Event Prep, Post-Event Clean, and the Host Weekend bundle |
-| https://magnoliamaids.pro/dallas-home-cleaning | Dallas home cleaning — flat-rate recurring and deep cleans |
-| https://magnoliamaids.pro/referral-week | Referral Week — $25 for you, $25 for your neighbor |
-| https://magnoliamaids.pro/holiday-ready | Holiday campaign — pre-holiday deep clean + morning-after reset |
-| https://magnoliamaids.pro/booking | 4-step booking wizard with live estimate |
-| https://magnoliamaids.pro/about | About Astro Maids |
-| https://magnoliamaids.pro/about/careers | Careers / apply to clean with us |
-| https://magnoliamaids.pro/privacy | Privacy policy |
-| https://magnoliamaids.pro/terms | Terms of service |
-| https://magnoliamaids.pro/cookies | Cookie policy |
+| https://astromaids.com | Home — services overview, flat-rate pricing, recurring-plan savings |
+| https://astromaids.com/services | All services and what's included |
+| https://astromaids.com/pricing | Flat-rate pricing builder and frequency discounts |
+| https://astromaids.com/airbnb-turnover | Airbnb turnover page + free 8-stage checklist PDF |
+| https://astromaids.com/apartment-turnovers | Apartment & property management unit turnovers — quote-only intake form for property managers |
+| https://astromaids.com/move-out-cleaning | Single-home move-out / move-in deposit-safe cleaning |
+| https://astromaids.com/post-event-cleaning | Pre-Event Prep, Post-Event Clean, and the Host Weekend bundle |
+| https://astromaids.com/dallas-home-cleaning | Dallas home cleaning — flat-rate recurring and deep cleans |
+| https://astromaids.com/referral-week | Referral Week — $25 for you, $25 for your neighbor |
+| https://astromaids.com/holiday-ready | Holiday campaign — pre-holiday deep clean + morning-after reset |
+| https://astromaids.com/booking | 4-step booking wizard with live estimate |
+| https://astromaids.com/about | About Astro Maids |
+| https://astromaids.com/about/careers | Careers / apply to clean with us |
+| https://astromaids.com/privacy | Privacy policy |
+| https://astromaids.com/terms | Terms of service |
+| https://astromaids.com/cookies | Cookie policy |
 
 ---
 
@@ -387,15 +385,15 @@ above. A 2bd/2ba biweekly founding-member visit under 1,200 sq ft is Fresh $122 
 **Do I have to be home?** No. Many clients leave a code or a key; we confirm
 entry details when we book.
 
-**Do you bring supplies?** Yes, everything is included. Eco-friendly, pet-safe
-products are a $15 add-on.
+**Do you bring supplies?** Yes, everything is included. Eco-safe, plant-based
+products are included by default at no charge.
 
 **Are you insured?** Yes — insured and background-checked crews.
 
 **What if I'm not happy?** The 24-Hour Astro Guarantee: tell us within 24
 hours and we re-clean the area free.
 
-**Can I cancel?** Yes, with 24 hours' notice, no fee.
+**Can I cancel?** Free to reschedule, skip or cancel up to 24 hours before your visit. Inside 24 hours we will always try to move you first at no charge; if a visit is cancelled same-day or our crew is locked out after dispatch, a fee of up to 50% of the visit may apply.
 
 **Do you do Airbnbs?** Yes — that's a specialty. Same-day 2-hour flips with an
 8-stage checklist and photo documentation.
@@ -415,7 +413,7 @@ deep clean plus the morning-after reset, 10% off when bundled). See section 3b.
 submitted, your estimate, and a placeholder calendar hold, then a person
 confirms the real date within one business hour. Nothing is charged up front.
 
-**Are you hiring?** Yes — magnoliamaids.pro/about/careers.
+**Are you hiring?** Yes — astromaids.com/about/careers.
 
 ---
 
@@ -432,7 +430,6 @@ confirms the real date within one business hour. Nothing is charged up front.
 
 ## 9. Pronunciation
 
-- North Dallas → BRY-an County
-- Collin County → Lake tex-OH-ma
+- Collin County → KAH-lin County
 - Astro → AS-troh
 - Airbnb → AIR-bee-en-bee

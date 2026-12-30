@@ -42,7 +42,7 @@ export const Route = createFileRoute("/api/public/booking-hold.ics")({
           .join("\n");
 
         const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-        const uid = `${ref ?? ymd(start)}-${campaign ?? "hold"}@magnoliamaids.pro`;
+        const uid = `${ref ?? ymd(start)}-${campaign ?? "hold"}@astromaids.com`;
 
         const ics = [
           "BEGIN:VCALENDAR",

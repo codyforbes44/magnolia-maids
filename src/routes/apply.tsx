@@ -74,7 +74,7 @@ const AVAILABILITY = [
 const PERKS = [
   { icon: MapPin, text: "North Dallas, the Park Cities, and Collin County homes — plus one fully remote office role" },
   { icon: Clock, text: "Mon–Fri 8:00 AM–5:00 PM CST scheduling window, built around your availability" },
-  { icon: Check, text: "Supplies, uniforms, and insurance on us — no out-of-pocket costs" },
+  { icon: Check, text: "Supplies, uniforms, and insurance are provided by Astro Maids" },
   { icon: Gift, text: `Free plan.It ${PLANIT.plan} household planner (${PLANIT.seats} seats) while you're on the team` },
 ];
 

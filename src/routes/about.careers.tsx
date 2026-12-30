@@ -51,10 +51,10 @@ export const Route = createFileRoute("/about/careers")({
           "@type": "JobPosting",
           title: "House Cleaner",
           description:
-            "Astro Maids is hiring house cleaners in Dallas, TX. Choose a W-2 employee role (competitive hourly pay, 100% of tips, and PTO) or a 1099 independent contractor route with per-job pay. Compensation is discussed on your intro call. Full-time and part-time crew spots open now. No experience required.",
-          employmentType: ["FULL_TIME", "PART_TIME", "CONTRACTOR"],
-          datePosted: "2026-08-01",
-          validThrough: "2026-12-31",
+            "Astro Maids is hiring house cleaners in Dallas, TX. Employee roles with competitive hourly pay, 100% of tips, and PTO, working in 2-person pods. Supplies, uniforms, and insurance are provided by Astro Maids. Compensation is discussed on your intro call. Full-time and part-time crew spots open now. No experience required.",
+          employmentType: ["FULL_TIME", "PART_TIME"],
+          datePosted: "2026-12-30",
+          validThrough: "2027-06-30",
           directApply: true,
           hiringOrganization: {
             "@type": "Organization",
@@ -81,7 +81,7 @@ const PERKS = [
   { icon: Bus, title: "Mileage reimbursed", desc: "Team Leads drive their own vehicle between homes and are reimbursed at the IRS rate." },
   { icon: Sun, title: "Paid time off", desc: "Every full-time teammate earns PTO from day one. Rest matters." },
   { icon: Sparkles, title: "Bonuses that add up", desc: "Referral, review, and perfect-attendance bonuses stack every month." },
-  { icon: ShieldCheck, title: "Insured & supported", desc: "We carry the insurance, buy the supplies, book the jobs. You focus on the work." },
+  { icon: ShieldCheck, title: "Insured & supported", desc: "Supplies, uniforms, and insurance are provided by Astro Maids. You focus on the work." },
   { icon: Gift, title: `Free plan.It ${PLANIT.plan}`, desc: `A $${PLANIT.monthly}/mo household planner with ${PLANIT.seats} seats — free for every teammate from day one.` },
 ];
 
@@ -144,14 +144,14 @@ const STEPS = [
   { n: "01", title: "Apply in 60 seconds", desc: "A short form, no résumé needed. Tell us about you." },
   { n: "02", title: "Friendly phone chat", desc: "A 15-minute call with our hiring lead — we do all the questions, you ask us anything." },
   { n: "03", title: "Ride-along shift", desc: "Paid trial shift with a Team Lead. See the crew, feel the vibe." },
-  { n: "04", title: "Welcome to the pod", desc: "Background check, training, and your first solo route." },
+  { n: "04", title: "Welcome to the pod", desc: "Background check, training, and your first route with your 2-person pod." },
 ];
 
 const FAQ = [
   { q: "Do I need cleaning experience?", a: "Not required. If you take pride in details and treat people warmly, we'll teach you the rest during training." },
-  { q: "Do I need a car?", a: "Team Leads do — you'll drive your own reliable, insured vehicle between homes and we reimburse mileage at the current IRS rate. Crew members can ride with their Team Lead. Supplies, equipment, and uniforms are always provided by us. See our Vehicle & Mileage FAQ below for full details." },
-  { q: "Is this 1099 or W-2?", a: "Both — you choose. W-2 employee roles come with taxes handled, workers' comp, PTO, and a schedule we build with you. 1099 contractor roles are for licensed, insured independent pros who want to set their own availability and take routes à la carte at a per-job rate. We go over compensation for either track on your intro call, and you can switch tracks later." },
-  { q: "What is the full-time crew?", a: "Teammates on a steady weekday route. Full-time crew get first pick of routes, top-of-range pay for their track, an onboarding week, and priority for Team Lead promotions — available on both the W-2 and 1099 tracks." },
+  { q: "Do I need a car?", a: "Team Leads do — you'll drive your own reliable, insured vehicle between homes and we reimburse mileage at the current IRS rate. Crew members can ride with their Team Lead. Supplies, uniforms, and insurance are provided by Astro Maids. See our Vehicle & Mileage FAQ below for full details." },
+  { q: "Is this an employee role?", a: "Yes. Every role listed here is an employee position with payroll taxes, workers' comp, and PTO handled, and a schedule we build with you. Supplies, uniforms, and insurance are provided by Astro Maids. We go over compensation on your intro call." },
+  { q: "What is the full-time crew?", a: "Teammates on a steady weekday route. Full-time crew get first pick of routes, top-of-range pay, an onboarding week, and priority for Team Lead promotions." },
   { q: "Do you sponsor work authorization?", a: "Applicants must have current US work authorization. We happily welcome bilingual teammates (English + Spanish or Creole)." },
   { q: "What are the hours like?", a: "Most shifts run 8am–4pm, Monday to Friday, inside our Mon–Fri 8am–5pm CST business hours. We build the schedule with you, not around you." },
   { q: "What's the vibe?", a: "Warm, low-drama, high-standards. Playlists on, phones down, teammates cheered on. We laugh a lot." },
@@ -159,8 +159,8 @@ const FAQ = [
 
 const VEHICLE_FAQ = [
   { q: "Is a personal vehicle required for every role?", a: "A reliable, insured personal vehicle is required for Team Lead positions because you will drive the route between homes and transport your pod. Crew members typically ride with their Team Lead, so a personal vehicle is not required for house cleaner or Airbnb turnover roles, though having one can help with flexibility." },
-  { q: "What does 'reliable and insured' mean?", a: "Your vehicle must be in safe working condition, legally registered, and covered by auto insurance that meets Texas state requirements. You will need to show proof of a valid driver's license and current insurance during onboarding." },
-  { q: "How does mileage reimbursement work?", a: "Team Leads are reimbursed for business miles driven between client homes during the workday at the current IRS standard mileage rate. We track miles through a simple daily route log in our app or by odometer photo. Reimbursement is paid on your regular paycheck or contractor invoice, not in cash." },
+  { q: "What does 'reliable and insured' mean?", a: "Your vehicle must be in safe working condition, legally registered, and covered by your own auto insurance that meets Texas state requirements (this is separate from the business insurance Astro Maids provides). You will need to show proof of a valid driver's license and current insurance during onboarding." },
+  { q: "How does mileage reimbursement work?", a: "Team Leads are reimbursed for business miles driven between client homes during the workday at the current IRS standard mileage rate. We track miles through a simple daily route log in our app or by odometer photo. Reimbursement is paid on your regular paycheck, not in cash." },
   { q: "Does the company provide gas cards or vehicles?", a: "No. We do not provide company vehicles or gas cards. Team Leads use their own vehicle and are reimbursed for qualifying business miles instead. This keeps routes flexible and lets you drive a vehicle you already know and trust." },
   { q: "Are commuting miles from home to our first stop covered?", a: "No. Standard commuting from your home to the first job and from the last job back home is not reimbursed, which follows IRS guidelines. Reimbursement applies to miles driven between client homes during your scheduled route." },
   { q: "What if I drive my own vehicle as a crew member?", a: "If you voluntarily drive between job sites or transport teammates, you may request pre-approval for mileage reimbursement. Otherwise, crew members who ride with the Team Lead are not expected to use their own vehicle for work." },
@@ -168,36 +168,23 @@ const VEHICLE_FAQ = [
 ];
 
 const COMMITMENTS = [
-  { name: "W-2 or 1099 — your call", role: "Two real tracks, one standard", quote: "Choose employment with taxes, workers' comp, and PTO handled, or contract independently on a per-job rate. Same checklist, same respect." },
-  { name: "Hands-on onboarding", role: "Experience not required", quote: "You learn the Astro checklist alongside a partner, before you ever work a home solo." },
-  { name: "Supplies provided", role: "No out-of-pocket costs", quote: "Eco-safe products, equipment, and uniforms come from us. Team Leads drive their own vehicle and are reimbursed for mileage." },
+  { name: "One team, one standard", role: "Employee roles", quote: "Payroll taxes, workers' comp, and PTO handled for every teammate. Same checklist, same respect." },
+  { name: "Hands-on onboarding", role: "Experience not required", quote: "You learn the Astro checklist alongside a partner, and you keep working in a 2-person pod after training." },
+  { name: "Supplies provided", role: "No out-of-pocket costs", quote: "Supplies, uniforms, and insurance are provided by Astro Maids. Team Leads are reimbursed for mileage." },
 ];
 
 const WORK_TRACKS = [
   {
-    id: "w2",
-    title: "W-2 Employee",
-    tag: "Most popular",
+    id: "part-time",
+    title: "Part-Time Crew",
+    tag: "Flexible",
     pay: PAY.w2,
     points: [
-      "Payroll taxes, workers' comp, and insurance handled by us",
-      "PTO and paid lunch breaks",
-      "Steady weekly schedule built with you",
-      "Supplies and uniforms provided; mileage reimbursed for Team Leads",
-      "Growth track to Team Lead",
-    ],
-  },
-  {
-    id: "1099",
-    title: "1099 Independent Contractor",
-    tag: "Flexible",
-    pay: PAY.contractor,
-    points: [
-      "Set your own availability and accept routes you want",
-      "Paid per job; you handle your own taxes",
-      "Must carry your own liability insurance and supplies (or rent ours)",
-      "Great for existing solo cleaners adding steady volume",
-      "Same background check, checklist, and quality standard",
+      "Employee role — payroll taxes and workers' comp handled",
+      "Weekday shifts built around your availability",
+      "Work in a 2-person pod on every home",
+      "Supplies, uniforms, and insurance are provided by Astro Maids",
+      "Growth track to full-time and Team Lead",
     ],
   },
   {
@@ -206,11 +193,11 @@ const WORK_TRACKS = [
     tag: "Now hiring",
     pay: PAY.founding,
     points: [
-      "Available on both the W-2 and 1099 tracks",
+      "Employee role with PTO and paid lunch breaks",
       "First pick of Highland Park, University Park, Preston Hollow, Plano, Frisco, Allen, McKinney, Addison, Richardson, and Southlake",
-      "Top-of-range pay for your track",
+      "Work in a 2-person pod on a steady weekday route",
+      "Supplies, uniforms, and insurance are provided by Astro Maids",
       "Priority consideration for Team Lead promotions",
-      "Help shape the Astro Maids Way checklists",
     ],
   },
 ];
@@ -341,14 +328,14 @@ function CareersPage() {
       <section id="roles" className="bg-brand-wash">
         <div className="mx-auto max-w-7xl px-4 sm:px-5 md:px-8 pt-14 md:pt-24">
           <div className="max-w-2xl">
-            <div className="text-primary font-bold text-sm tracking-widest uppercase">W-2, 1099, or full-time crew</div>
-            <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-semibold">Pick the track that fits your life.</h2>
+            <div className="text-primary font-bold text-sm tracking-widest uppercase">Part-time or full-time crew</div>
+            <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-semibold">Pick the schedule that fits your life.</h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Every role below can be worked as a W-2 employee or a 1099 independent contractor. Tell us which
-              you prefer on the application — and ask about full-time crew spots on your intro call.
+              Every role below is an employee position, part-time or full-time, working in 2-person pods.
+              Supplies, uniforms, and insurance are provided by Astro Maids.
             </p>
           </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
             {WORK_TRACKS.map((t) => (
               <div key={t.id} className="rounded-3xl bg-card border border-border p-6 md:p-7 hover:shadow-brand transition flex flex-col">
                 <div className="flex items-start justify-between gap-3">
@@ -366,7 +353,7 @@ function CareersPage() {
                   ))}
                 </ul>
                 <a href="#apply" className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-5 py-3 font-bold text-foreground hover:bg-secondary/80 transition">
-                  Apply on this track <ArrowRight className="h-4 w-4" />
+                  Apply for this schedule <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
             ))}
@@ -542,13 +529,13 @@ function CareersPage() {
 
 function StatsBand() {
   const { ref, inView } = useInViewOnce<HTMLDivElement>();
-  const openings = useCountUp(12, inView);
+  const openings = ROLES.length + 1; // the roles listed on this page, plus Operations Assistant
   return (
     <section ref={ref} className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8 -mt-12 md:-mt-16 relative z-10">
       <div className="rounded-3xl bg-card border border-border shadow-brand p-6 md:p-8 grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
           { v: `${openings}`, l: "Roles open now" },
-          { v: "W-2 or 1099", l: "You choose your track" },
+          { v: "2-person", l: "Pods on every home" },
           { v: "Insured", l: "From day one" },
           { v: "Mon–Fri", l: "Daytime routes" },
         ].map((s) => (
@@ -626,9 +613,8 @@ function FaqItem({ f, defaultOpen }: { f: { q: string; a: string }; defaultOpen?
 
 const ROLE_CHOICES = ["House Cleaner", "Team Lead", "Airbnb Turnover Specialist", "Not sure yet"];
 const EMPLOYMENT_CHOICES = [
-  { id: "W-2 Employee", desc: "Taxes, workers' comp, and PTO handled" },
-  { id: "1099 Contractor", desc: "Set your own availability, per-job rate" },
-  { id: "Full-Time Crew (either track)", desc: "Steady weekday routes at top-of-range pay" },
+  { id: "Part-Time Crew", desc: "Weekday shifts around your availability" },
+  { id: "Full-Time Crew", desc: "Steady weekday routes with PTO" },
   { id: "Open to either", desc: "Help me pick what fits best" },
 ];
 const AVAILABILITY = ["Weekday mornings", "Weekday afternoons", "Full-time", "Part-time", "Flexible"];
@@ -741,7 +727,7 @@ function ApplyForm() {
         </div>
       </Field>
 
-      <Field label="W-2 employee or 1099 contractor?">
+      <Field label="Part-time or full-time?">
         <div className="grid gap-2 sm:grid-cols-2">
           {EMPLOYMENT_CHOICES.map((c) => {
             const active = employment === c.id;

@@ -25,7 +25,7 @@ export const NEXTDOOR_UTM = {
 } as const;
 
 export function nextdoorLink(path: string, campaign: string, content?: string): string {
-  const url = new URL(path, "https://magnoliamaids.pro");
+  const url = new URL(path, "https://astromaids.com");
   url.searchParams.set("utm_source", NEXTDOOR_UTM.source);
   url.searchParams.set("utm_medium", NEXTDOOR_UTM.medium);
   url.searchParams.set("utm_campaign", campaign);

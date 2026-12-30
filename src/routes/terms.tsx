@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage, LegalSection } from "@/components/LegalPage";
+import { CANCELLATION_POLICY } from "@/lib/policies";
 
 export const Route = createFileRoute("/terms")({
   component: TermsPage,
@@ -40,7 +41,7 @@ function TermsPage() {
     <LegalPage
       eyebrow="Legal"
       title="Terms of Service"
-      updated="July 26, 2026"
+      updated="December 30, 2026"
       intro="These terms apply when you request a quote or book a cleaning with Astro Maids. Please read them — booking a service means you agree to them."
       toc={TOC}
     >
@@ -55,8 +56,8 @@ function TermsPage() {
 
       <LegalSection id="bookings" title="Bookings & quotes">
         <p>
-          Quotes shown on the website are estimates based on the home details you provide. Final
-          pricing is confirmed by email or text before your first visit. A booking is confirmed only
+          Quotes are firm for the home details you provide; final pricing is confirmed before your
+          first visit if details differ. A booking is confirmed only
           when we send you a confirmation message.
         </p>
         <p>
@@ -68,8 +69,8 @@ function TermsPage() {
       <LegalSection id="access" title="Access to your home">
         <p>
           You are responsible for making sure our crew can safely enter your home at the scheduled
-          time. If we cannot enter (no answer, wrong code, blocked entry), a lockout fee equal to
-          50% of the visit may apply.
+          time. If our crew is locked out after dispatch (no answer, wrong code, blocked entry), a
+          fee of up to 50% of the visit may apply.
         </p>
         <p>
           For safety, we ask that firearms, cash, and irreplaceable valuables be secured before we
@@ -90,11 +91,7 @@ function TermsPage() {
       </LegalSection>
 
       <LegalSection id="cancellations" title="Cancellations & rescheduling">
-        <ul className="list-disc pl-5 space-y-1">
-          <li>Cancel or reschedule at least 24 hours before your visit at no charge.</li>
-          <li>Cancellations inside 24 hours may be charged 50% of the visit.</li>
-          <li>Same-day cancellations or lockouts may be charged the full visit rate.</li>
-        </ul>
+        <p>{CANCELLATION_POLICY}</p>
       </LegalSection>
 
       <LegalSection id="guarantee" title="24-hour Astro Guarantee">
@@ -137,7 +134,7 @@ function TermsPage() {
       </LegalSection>
 
       <LegalSection id="law" title="Governing law">
-        <p>These Terms are governed by the laws of the State of Texas, without regard to its conflict-of-laws principles. Any dispute will be handled in the state or federal courts located in North Dallas, TX.</p>
+        <p>These Terms are governed by the laws of the State of Texas, without regard to its conflict-of-laws principles. Any dispute will be handled in the state or federal courts located in Dallas County, Texas.</p>
       </LegalSection>
 
       <LegalSection id="changes" title="Changes to these terms">
@@ -147,7 +144,7 @@ function TermsPage() {
       <LegalSection id="contact" title="Contact">
         <p>
           Astro Maids · Dallas, TX · (214) 978-6445 ·{" "}
-          <a href="mailto:hello@magnoliamaids.pro" className="text-primary underline">hello@astromaids.com</a>
+          <a href="mailto:hello@astromaids.com" className="text-primary underline">hello@astromaids.com</a>
         </p>
       </LegalSection>
     </LegalPage>

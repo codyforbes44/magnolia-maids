@@ -1,3 +1,9 @@
+/**
+ * Live Simli video is switched off until Miya's new face ID is supplied.
+ * Chat and voice stay on with her portrait.
+ */
+export const LIVE_AVATAR_ENABLED = false;
+
 /** Daily number of live-avatar conversations a visitor who is not signed in may start. */
 export const GUEST_AVATAR_DAILY_LIMIT = 8;
 /** Longest a single avatar session may run, in seconds. */

@@ -39,7 +39,7 @@ function PrivacyPage() {
     <LegalPage
       eyebrow="Legal"
       title="Privacy Policy"
-      updated="July 26, 2026"
+      updated="December 30, 2026"
       intro="This page is maintained by Astro Maids to explain what information we collect when you visit astromaids.com or book a cleaning, and how we use it."
       toc={TOC}
     >
@@ -59,6 +59,7 @@ function PrivacyPage() {
           <li>Service address and details about your home (bedrooms, bathrooms, add-ons).</li>
           <li>Preferred visit day, time window, and any notes you send us.</li>
           <li>Basic technical data your browser sends: IP address, device type, and pages visited.</li>
+          <li>Conversations with Miya, our AI assistant: chat, voice, Messenger and Slack exchanges with Miya are collected to provide the service.</li>
         </ul>
         <p>We do not ask for, and do not intentionally collect, government IDs, financial account numbers, or sensitive personal data through this website.</p>
       </LegalSection>
@@ -81,6 +82,7 @@ function PrivacyPage() {
           <li>Email and SMS providers used to send confirmations and reminders.</li>
           <li>Payment processors, if you choose to pay online. We do not store card numbers ourselves.</li>
           <li>Address lookup services (such as Google Places) to help you enter your address quickly.</li>
+          <li>The plan.It partner: for clients enrolled in the plan.It Family perk, we share client status with plan.It so the perk can be applied.</li>
         </ul>
         <p>We may also disclose information when required by law or to protect the rights, safety, or property of Astro Maids, our customers, or our team.</p>
       </LegalSection>
@@ -127,7 +129,7 @@ function PrivacyPage() {
           <li>Unsubscribe from marketing emails at any time using the link in the email.</li>
           <li>Ask us not to contact you for marketing purposes.</li>
         </ul>
-        <p>Email <a href="mailto:hello@magnoliamaids.pro" className="text-primary underline">hello@astromaids.com</a> and we will respond within a reasonable time.</p>
+        <p>Email <a href="mailto:hello@astromaids.com" className="text-primary underline">hello@astromaids.com</a> and we will respond within a reasonable time.</p>
       </LegalSection>
 
       <LegalSection id="children" title="Children">
@@ -141,7 +143,7 @@ function PrivacyPage() {
       <LegalSection id="contact" title="Contact us">
         <p>
           Astro Maids · Dallas, TX · (214) 978-6445 ·{" "}
-          <a href="mailto:hello@magnoliamaids.pro" className="text-primary underline">hello@astromaids.com</a>
+          <a href="mailto:hello@astromaids.com" className="text-primary underline">hello@astromaids.com</a>
         </p>
       </LegalSection>
     </LegalPage>

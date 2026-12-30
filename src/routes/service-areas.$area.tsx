@@ -143,7 +143,7 @@ function AreaPage() {
             Communities we serve in {area.label}.
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Every address below is on a regular route, so you get consistent crews and consistent days.
+            Every address below is on a planned route, so you get consistent crews and consistent days. Routes begin February 2027.
           </p>
         </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -184,8 +184,8 @@ function AreaPage() {
       {/* RHYTHM */}
       <section className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8 py-16 md:py-20">
         <div className="max-w-2xl">
-          <h2 className="font-display text-3xl md:text-4xl font-semibold text-foreground">Our week in {area.label}.</h2>
-          <p className="mt-3 text-lg text-muted-foreground">Routes are set so your day and arrival window stay the same.</p>
+          <h2 className="font-display text-3xl md:text-4xl font-semibold text-foreground">Typical route days in {area.label}.</h2>
+          <p className="mt-3 text-lg text-muted-foreground">These are typical route days; routes begin February 2027. Once you are on a route, your day and arrival window stay the same.</p>
         </div>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {area.rhythm.map((r) => (
@@ -201,9 +201,9 @@ function AreaPage() {
       <section className="bg-secondary/40">
         <div className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8 py-16 md:py-20">
           <h2 className="font-display text-3xl md:text-4xl font-semibold text-foreground">
-            Most-booked services in {area.label}.
+            Services for {area.label} homes.
           </h2>
-          <p className="mt-3 text-lg text-muted-foreground">Flat rates for a 2 bed / 2 bath home — your quote adjusts to your actual house.</p>
+          <p className="mt-3 text-lg text-muted-foreground">Founding rates for a 2 bed / 2 bath home under 1,200 sq ft — your quote adjusts to your actual house.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {area.services.map((s) => (
               <div key={s.key} className="rounded-3xl border border-border bg-card p-6 flex flex-col">

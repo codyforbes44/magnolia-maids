@@ -98,6 +98,7 @@ export type ServiceKey =
   | "Move In / Out"
   | "Pre-Event Prep"
   | "Post-Party"
+  /** Legacy key: no longer offered, kept so old records still label correctly. */
   | "Office Cleaning";
 
 export type ServiceRate = {
@@ -120,9 +121,6 @@ export const SERVICE_RATES: ServiceRate[] = [
   { key: "Move In / Out", base: 359, perBed: 40, perBath: 30, recurring: false },
   { key: "Pre-Event Prep", base: 189, perBed: 25, perBath: 20, recurring: false },
   { key: "Post-Party", base: 219, perBed: 25, perBath: 20, recurring: false },
-  // Small offices, clinics, salons, and storefronts in Dallas. "Bedrooms"
-  // bills as private offices/rooms above 2; "bathrooms" bills as restrooms.
-  { key: "Office Cleaning", base: 245, perBed: 25, perBath: 20, recurring: true },
 ];
 
 /**
@@ -240,18 +238,17 @@ export function bathroomCount(label: string) {
  * Add-ons are flat and are NOT discounted by frequency.
  * ------------------------------------------------------------------ */
 
-export type AddonKey = "eco" | "fridge" | "oven" | "laundry" | "windows" | "bath";
+export type AddonKey = "fridge" | "oven" | "laundry" | "windows" | "bath";
 
 export type Addon = {
   key: AddonKey;
   label: string;
   price: number;
   /** lucide icon name used by the shared picker */
-  icon: "Leaf" | "Refrigerator" | "Wind" | "WashingMachine" | "DoorOpen" | "Bath";
+  icon: "Refrigerator" | "Wind" | "WashingMachine" | "DoorOpen" | "Bath";
 };
 
 export const ADDONS: Addon[] = [
-  { key: "eco", label: "Eco-friendly products", price: 15, icon: "Leaf" },
   { key: "fridge", label: "Inside the fridge", price: 25, icon: "Refrigerator" },
   { key: "oven", label: "Inside the oven", price: 25, icon: "Wind" },
   { key: "laundry", label: "Laundry & linens", price: 35, icon: "WashingMachine" },

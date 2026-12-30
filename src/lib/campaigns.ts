@@ -1,6 +1,7 @@
 import { headlinePrice, HEADLINE_TERMS } from "./public-pricing";
 import type { CampaignKey } from "./campaign-lead-schema";
-import { getServiceRate, priceHostWeekend, HOST_WEEKEND_DISCOUNT } from "./pricing";
+import { CANCELLATION_POLICY } from "./policies";
+import { getServiceRate, priceHostWeekend, quoteVisit, HOST_WEEKEND_DISCOUNT } from "./pricing";
 
 const STANDARD = headlinePrice("Standard Clean");
 const BRIGHT = headlinePrice("Bright Clean");
@@ -9,6 +10,9 @@ const TURNOVER = getServiceRate("Airbnb Turnover").base;
 const POST = getServiceRate("Post-Party").base;
 const PRE = getServiceRate("Pre-Event Prep").base;
 const BUNDLE = priceHostWeekend({ bedrooms: 3, bathrooms: 2 });
+/** Each Host Weekend visit priced for the same 3 bed / 2 bath example home. */
+const PRE_3BR = quoteVisit({ service: "Pre-Event Prep", frequency: "One-time", bedrooms: 3, bathrooms: 2, founder: false }).total;
+const POST_3BR = quoteVisit({ service: "Post-Party", frequency: "One-time", bedrooms: 3, bathrooms: 2, founder: false }).total;
 const BUNDLE_PCT = Math.round(HOST_WEEKEND_DISCOUNT * 100);
 
 export const REFERRAL_CREDIT = 25;
@@ -50,7 +54,7 @@ export const CAMPAIGNS: Record<CampaignKey, CampaignContent> = {
     season: "Year-round, Mon–Fri",
     headline: "Dallas home cleaning,",
     headlineAccent: "done the way you'd do it — if you had the time.",
-    sub: `Flat-rate house cleaning for North Dallas, Preston Hollow, Highland Park and University Park. The same vetted team each visit, eco-friendly products, and a 24-hour Astro Guarantee. Fresh cleans from $${STANDARD}.`,
+    sub: `Flat-rate house cleaning for North Dallas, Preston Hollow, Highland Park and University Park. The same vetted team each visit, eco-safe products included by default, and a 24-hour Astro Guarantee. Fresh cleans from $${STANDARD}.`,
     heroAlt: "Sunlit, freshly cleaned Dallas living room with navy and silver accents",
     primaryCta: "Get my quote",
     proof: ["Insured & vetted cleaners", "Highland Park · Preston Hollow · North Dallas", "24-hour Astro Guarantee"],
@@ -65,7 +69,7 @@ export const CAMPAIGNS: Record<CampaignKey, CampaignContent> = {
       },
       {
         title: "Hosting and move days",
-        desc: `Pre-Event Prep at $${PRE} and a Post-Event Clean at $${POST}, booked together for ${BUNDLE_PCT}% off — about $${BUNDLE.total} for a 3 bed / 2 bath. Move-in/out and rental turnovers too.`,
+        desc: `Pre-Event Prep $${PRE_3BR} and Post-Event Clean $${POST_3BR}, booked together for ${BUNDLE_PCT}% off — $${BUNDLE.total} for a 3 bed / 2 bath. Move-in/out and rental turnovers too.`,
       },
     ],
     offerCard: {
@@ -83,10 +87,10 @@ export const CAMPAIGNS: Record<CampaignKey, CampaignContent> = {
       { title: "Come home to clean", desc: "The same team each visit, and a 24-hour guarantee if anything was missed." },
     ],
     faqs: [
-      { q: "Which Dallas neighborhoods do you clean?", a: "Highland Park, University Park, Preston Hollow, Bluffview, Turtle Creek, Prestonwood, Far North Dallas and Lake Highlands, plus Plano, Frisco, Allen, McKinney, Addison, Richardson and Southlake." },
+      { q: "Which Dallas neighborhoods do you clean?", a: "Highland Park, University Park, Preston Hollow, Bluffview, Turtle Creek, Prestonwood and Far North Dallas, plus Plano, Frisco, Allen, McKinney, Addison, Richardson and Southlake. Lake Highlands is added on request when routes allow." },
       { q: "How much does home cleaning cost in Dallas?", a: `A Fresh starts at $${STANDARD} for a 2 bed / 2 bath home under 1,200 sq ft. Recurring plans save 15–20%, and larger homes are priced by size on your quote.` },
       { q: "Do I need to be home?", a: "No. Many clients leave a code or key. We confirm entry details before the first visit." },
-      { q: "Is there a contract?", a: "No contract. Pause, skip or cancel a recurring plan any time." },
+      { q: "Is there a contract?", a: `No contract. ${CANCELLATION_POLICY}` },
     ],
     formHeading: "Get your Dallas cleaning quote",
     formSub: "Tell us about your home and preferred day. We reply with a flat rate within one business hour.",
@@ -105,10 +109,10 @@ export const CAMPAIGNS: Record<CampaignKey, CampaignContent> = {
     label: "Referral Week",
     offer: `$${REFERRAL_CREDIT} credit for you and $${REFERRAL_CREDIT} off their first clean.`,
     eyebrow: "LIMITED CAMPAIGN · DALLAS, TX",
-    season: "One week, twice a year",
+    season: "First round: Spring 2027, for founding clients",
     headline: "Good homes",
     headlineAccent: "talk to each other.",
-    sub: `Dallas runs on word of mouth. Send a neighbor our way during Referral Week and you get $${REFERRAL_CREDIT} toward your next clean — they get $${REFERRAL_CREDIT} off their first. No cap on how many neighbors you send.`,
+    sub: `First round: Spring 2027, for founding clients. Dallas runs on word of mouth. Send a neighbor our way during Referral Week and you get $${REFERRAL_CREDIT} toward your next clean — they get $${REFERRAL_CREDIT} off their first. No cap on how many neighbors you send.`,
     heroAlt: "Two neighboring white southern homes at dusk with warm lit porches and mature trees",
     primaryCta: "Send a referral",
     proof: [`$${REFERRAL_CREDIT} for you`, `$${REFERRAL_CREDIT} for them`, "No limit on referrals"],
@@ -127,7 +131,7 @@ export const CAMPAIGNS: Record<CampaignKey, CampaignContent> = {
       note: "Credits post after their first completed visit and never expire while you're on the schedule.",
     },
     steps: [
-      { title: "Send their name", desc: "Fill in the form with your neighbor's name — or forward them your referral link. That's the whole entry." },
+      { title: "Send their details", desc: "Fill in the form with your neighbor's name, email and phone, and confirm they're happy to hear from us. That's the whole entry." },
       { title: "We reach out kindly", desc: "One friendly message mentioning you sent us. No pressure, no calls after hours, no list they can't leave." },
       { title: "Both credits post", desc: `Once their first clean is finished, $${REFERRAL_CREDIT} lands on your next invoice and theirs is already discounted.` },
     ],
@@ -135,11 +139,11 @@ export const CAMPAIGNS: Record<CampaignKey, CampaignContent> = {
       { q: "How many neighbors can I refer?", a: "As many as you'd like. Each completed first clean earns a separate $25 credit on your account." },
       { q: "When does the credit apply?", a: "After your neighbor's first clean is completed. It comes off your next scheduled visit automatically — no code to enter." },
       { q: "Do I have to be a current client?", a: "No. If you refer someone before your own first clean, we hold the credit and apply it to your first visit instead." },
-      { q: "Can businesses refer?", a: "Yes. Realtors, property managers, and Collin County hosts earn the same credit per referred household." },
-      { q: "How long does Referral Week run?", a: "One week, twice a year. Outside those weeks we still love referrals — the credit just isn't stacked." },
+      { q: "Can businesses refer?", a: "Yes. Realtors, property managers, and short-term rental hosts earn the same credit per referred household." },
+      { q: "How long does Referral Week run?", a: "One week at a time. The first round is Spring 2027, for founding clients — we will announce the exact dates to clients by email." },
     ],
     formHeading: "Send a neighbor our way",
-    formSub: "Give us their name and how to reach you. We handle the introduction and post both credits once their first clean is done.",
+    formSub: "First round: Spring 2027, for founding clients. Give us your neighbor's name, email and phone and how to reach you. We handle the introduction and post both credits once their first clean is done.",
     extraField: "referral",
     seo: {
       title: "Referral Week — $25 for You, $25 for Them | Astro Maids Dallas, TX",
@@ -152,28 +156,28 @@ export const CAMPAIGNS: Record<CampaignKey, CampaignContent> = {
     key: "holiday-ready",
     path: "/holiday-ready",
     label: "Holiday Ready",
-    offer: `Pre-holiday Deep Clean from $${DEEP}, post-event reset from $${POST}, ${BUNDLE_PCT}% off when bundled.`,
-    eyebrow: "HOLIDAY CAMPAIGN · NOV 1 – DEC 20",
-    season: "November 1 through December 20",
+    offer: `Holiday 2027 (Nov 1 – Dec 20, 2027): pre-holiday Deep Clean from $${DEEP}, post-event reset from $${POST}, ${BUNDLE_PCT}% off when bundled.`,
+    eyebrow: "HOLIDAY 2027 · NOV 1 – DEC 20, 2027 · JOIN THE LIST",
+    season: "Nov 1 – Dec 20, 2027",
     headline: "Guests at six.",
     headlineAccent: "Ready by four.",
-    sub: `Two cleans make the holidays: the deep one before family walks in, and the reset the morning after they leave. Deep Clean from $${DEEP}, post-event reset from $${POST}, and ${BUNDLE_PCT}% off when you book both.`,
+    sub: `We open February 1, 2027, so our first holiday season is Nov 1 – Dec 20, 2027. Join the list now to reserve ahead. Two cleans make the holidays: the deep one before family walks in, and the reset the morning after they leave. Deep Clean from $${DEEP}, post-event reset from $${POST}, and ${BUNDLE_PCT}% off when you book both.`,
     heroAlt: "Holiday dinner table set with brass candlesticks and silver table accents in an elegant green dining room",
-    primaryCta: "Reserve your holiday date",
-    proof: ["Thanksgiving & Christmas dates", "Same or next-day resets", "24-Hour Astro Guarantee"],
+    primaryCta: "Join the 2027 holiday list",
+    proof: ["Thanksgiving & Christmas 2027 dates", "Reserve ahead — no charge to join", "24-Hour Astro Guarantee"],
     points: [
       { title: "The pre-holiday Deep Clean", desc: `Baseboards, blinds, inside the oven and fridge, guest room and guest bath, and every surface family will actually touch. From $${DEEP} for a 2 bed / 2 bath.` },
       { title: "The morning-after reset", desc: `Dishes and glassware, kitchen, every bath, floors, trash out, spot treatment on carpet and upholstery, then deodorize. From $${POST}, same or next day.` },
       { title: "Book both and save", desc: `The Host Weekend bundle takes ${BUNDLE_PCT}% off both visits — about $${BUNDLE.total} for a 3 bed / 2 bath instead of $${BUNDLE.raw}.` },
     ],
     offerCard: {
-      title: "Holiday rates",
+      title: "Holiday 2027 rates",
       lines: [
         { label: "Pre-holiday Deep Clean", value: `from $${DEEP}` },
         { label: "Post-event reset", value: `from $${POST}` },
         { label: "Both, booked together", value: `${BUNDLE_PCT}% off` },
       ],
-      note: "December dates go first. Reserving two weeks out is the safest way to get the day you want.",
+      note: "For Nov 1 – Dec 20, 2027. December dates go first, so list members get first pick when the holiday calendar opens.",
     },
     steps: [
       { title: "Tell us the dinner date", desc: "We work backward from when guests arrive and schedule the deep clean a day or two ahead so nothing has time to get dusty." },
@@ -181,18 +185,18 @@ export const CAMPAIGNS: Record<CampaignKey, CampaignContent> = {
       { title: "We reset the morning after", desc: "You wake up to coffee instead of dishes. Same or next-day slots across Highland Park, University Park, Preston Hollow, Plano, Frisco, Allen, McKinney, Addison, Richardson, and Southlake." },
     ],
     faqs: [
-      { q: "How far ahead should I book?", a: "Two weeks for Thanksgiving and three for the week of Christmas. Those dates fill before any others on our calendar." },
+      { q: "How far ahead should I book?", a: "Join the list now for the 2027 season (Nov 1 – Dec 20, 2027). We open February 1, 2027 and cannot take 2026 holiday bookings. List members get first pick of Thanksgiving and Christmas-week dates." },
       { q: "Can you clean on the holiday itself?", a: "We reserve holidays for our crew's families. We clean the day before and the day after, which is where it matters most anyway." },
       { q: "What if the mess is worse than expected?", a: "Very heavy events can price up to about 15% above the flat rate. We tell you before we start — never after." },
       { q: "Do you decorate or undecorate?", a: "We don't hang or take down decor, but we clean carefully around it and dust it in place during a deep clean." },
       { q: "What if I'm not happy with something?", a: "The 24-Hour Astro Guarantee: flag anything within a day and we re-clean it free." },
     ],
-    formHeading: "Reserve your holiday date",
-    formSub: "Tell us when guests arrive. We'll confirm the crew, the date, and a flat rate within one business hour.",
+    formHeading: "Join the 2027 holiday list",
+    formSub: "Tell us when guests arrive in the 2027 season (Nov 1 – Dec 20, 2027). We'll reply within one business hour and hold your place on the list.",
     extraField: "date",
     seo: {
-      title: "Holiday Ready — Pre-Holiday Deep Clean in Dallas, TX | Astro Maids",
-      description: `Pre-holiday Deep Clean from $${DEEP} and same or next-day post-event resets from $${POST} across Dallas, TX and North Dallas. Book both and save ${BUNDLE_PCT}%.`,
+      title: "Holiday Ready 2027 — Reserve Ahead in Dallas, TX | Astro Maids",
+      description: `Join the list for the 2027 holiday season (Nov 1 – Dec 20, 2027). Pre-holiday Deep Clean from $${DEEP} and post-event resets from $${POST} in Dallas, TX. Book both and save ${BUNDLE_PCT}%.`,
       keywords: "holiday cleaning Dallas TX, Thanksgiving cleaning service North Dallas, Christmas deep clean Texas, after party cleaning Dallas, pre holiday house cleaning",
     },
   },

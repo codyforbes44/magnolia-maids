@@ -245,7 +245,7 @@ export async function postToSlack(args: {
 /* Notification cards                                                  */
 /* ------------------------------------------------------------------ */
 
-const SITE_URL = "https://magnoliamaids.pro";
+const SITE_URL = "https://astromaids.com";
 
 export type NotifyCard = {
   emoji: string;

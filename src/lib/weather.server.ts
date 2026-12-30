@@ -1,6 +1,6 @@
 /** National Weather Service client for Dallas, TX (KDAL / OUN grid 138,28). */
 
-const UA = "MagnoliaMaids/1.0 (https://magnoliamaids.pro, hello@magnoliamaids.pro)";
+const UA = "AstroMaids/1.0 (https://astromaids.com, hello@astromaids.com)";
 const FORECAST_URL = "https://api.weather.gov/gridpoints/OUN/138,28/forecast";
 const OBS_URL = "https://api.weather.gov/stations/KDAL/observations/latest";
 

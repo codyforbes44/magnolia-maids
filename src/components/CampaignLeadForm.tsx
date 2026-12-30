@@ -44,6 +44,9 @@ export function CampaignLeadForm({ campaign }: { campaign: CampaignContent }) {
       homeSize: String(fd.get("homeSize") || ""),
       preferredDate: String(fd.get("preferredDate") || ""),
       referralName: String(fd.get("referralName") || ""),
+      referralEmail: String(fd.get("referralEmail") || ""),
+      referralPhone: String(fd.get("referralPhone") || ""),
+      referralConsent: fd.get("referralConsent") === "on",
       message: String(fd.get("message") || ""),
       contactPref,
     };
@@ -119,11 +122,30 @@ export function CampaignLeadForm({ campaign }: { campaign: CampaignContent }) {
           </Field>
         )}
         {campaign.extraField === "referral" && (
-          <Field label="Neighbor you're referring" htmlFor="cl-ref">
-            <input id="cl-ref" name="referralName" maxLength={120} autoComplete="off" placeholder="Their name" className={inputCls} />
-          </Field>
+          <>
+            <Field label="Neighbor you're referring" htmlFor="cl-ref" required>
+              <input id="cl-ref" name="referralName" required maxLength={120} autoComplete="off" placeholder="Their name" className={inputCls} />
+            </Field>
+            <Field label="Neighbor's email" htmlFor="cl-ref-email">
+              <input id="cl-ref-email" name="referralEmail" type="email" maxLength={255} autoComplete="off" placeholder="neighbor@email.com" className={inputCls} />
+            </Field>
+            <Field label="Neighbor's phone" htmlFor="cl-ref-phone">
+              <input id="cl-ref-phone" name="referralPhone" type="tel" maxLength={40} autoComplete="off" placeholder="(214) 555-0123" className={inputCls} />
+            </Field>
+          </>
         )}
       </div>
+
+      {campaign.extraField === "referral" && (
+        <label className="mt-4 flex items-start gap-3 rounded-2xl border border-border/70 bg-secondary/30 p-4 text-sm text-foreground">
+          <input type="checkbox" name="referralConsent" required className="mt-0.5 h-4 w-4 shrink-0 rounded border-border" />
+          <span>
+            My neighbor knows I'm sharing their contact details and is happy to hear from Astro Maids. We send one
+            friendly message mentioning you, and nothing more unless they reply. Please give at least an email or a
+            phone number.
+          </span>
+        </label>
+      )}
 
       <div className="mt-4">
         <Field label="Anything else we should know" htmlFor="cl-msg">

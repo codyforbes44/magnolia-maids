@@ -74,7 +74,7 @@ export const Route = createFileRoute("/api/public/hooks/send-lead-followups")({
               html: mail.html,
               smsBody:
                 `Hi ${row.name.split(" ")[0]}, it's Miya with Astro Maids. ` +
-                `Ready to finish your instant quote? magnoliamaids.pro/quote — reply STOP to opt out.`,
+                `Ready to finish your instant quote? astromaids.com/quote — reply STOP to opt out.`,
               callPurpose: "Lead follow-up",
               callContext: "Facebook lead asked for a phone call about their quote.",
               kind: "lead-followup",

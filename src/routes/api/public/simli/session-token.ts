@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AVATAR_MAX_IDLE_SECONDS, AVATAR_MAX_SESSION_SECONDS } from "@/lib/avatar-access";
+import { AVATAR_MAX_IDLE_SECONDS, AVATAR_MAX_SESSION_SECONDS, LIVE_AVATAR_ENABLED } from "@/lib/avatar-access";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -17,6 +17,7 @@ export const Route = createFileRoute("/api/public/simli/session-token")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        if (!LIVE_AVATAR_ENABLED) return json({ error: "Live video is switched off" }, 503);
         const apiKey = process.env["SIMLI_API_KEY"];
         const faceId = process.env["SIMLI_FACE_ID"]?.trim();
         if (!apiKey || !faceId) return json({ error: "Avatar is not set up" }, 503);

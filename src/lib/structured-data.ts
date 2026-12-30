@@ -38,12 +38,12 @@ import { getServiceRate } from "./pricing";
 
 export const SERVICE_CATALOG = [
   { name: "Fresh House Cleaning", description: "Weekly, biweekly, or monthly upkeep for Dallas homes — surfaces, floors, kitchen, and baths.", price: headlinePrice("Standard Clean") },
-  { name: "Deep Cleaning", description: "Top-to-bottom detail clean including baseboards, vents, inside appliances, and grout.", price: headlinePrice("Deep Clean") },
-  { name: "Airbnb Turnover Cleaning", description: "Same-day guest-ready resets with linen swaps and a photo checklist for Collin County rentals.", price: getServiceRate("Airbnb Turnover").base },
+  { name: "Bright House Cleaning", description: "Everything in Fresh plus baseboards, doors, interior windows, and appliance fronts.", price: headlinePrice("Bright Clean") },
+  { name: "Deep Cleaning", description: "Everything in Bright plus vents, light fixtures, inside appliances, and grout scrubbing.", price: headlinePrice("Deep Clean") },
+  { name: "Airbnb Turnover Cleaning", description: "Same-day guest-ready resets with linen swaps and a photo checklist for North Dallas and Collin County rentals.", price: 139 },
   { name: "Move In / Move Out Cleaning", description: "Cabinets in and out, windows, tracks, and a full deep sanitize before handover.", price: getServiceRate("Move In / Out").base },
   { name: "Pre-Event Prep Cleaning", description: "Guest-ready prep the day before graduations, holidays, showers, and reunions in Dallas.", price: getServiceRate("Pre-Event Prep").base },
   { name: "Post-Event Cleaning", description: "Same or next-day cleanup after events — dish reset, surface refresh, stain treatment, and odor removal.", price: getServiceRate("Post-Party").base },
-  { name: "Office & Commercial Cleaning", description: "After-hours cleaning for Dallas offices, clinics, salons, and storefronts — desks, breakrooms, restrooms, trash and restock.", price: getServiceRate("Office Cleaning").base },
 ];
 
 /** Canonical LocalBusiness node. Emit once, on the homepage. */
@@ -60,23 +60,22 @@ export const localBusinessSchema = {
   url: `${SITE_URL}/`,
   mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/` },
   keywords:
-    "house cleaning Dallas TX, maid service Dallas Texas, cleaning service North Dallas, deep cleaning Dallas, move out cleaning Dallas, Airbnb turnover cleaning Collin County, office cleaning Dallas TX",
+    "house cleaning Dallas TX, maid service Dallas Texas, cleaning service North Dallas, deep cleaning Dallas, move out cleaning Dallas, Airbnb turnover cleaning Collin County",
   logo: LOGO,
   image: LOGO,
   telephone: "+1-214-978-6445",
-  email: "hello@magnoliamaids.pro",
+  email: "hello@astromaids.com",
   priceRange: "$$",
   currenciesAccepted: "USD",
   paymentAccepted: "Cash, Credit Card, Debit Card",
   foundingDate: "2026",
   sameAs: [
     "https://facebook.com/AstroMaids",
-    "https://x.com/MagnoliaMaidsOK",
     "https://www.instagram.com/AstroMaidsTX",
   "https://www.instagram.com/AstroMaidsTX",
   ],
   slogan: "Immaculate homes, Southern grace.",
-  knowsAbout: ["house cleaning", "deep cleaning", "move out cleaning", "Airbnb turnover cleaning", "office cleaning", "commercial janitorial cleaning", "eco-friendly cleaning"],
+  knowsAbout: ["house cleaning", "deep cleaning", "move out cleaning", "Airbnb turnover cleaning", "eco-safe cleaning"],
   address: {
     "@type": "PostalAddress",
     streetAddress: "Serving North Dallas and the Park Cities",
@@ -105,7 +104,7 @@ export const localBusinessSchema = {
       "@type": "ContactPoint",
       contactType: "customer service",
       telephone: "+1-214-978-6445",
-      email: "hello@magnoliamaids.pro",
+      email: "hello@astromaids.com",
       areaServed: "US-TX",
       availableLanguage: ["English"],
       hoursAvailable: [
@@ -116,7 +115,7 @@ export const localBusinessSchema = {
       "@type": "ContactPoint",
       contactType: "reservations",
       url: `${SITE_URL}/booking`,
-      email: "hello@magnoliamaids.pro",
+      email: "hello@astromaids.com",
       availableLanguage: ["English"],
     },
   ],
@@ -176,7 +175,6 @@ export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 /** Verified brand profiles. Only add a URL here once the profile is live. */
 export const SAME_AS = [
   "https://facebook.com/AstroMaids",
-  "https://x.com/MagnoliaMaidsOK",
   "https://www.instagram.com/AstroMaidsTX",
 ];
 
@@ -199,10 +197,10 @@ export const organizationSchema = {
   },
   image: LOGO,
   description:
-    "Astro Maids is an upscale residential and office cleaning company based in Dallas, Texas, serving North Dallas and Collin County.",
+    "Astro Maids is an upscale residential cleaning company based in Dallas, Texas, serving North Dallas and Collin County.",
   slogan: "Immaculate homes, Southern grace.",
   foundingDate: "2026",
-  email: "hello@magnoliamaids.pro",
+  email: "hello@astromaids.com",
   telephone: "+1-214-978-6445",
   address: {
     "@type": "PostalAddress",
@@ -218,7 +216,7 @@ export const organizationSchema = {
       "@type": "ContactPoint",
       contactType: "customer service",
       telephone: "+1-214-978-6445",
-      email: "hello@magnoliamaids.pro",
+      email: "hello@astromaids.com",
       areaServed: "US-TX",
       availableLanguage: ["English"],
     },

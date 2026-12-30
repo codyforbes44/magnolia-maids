@@ -221,11 +221,11 @@ function rendered(html: string, needle: string) {
  */
 const INCONCLUSIVE = new Set([401, 403, 405, 406, 429, 503]);
 
-const PUBLIC_SITE = "https://magnoliamaids.pro";
+const PUBLIC_SITE = "https://astromaids.com";
 
 const SWEEP_HEADERS = {
   "User-Agent":
-    "Mozilla/5.0 (compatible; MagnoliaMaidsContentSync/1.0; +https://magnoliamaids.pro)",
+    "Mozilla/5.0 (compatible; AstroMaidsContentSync/1.0; +https://astromaids.com)",
   Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
 };
 

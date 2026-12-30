@@ -9,50 +9,58 @@ export const INCLUDED_KEY = "included_matrix";
 
 export type IncludedServiceKey =
   | "standard"
+  | "bright"
   | "deep"
   | "airbnb"
   | "move"
   | "prep"
-  | "party"
-  | "office";
+  | "party";
 
 export type IncludedRow = { label: string; services: IncludedServiceKey[] };
 
 export const INCLUDED_SERVICE_KEYS: IncludedServiceKey[] = [
   "standard",
+  "bright",
   "deep",
   "airbnb",
   "move",
   "prep",
   "party",
-  "office",
 ];
 
 export const INCLUDED_SERVICE_TITLES: Record<IncludedServiceKey, string> = {
-  standard: "Standard Clean",
+  standard: "Fresh",
+  bright: "Bright Clean",
   deep: "Deep Clean",
   airbnb: "Airbnb Turnover",
   move: "Move In / Out",
   prep: "Pre-Event Prep",
   party: "Post-Event Clean",
-  office: "Office Cleaning",
 };
 
-/** label, then a checked flag per service in INCLUDED_SERVICE_KEYS order. */
+/**
+ * label, then a checked flag per service in INCLUDED_SERVICE_KEYS order.
+ * Fresh is the base clean; Bright adds baseboards, doors, interior windows and
+ * appliance fronts; Deep adds vents, light fixtures, inside appliances and grout.
+ */
 const DEFAULT_MATRIX: [string, ...boolean[]][] = [
-  ["Dust, vacuum, mop", true, true, true, true, true, false, true],
-  ["Kitchen & baths refresh", true, true, true, true, true, true, true],
-  ["Baseboards & vents", false, true, false, true, false, false, false],
-  ["Inside oven & microwave", false, true, false, true, false, false, false],
-  ["Inside cabinets & drawers", false, false, false, true, false, false, false],
-  ["Interior windows & tracks", false, false, false, true, false, false, false],
-  ["Linen swap & bed staging", false, false, true, false, true, false, false],
-  ["Guest room & guest bath detail", false, false, true, false, true, false, false],
-  ["Photo checklist per visit", false, false, true, false, false, false, true],
-  ["Same or next-day availability", false, false, true, false, true, true, false],
-  ["Stain & odor treatment", false, false, false, false, false, true, false],
-  ["After-hours & weekend scheduling", false, false, true, false, false, true, true],
-  ["Trash, recycling & supply restock", false, false, true, false, false, false, true],
+  ["Dust, vacuum & mop", true, true, true, true, true, true, false],
+  ["Kitchen & bathrooms cleaned", true, true, true, true, true, true, true],
+  ["Beds made & trash out", true, true, true, true, false, true, true],
+  ["Baseboards & interior doors", false, true, true, false, true, false, false],
+  ["Interior windows", false, true, true, false, true, false, false],
+  ["Appliance fronts", false, true, true, false, true, false, false],
+  ["Vents & light fixtures", false, false, true, false, true, false, false],
+  ["Inside appliances", false, false, true, false, true, false, false],
+  ["Grout scrubbing", false, false, true, false, true, false, false],
+  ["Inside cabinets & drawers", false, false, false, false, true, false, false],
+  ["Linen swap & bed staging", false, false, false, true, false, true, false],
+  ["Guest room & guest bath detail", false, false, false, true, false, true, false],
+  ["Photo checklist per visit", false, false, false, true, false, false, false],
+  ["Same or next-day availability", false, false, false, true, false, true, true],
+  ["Stain & odor treatment", false, false, false, false, false, false, true],
+  ["Saturday windows by request", false, false, false, true, false, false, true],
+  ["Supply restock check", false, false, false, true, false, false, false],
 ];
 
 export const DEFAULT_INCLUDED_ROWS: IncludedRow[] = DEFAULT_MATRIX.map(([label, ...flags]) => ({

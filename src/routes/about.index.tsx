@@ -51,7 +51,7 @@ export const Route = createFileRoute("/about/")({
 
 const VALUES = [
   { icon: Heart, title: "Kindness first", desc: "We hire for warmth, then train for the details. Every crew member is background-checked and trained in-house.", color: "text-accent" },
-  { icon: Leaf, title: "Gentler by design", desc: "Eco-safe, non-toxic products by default. What rinses down your drain reaches Blue River and Collin County — so we choose carefully.", color: "text-primary" },
+  { icon: Leaf, title: "Gentler by design", desc: "Eco-safe, non-toxic products by default. What rinses down your drain reaches White Rock Lake and the Trinity River — so we choose carefully.", color: "text-primary" },
   { icon: Users, title: "Locally owned", desc: "Born in Dallas, run by Dallas locals. No call-center runaround and no absentee ownership — just neighbors helping neighbors.", color: "text-brand" },
   { icon: ShieldCheck, title: "Insured & bonded", desc: "Fully insured for peace of mind. We treat your home like it's our own — because to us, it kind of is.", color: "text-primary" },
 ];
@@ -67,7 +67,7 @@ const TIMELINE = [
 const PROMISES = [
   { icon: Sparkles, text: "Flat-rate, no surprises" },
   { icon: ShieldCheck, text: "24-hour Astro Guarantee" },
-  { icon: Recycle, text: "Eco products on request" },
+  { icon: Recycle, text: "Eco-safe products by default" },
   { icon: PawPrint, text: "Pet & kid friendly" },
   { icon: Sun, text: "Same crew every visit" },
   { icon: HandHeart, text: "Tipping never expected" },
@@ -147,7 +147,7 @@ function AboutPage() {
             Cleaning shouldn't feel like a chore — for you or for us.
           </h2>
           <div className="mt-5 sm:mt-6 space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
-            <p>Astro Maids was founded in 2026 after our founder Maya kept hearing the same story around Dallas: cleaners who ghosted, surprise fees, uneven results, and no one who cared about the small details.</p>
+            <p>Astro Maids was founded in 2026 after our founder kept hearing the same story around Dallas: cleaners who ghosted, surprise fees, uneven results, and no one who cared about the small details.</p>
             <p>So we built the opposite. A crew paid a living wage and trained in-house. Products safe for children, pets, and our waterways. Pricing you see before we knock. And a standard of finish that holds on the fiftieth visit as firmly as the first.</p>
           </div>
         </div>
@@ -228,7 +228,7 @@ function AboutPage() {
           <h2 className="mt-3 font-display text-2xl sm:text-3xl md:text-4xl font-semibold">Where you'll find us</h2>
           <p className="mt-2 text-sm sm:text-base text-muted-foreground">Astro Maids serves homes across the greater Dallas area.</p>
           <div className="mt-6 flex flex-wrap justify-center gap-2">
-            {["Highland Park", "University Park", "Preston Hollow", "Bluffview", "Turtle Creek", "Prestonwood", "Plano", "Frisco", "Allen", "McKinney", "Addison", "Richardson", "Southlake"].map((n) => (
+            {["Highland Park", "University Park", "Preston Hollow", "Bluffview", "Turtle Creek", "Uptown", "Far North Dallas", "Prestonwood", "Addison", "Richardson", "Plano", "Frisco", "Allen", "McKinney", "Southlake"].map((n) => (
               <span key={n} className="rounded-full bg-card border border-border px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold hover:bg-brand-band hover:text-primary-foreground hover:border-transparent transition cursor-default">
                 {n}
               </span>

@@ -13,10 +13,10 @@ const KIND = "email-agent";
 const HOURLY_LIMIT = 3;
 
 const LINKS = {
-  quote: "https://magnoliamaids.pro/quote",
-  booking: "https://magnoliamaids.pro/booking",
-  services: "https://magnoliamaids.pro/services",
-  careers: "https://magnoliamaids.pro/about/careers",
+  quote: "https://astromaids.com/quote",
+  booking: "https://astromaids.com/booking",
+  services: "https://astromaids.com/services",
+  careers: "https://astromaids.com/about/careers",
 } as const;
 
 const Input = z.object({
@@ -107,7 +107,7 @@ export const Route = createFileRoute("/api/public/agent/send-email")({
           subject: rendered.subject,
           html: rendered.html,
           kind: KIND,
-          reply_to: "hello@magnoliamaids.pro",
+          reply_to: "hello@astromaids.com",
         });
 
         if (!result.sent) {

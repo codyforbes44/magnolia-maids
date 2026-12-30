@@ -16,7 +16,7 @@ import type { ContactPref } from "@/lib/contact-pref";
 import heroFranchise from "@/assets/hero-franchise.jpg";
 import mascot from "@/assets/astro-mark-sm.webp";
 
-const TITLE = "Franchise Interest — Own a Astro Maids | Dallas, TX";
+const TITLE = "Franchise Interest — Own an Astro Maids | Dallas, TX";
 const DESC =
   "Astro Maids is exploring franchising. Register early interest in bringing our upscale house cleaning brand and operations to your market.";
 
@@ -31,13 +31,13 @@ const PILLARS = [
   },
   {
     icon: LayoutDashboard,
-    title: "Software we actually run on",
+    title: "Software built for our Dallas launch",
     desc: "Instant quoting, online booking, customer accounts, lead follow-up automation, and an admin dashboard — not a binder and a spreadsheet.",
   },
   {
     icon: BadgeCheck,
     title: "A documented operating system",
-    desc: "Hiring, training, checklists, quality photos, pricing logic, and service recovery written down the way we run Dallas every day.",
+    desc: "Hiring, training, checklists, quality photos, pricing logic, and service recovery written down the way we will run Dallas from opening day, February 1, 2027.",
   },
   {
     icon: Building2,
@@ -87,7 +87,7 @@ const FAQS = [
   },
   {
     q: "Which markets are you thinking about first?",
-    a: "Southern Texas and North Texas are the natural next steps because our supply chain, recruiting, and brand recognition already reach there. That said, we want to hear from strong operators in any market.",
+    a: "South Texas and North Texas are the natural next steps because that is where our supply chain, recruiting, and brand recognition will reach first. That said, we want to hear from strong operators in any market.",
   },
   {
     q: "Do I need cleaning industry experience?",
@@ -95,7 +95,7 @@ const FAQS = [
   },
   {
     q: "What happens to the Dallas location?",
-    a: "It stays company-owned and operating. Dallas is the proving ground — every process we would license is one we run ourselves first.",
+    a: "It stays company-owned and operating. Dallas is the proving ground — every process we would license is one we will run ourselves first.",
   },
 ];
 
@@ -341,8 +341,8 @@ function FranchisePage() {
               Bring Astro Maids <span className="text-accent-strong">to your town.</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg text-primary-foreground/90 md:text-xl">
-              We built an upscale cleaning company in Dallas, Texas with a documented operating system and software
-              we run ourselves. Now we're exploring who should carry it next.
+              We are building an upscale cleaning company in Dallas, Texas — opening February 1, 2027 — with a
+              documented operating system and software we will run ourselves. We're exploring who should carry it next.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
@@ -375,7 +375,7 @@ function FranchisePage() {
             <ul className="mt-5 space-y-3 text-sm">
               {[
                 "Company-owned Dallas location as the proving ground",
-                "Operations manual written from how we actually run",
+                "Operations manual written from how we will run Dallas, proven there first",
                 "Technology stack included, not sold separately",
                 "Conversations first — paperwork only if the program opens",
               ].map((t) => (
@@ -423,7 +423,7 @@ function FranchisePage() {
           <div>
             <h2 className="font-display text-3xl font-semibold text-foreground md:text-4xl">The Astro Maids system</h2>
             <p className="mt-3 text-muted-foreground">
-              Every item below is something we run in Dallas today — that's the only reason it's on this list.
+              Every item below is something we will run in Dallas first, starting with our February 2027 launch — that's the only reason it's on this list.
             </p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {SYSTEM.map((s) => (
@@ -482,7 +482,7 @@ function FranchisePage() {
                 "A real person reads every submission",
                 "No fees, no deposits, nothing to sign",
                 "We won't quote investment or earnings before an FDD exists",
-                "Southern Texas and North Texas first — but tell us your market anyway",
+                "South Texas and North Texas first — but tell us your market anyway",
               ].map((t) => (
                 <li key={t} className="flex items-start gap-3">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
@@ -491,7 +491,7 @@ function FranchisePage() {
               ))}
             </ul>
             <div className="mt-8">
-              <ShareButtons path="/franchise" title="Own a Astro Maids location" />
+              <ShareButtons path="/franchise" title="Own an Astro Maids location" />
             </div>
           </div>
           <FranchiseInterestForm />

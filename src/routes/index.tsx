@@ -100,8 +100,8 @@ const promises = [
   { title: "24-hour Astro Guarantee", body: "If something isn't right, tell us within 24 hours and we return and re-clean it free.", emoji: "🌿" },
   { title: "Vetted, insured crews", body: "Every teammate is background-checked, trained in-house, and fully insured before they ever knock on your door.", emoji: "🌸" },
   { title: "The same crew each visit", body: "Recurring clients keep the same team, so your preferences are never re-explained.", emoji: "🤍" },
-  { title: "Eco-safe by default", body: "Plant-based, pet- and kid-safe products unless you ask for something specific.", emoji: "🌿" },
-  { title: "Easy rescheduling", body: "Change or cancel up to 24 hours ahead at no charge. Life in Dallas happens.", emoji: "🌸" },
+  { title: "Eco-safe by default", body: "Eco-safe, plant-based products are included by default at no charge — pet- and kid-safe.", emoji: "🌿" },
+  { title: "Easy rescheduling", body: "Free to reschedule, skip or cancel up to 24 hours before your visit.", emoji: "🌸" },
 ];
 
 const neighborhoods = [

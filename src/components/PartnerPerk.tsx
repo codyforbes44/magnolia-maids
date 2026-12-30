@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import {ArrowRight,Check,Gift} from "lucide-react";
-import { PLANIT, planitClaimUrl } from "@/lib/partners";
+import { PLANIT } from "@/lib/partners";
 
 /**
  * Sitewide reference to the plan.It Family partner perk.
@@ -60,7 +60,7 @@ export function PartnerPerk({
                 How the perk works <ArrowRight className="h-4 w-4" />
               </Link>
               <a
-                href={planitClaimUrl()}
+                href={PLANIT.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="tap-target inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3.5 font-bold hover:border-primary transition"

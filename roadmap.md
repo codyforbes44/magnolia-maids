@@ -21,4 +21,9 @@
 - [x] Replace legacy portrait overrides and assistant artwork; preserve historical/legal records and old download links.
 - [x] Update and verify concierge/outbound voice-agent identity and knowledge; preserve voices and tools.
 - [x] Verify desktop/phone portraits, admin images, artwork download and 28 tests. Live video/mute/End passed once; a repeat used voice fallback.
-- [ ] Switch to Miya’s final Simli face — waiting for Cody’s new face ID.
+
+# Site-wide consistency fixes (Jessica, Dec 30)
+- [x] All 20 items applied; 37 tests pass; pages, booking and Miya voice checked in the browser.
+- [x] Reviews: no sample review quotes found in the site or live pages — nothing to remove.
+- [ ] Old Magnolia identifiers left on purpose — waiting on the owner: plan.It partner link/code (MAGNOLIA-FAMILY), Nextdoor page address, Google review links, the inbox notifications are delivered to, and the sign-in email sender/webhook addresses.
+- [ ] Switch live video back on — waiting for Miya's new Simli face ID.

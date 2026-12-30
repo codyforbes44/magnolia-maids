@@ -1,4 +1,5 @@
 import { getServiceRate, FREQUENCY_RATES } from "@/lib/pricing";
+import { headlinePrice } from "@/lib/public-pricing";
 
 export type AreaFaq = { q: string; a: string };
 
@@ -27,18 +28,21 @@ export type ServiceArea = {
   faqs: AreaFaq[];
 };
 
-const STANDARD = getServiceRate("Standard Clean").base;
-const BRIGHT = getServiceRate("Bright Clean").base;
-const DEEP = getServiceRate("Deep Clean").base;
-const AIRBNB = getServiceRate("Airbnb Turnover").base;
+/** Founding rates used site-wide (2 bed / 2 bath under 1,200 sq ft). */
+const STANDARD = headlinePrice("Standard Clean");
+const BRIGHT = headlinePrice("Bright Clean");
+const DEEP = headlinePrice("Deep Clean");
+/** Public Airbnb Turnover rate card, matching /airbnb-turnover. */
+const AIRBNB = 139;
+const AIRBNB_2BR = 209;
 const MOVE = getServiceRate("Move In / Out").base;
 const POST = getServiceRate("Post-Party").base;
 const BIWEEKLY = Math.round((FREQUENCY_RATES.find((f) => f.key === "Biweekly")?.discount ?? 0) * 100);
 const WEEKLY = Math.round((FREQUENCY_RATES.find((f) => f.key === "Weekly")?.discount ?? 0) * 100);
 
 const commonServices = (lead: "home" | "rental") => [
-  { key: "Standard Clean", label: `Standard Clean · from $${STANDARD}`, blurb: `Recurring upkeep with ${BIWEEKLY}% off biweekly and ${WEEKLY}% off weekly.`, to: "/services" },
-  { key: "Bright Clean", label: `Bright Clean · from $${BRIGHT}`, blurb: "Our most-booked tier — standard plus baseboards, doors, and detail work.", to: "/services" },
+  { key: "Standard Clean", label: `Fresh · from $${STANDARD}`, blurb: `Recurring upkeep with ${BIWEEKLY}% off biweekly and ${WEEKLY}% off weekly.`, to: "/services" },
+  { key: "Bright Clean", label: `Bright Clean · from $${BRIGHT}`, blurb: "Fresh plus baseboards, doors, interior windows, and appliance fronts.", to: "/services" },
   { key: "Deep Clean", label: `Deep Clean · from $${DEEP}`, blurb: "Top-to-bottom reset for first visits, seasonal refreshes, and pre-listing prep.", to: "/services" },
   lead === "rental"
     ? { key: "Airbnb Turnover", label: `Airbnb Turnover · from $${AIRBNB}`, blurb: "Same-day flips with linens, staging, and a photo checklist.", to: "/airbnb-turnover" }
@@ -49,7 +53,7 @@ const commonServices = (lead: "home" | "rental") => [
 const sharedFaqs = (where: string): AreaFaq[] => [
   {
     q: `How much does house cleaning cost in ${where}?`,
-    a: `Flat rates by home size, not by the hour. A 2 bed / 2 bath home starts at $${STANDARD} for a Standard Clean, $${BRIGHT} for a Bright Clean, and $${DEEP} for a Deep Clean. Larger homes, extra rooms, and add-ons are priced in the instant quote before you book.`,
+    a: `Flat rates by home size, not by the hour. At founding-member rates, a 2 bed / 2 bath home under 1,200 sq ft starts at $${STANDARD} for Fresh, $${BRIGHT} for a Bright Clean, and $${DEEP} for a Deep Clean. Fresh and Bright include biweekly savings. Larger homes, extra rooms, and add-ons are priced in the instant quote before you book.`,
   },
   {
     q: "Do I need to be home when you clean?",
@@ -61,7 +65,7 @@ const sharedFaqs = (where: string): AreaFaq[] => [
   },
   {
     q: `How soon can you clean in ${where}?`,
-    a: "We clean Monday through Friday, 8:00 AM to 5:00 PM CST. Most homes can be scheduled within a few days, and recurring plans keep the same standing day and crew.",
+    a: "We clean Monday through Friday, 8:00 AM to 5:00 PM CST. Routes begin February 2027, and recurring plans keep the same standing day and crew.",
   },
 ];
 
@@ -76,7 +80,7 @@ export const SERVICE_AREA_PAGES: ServiceArea[] = [
     intro:
       "Highland Park and University Park homes deserve white-glove care — marble, hardwoods, custom millwork, and heirloom pieces. Our trained two-person crews know how to treat them, and they show up the same day every visit.",
     metaTitle: "House Cleaning in Highland Park & University Park | Astro Maids",
-    metaDescription: `Upscale house cleaning in Highland Park and University Park, TX. Insured crews, flat rates — Standard from $${STANDARD}, deep cleans from $${DEEP}.`,
+    metaDescription: `Upscale house cleaning in Highland Park and University Park, TX. Insured crews, flat rates — Fresh from $${STANDARD}, Deep Clean from $${DEEP}.`,
     keywords: "house cleaning Highland Park TX, maid service University Park, Park Cities cleaning service, luxury house cleaners Dallas 75205, 75225 maid service",
     heroImage: "estate",
     towns: [
@@ -92,7 +96,7 @@ export const SERVICE_AREA_PAGES: ServiceArea[] = [
       { title: "Entertaining-ready", desc: "Pre-event polish and post-party resets around Park Cities holiday and SMU weekends." },
     ],
     rhythm: [
-      { title: "Mondays & Tuesdays", desc: "Recurring Highland Park and University Park routes." },
+      { title: "Mondays & Tuesdays", desc: "Highland Park and University Park recurring routes." },
       { title: "Wednesdays", desc: "Deep cleans and move in / move out projects." },
       { title: "Thursdays", desc: "Pre-event polish ahead of weekend entertaining." },
       { title: "Fridays", desc: "Guest-ready touch-ups and post-event resets." },
@@ -113,7 +117,7 @@ export const SERVICE_AREA_PAGES: ServiceArea[] = [
     intro:
       "From the large-lot estates of Preston Hollow to Prestonwood and Far North Dallas, we keep big homes calm, polished, and guest-ready — on a schedule that never shifts.",
     metaTitle: "House Cleaning in Preston Hollow & North Dallas | Astro Maids",
-    metaDescription: `Upscale house cleaning across Preston Hollow, Bluffview, Prestonwood, and Far North Dallas. Flat rates — Standard from $${STANDARD}, deep cleans from $${DEEP}.`,
+    metaDescription: `Upscale house cleaning across Preston Hollow, Bluffview, Prestonwood, and Far North Dallas. Flat rates — Fresh from $${STANDARD}, Deep Clean from $${DEEP}.`,
     keywords: "house cleaning Preston Hollow, maid service North Dallas, Far North Dallas cleaning service, Prestonwood house cleaners, luxury maid service Dallas 75230",
     heroImage: "estate",
     towns: [
@@ -148,9 +152,9 @@ export const SERVICE_AREA_PAGES: ServiceArea[] = [
     headline: "Polished, reliable cleaning across",
     headlineAccent: "Collin County",
     intro:
-      "Busy households in Plano, Frisco, Allen, and McKinney count on us for recurring upkeep, deep cleans, and same-day Airbnb turnovers near Legacy West and The Star.",
+      "Busy households in Plano, Frisco, Allen, and McKinney can count on us for recurring upkeep, deep cleans, and same-day Airbnb turnovers near Legacy West and The Star.",
     metaTitle: "House Cleaning in Plano, Frisco, Allen & McKinney | Astro Maids",
-    metaDescription: `Flat-rate house cleaning and Airbnb turnovers in Plano, Frisco, Allen, and McKinney, TX. Standard from $${STANDARD}, turnovers from $${AIRBNB}.`,
+    metaDescription: `Flat-rate house cleaning and Airbnb turnovers in Plano, Frisco, Allen, and McKinney, TX. Fresh from $${STANDARD}, turnovers from $${AIRBNB}.`,
     keywords: "house cleaning Plano TX, maid service Frisco, Allen TX cleaning service, McKinney house cleaners, Airbnb cleaning Frisco, Collin County maid service",
     heroImage: "suburb",
     towns: [
@@ -173,7 +177,7 @@ export const SERVICE_AREA_PAGES: ServiceArea[] = [
     ],
     services: commonServices("rental"),
     faqs: [
-      { q: "Can you turn a Frisco or Plano rental over the same day?", a: `Yes. Turnovers start at $${AIRBNB} for a 2 bed / 2 bath and include linens, baths, kitchen, floors, trash, staging, and a photo checklist.` },
+      { q: "Can you turn a Frisco or Plano rental over the same day?", a: `Yes. Airbnb turnovers are from $${AIRBNB}, and a 2 bed / 2 bath turnover is $${AIRBNB_2BR}. Every turn includes linens, baths, kitchen, floors, trash, staging, and a photo checklist.` },
       ...sharedFaqs("Plano, Frisco, Allen, and McKinney"),
     ],
   },
@@ -187,7 +191,7 @@ export const SERVICE_AREA_PAGES: ServiceArea[] = [
     intro:
       "Townhomes in Addison, family homes in Richardson's Canyon Creek, and Southlake's custom estates — one standard of care, flat pricing, and the same crew every visit.",
     metaTitle: "House Cleaning in Addison, Richardson & Southlake | Astro Maids",
-    metaDescription: `Flat-rate house cleaning in Addison, Richardson, and Southlake, TX. Insured crews — Standard from $${STANDARD}, deep cleans from $${DEEP}.`,
+    metaDescription: `Flat-rate house cleaning in Addison, Richardson, and Southlake, TX. Insured crews — Fresh from $${STANDARD}, Deep Clean from $${DEEP}.`,
     keywords: "house cleaning Addison TX, maid service Richardson, Southlake house cleaners, luxury cleaning service Southlake, Canyon Creek maid service",
     heroImage: "suburb",
     towns: [

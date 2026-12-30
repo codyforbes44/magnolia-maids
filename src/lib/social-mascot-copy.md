@@ -5,7 +5,7 @@ Channel-specific mascot copy for Meta, Nextdoor, and organic social posts. Keep 
 ## Concept 1: The neighbor recommendation
 
 > **Headline:** Your neighbor Miya knows a thing or two about a guest-ready home.
-> **Body:** Hi, neighbor! I’m Miya with Astro Maids. If you’re hosting at Collin County this summer, let us handle the turnover so you can handle the s’mores. Flat-rate lake-house cleanings from $149.
+> **Body:** Hi, neighbor! I’m Miya with Astro Maids. If you’re hosting in North Dallas or Collin County this summer, let us handle the turnover so you can handle the s’mores. Flat-rate rental turnover cleanings from $149.
 > **CTA:** Book a summer turnover
 > **Use for:** `/summer-on-the-lake` campaign, Nextdoor ads, organic Facebook posts
 

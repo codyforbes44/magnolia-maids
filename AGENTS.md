@@ -19,3 +19,5 @@
 - Miya's live avatar (Simli) is only a face: the ElevenLabs agent stays the single source of voice, knowledge and tools, its audio is forwarded to the avatar, and any avatar failure falls back to plain voice; session tokens are minted server-side behind a guest daily cap (avatar-guard.server).
 
 - Keep legacy assistant download URLs in the /docs/$ redirect map when replacing artwork with asset pointers, so saved links continue to work.
+- Customer policy wording (cancellation, eco, response time) lives in src/lib/policies.ts and is imported wherever it is quoted; this keeps one version across pages, emails and the assistant.
+- Live Simli video is gated by LIVE_AVATAR_ENABLED in avatar-access.ts (widget and token route); flip it rather than removing avatar code.

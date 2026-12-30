@@ -30,7 +30,7 @@ export function LegalPage({
           <p className="text-primary font-bold text-sm uppercase tracking-wider">{eyebrow}</p>
           <h1 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-semibold">{title}</h1>
           <p className="mt-4 text-muted-foreground max-w-2xl">{intro}</p>
-          <p className="mt-3 text-xs text-muted-foreground">Last updated: {updated}</p>
+          <p className="mt-4 inline-flex rounded-full bg-card/80 px-3 py-1 text-sm font-semibold text-foreground ring-1 ring-border">Last updated: {updated}</p>
         </div>
       </section>
       <section className="mx-auto max-w-5xl px-4 sm:px-5 md:px-8 py-12 grid gap-10 md:grid-cols-[220px_1fr]">
@@ -50,7 +50,7 @@ export function LegalPage({
           {children}
           <div className="mt-12 rounded-2xl bg-brand-wash p-6 text-sm">
             Questions? Email{" "}
-            <a href="mailto:hello@magnoliamaids.pro" className="text-primary font-bold underline">hello@astromaids.com</a>
+            <a href="mailto:hello@astromaids.com" className="text-primary font-bold underline">hello@astromaids.com</a>
             {" "}or visit our{" "}
             <Link to="/about" className="text-primary font-bold underline">About page</Link>.
           </div>

@@ -2,6 +2,7 @@ import { headlinePrice } from "@/lib/public-pricing";
 import {CalendarCheck,LayoutDashboard,ShieldCheck,Sparkles,type LucideIcon} from "lucide-react";
 import { ADDONS, FREQUENCY_RATES, getServiceRate } from "@/lib/pricing";
 import { PLANIT } from "@/lib/partners";
+import { CANCELLATION_POLICY, ECO_POLICY } from "@/lib/policies";
 
 export type FaqItem = { q: string; a: string };
 export type FaqGroup = { key: string; label: string; icon: LucideIcon; blurb: string; items: FaqItem[] };
@@ -19,7 +20,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       { q: "What does a cleaning cost in Dallas?", a: `Flat rates, no hourly surprises. For a 2 bedroom / 2 bath home Fresh starts at $${headlinePrice("Standard Clean")}, a Bright Clean at $${headlinePrice("Bright Clean")}, and a Deep Clean at $${headlinePrice("Deep Clean")}. These founding-member rates cover homes under 1,200 sq ft with no extras; Fresh and Bright include biweekly savings, while Deep includes the founder discount only. Other frequencies and larger homes are priced in your quote.` },
       { q: "How do the recurring discounts work?", a: `Recurring plans take the price down every visit: ${FREQUENCY_RATES.filter((f) => f.discount > 0).map((f) => `${f.key} saves ${Math.round(f.discount * 100)}%`).join(", ")}. The discount applies automatically from your first visit and holds as long as you stay on the plan.` },
-      { q: "Are add-ons priced separately?", a: `Yes, and always up front. ${ADDONS.map((a) => `${a.label} +$${a.price}`).join(", ")}. Pets are never an extra charge — we bring pet-safe products and plan for hair.` },
+      { q: "Are add-ons priced separately?", a: `Yes, and always up front. ${ADDONS.map((a) => `${a.label} +$${a.price}`).join(", ")}. Eco-safe, plant-based products are never an add-on — they are included by default at no charge. Pets are never an extra charge either.` },
       { q: "When do I pay, and is a card required to book?", a: "No card is required to reserve a spot. You're charged on the day of service after the clean is finished, and nothing is billed if we can't get in or you cancel in time." },
       { q: "Are there travel fees outside Dallas?", a: "No travel fee inside North Dallas and the Park Cities, or for Collin County rentals around Plano, Frisco, and Allen. Anything farther out we'll quote plainly before you commit." },
       { q: "What is the free plan.It Family perk?", a: `Every client on a recurring Astro Maids plan gets plan.It ${PLANIT.plan} free — a $${PLANIT.monthly}/month household planner with up to ${PLANIT.seats} seats for tasks, calendar, appointments, bills, documents, and a shared grocery list. We email your redemption code after you book, no card required, and it stays free as long as you're on a recurring plan.` },
@@ -31,11 +32,11 @@ export const faqGroups: FaqGroup[] = [
     icon: CalendarCheck,
     blurb: "Times that fit a real Dallas week.",
     items: [
-      { q: "How soon can you clean my home?", a: "We clean Monday through Friday, 8:00 AM to 5:00 PM CST, with Saturday windows by request. Most visits can be scheduled within a couple of days, and turnovers or post-event resets get next-day priority when a window is open." },
+      { q: "How soon can you clean my home?", a: "We clean Monday through Friday, 8:00 AM to 5:00 PM CST, with Saturday windows by request. Our first cleans start February 1, 2027; after that most visits can be scheduled within a couple of days, and turnovers or post-event resets get next-day priority when a window is open." },
       { q: "How far ahead should I book?", a: "Weekend-adjacent and end-of-month slots go first. Most clients book one to two weeks out; recurring clients keep the same day and arrival window every visit." },
-      { q: "Can I reschedule or cancel?", a: "Yes — up to 24 hours before your visit, no charge. Life in Dallas happens. Inside 24 hours we'll always try to move you before anything is billed." },
+      { q: "Can I reschedule or cancel?", a: CANCELLATION_POLICY },
       { q: "Do I need to be home during the cleaning?", a: "No. Most clients leave a code or key. We lock up when we're done and send a photo recap so you can see the finished rooms." },
-      { q: "Do you offer same-day Airbnb turnovers?", a: "Yes. Same-day flips between checkout and check-in are our specialty for Collin County cabins and in-town rentals, including linen swaps, staging, and a photo checklist." },
+      { q: "Do you offer same-day Airbnb turnovers?", a: "Yes. Same-day flips between checkout and check-in are our specialty for short-term rentals in North Dallas and Collin County, including linen swaps, staging, and a photo checklist." },
     ],
   },
   {
@@ -46,7 +47,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       { q: "What's covered in a standard visit?", a: "Kitchen and bathrooms cleaned and sanitized, all floors vacuumed and mopped, surfaces dusted, mirrors and glass wiped, beds made, and trash taken out. Bright Clean adds baseboards, doors, interior windows, and appliance fronts; Deep Clean adds vents, light fixtures, inside appliances, and grout scrubbing." },
       { q: "What isn't included?", a: "We don't do exterior windows, heavy clutter removal, biohazard or post-construction debris, or anything that requires a ladder above two steps. If a home needs more than a standard visit, we'll recommend a Deep Clean instead of quietly rushing." },
-      { q: "What products and equipment do you bring?", a: "Everything. Eco-friendly, pet- and kid-safe, plant-based cleaners by default, plus our own vacuums and microfiber. Have a product you prefer we use — or avoid — just say so in the booking notes." },
+      { q: "What products and equipment do you bring?", a: `Everything. ${ECO_POLICY} They are pet- and kid-safe, and we bring our own vacuums and microfiber. Have a product you prefer we use — or avoid — just say so in the booking notes.` },
       { q: "Who is coming into my home?", a: "A trained Astro Maids teammate — background-checked, insured, and working from the same checklist every visit. You'll know who's arriving before they knock." },
       { q: "What if something is missed?", a: "The 24-hour Astro Guarantee: tell us within a day and we come back and re-clean the area at no cost." },
     ],

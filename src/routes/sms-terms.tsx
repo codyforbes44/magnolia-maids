@@ -125,7 +125,7 @@ function SmsTermsPage() {
         </p>
         <p>
           Reply <strong>HELP</strong> for help, or contact us at (214) 978-6445 or{" "}
-          <a href="mailto:hello@magnoliamaids.pro" className="text-primary underline">
+          <a href="mailto:hello@astromaids.com" className="text-primary underline">
             hello@astromaids.com
           </a>
           . Reply <strong>START</strong> to resume messages after opting out.
@@ -153,7 +153,7 @@ function SmsTermsPage() {
       <LegalSection id="contact" title="Contact">
         <p>
           Astro Maids · Dallas, TX · (214) 978-6445 ·{" "}
-          <a href="mailto:hello@magnoliamaids.pro" className="text-primary underline">
+          <a href="mailto:hello@astromaids.com" className="text-primary underline">
             hello@astromaids.com
           </a>
         </p>

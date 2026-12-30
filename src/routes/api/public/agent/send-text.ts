@@ -21,8 +21,8 @@ const Input = z.object({
 });
 
 const LINKS = {
-  quote: "https://magnoliamaids.pro/quote",
-  booking: "https://magnoliamaids.pro/booking",
+  quote: "https://astromaids.com/quote",
+  booking: "https://astromaids.com/booking",
 } as const;
 
 async function overLimit(phone: string) {

@@ -44,7 +44,7 @@ function inferSource(referrer: string | null): string | null {
     if (host.includes("facebook") || host.includes("instagram") || host === "m.me") return "meta";
     if (host.includes("google")) return "google";
     if (host.includes("bing")) return "bing";
-    if (host.endsWith("magnoliamaids.pro")) return null;
+    if (host.endsWith("astromaids.com") || host.endsWith("magnoliamaids.pro")) return null;
     return host.slice(0, 120);
   } catch {
     return null;

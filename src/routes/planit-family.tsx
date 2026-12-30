@@ -1,20 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
-import {ArrowRight,Check,Copy,Gift,Loader2,Mail,Sparkles} from "lucide-react";
+import {ArrowRight,Check,Gift,Sparkles} from "lucide-react";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/components/QuoteCallCTA";
 import { FREQUENCY_RATES } from "@/lib/pricing";
-import { PLANIT, planitClaimUrl } from "@/lib/partners";
-import { getPlanitCode } from "@/lib/partners.functions";
-import { requestPlanitCode } from "@/lib/planit-code.functions";
+import { PLANIT } from "@/lib/partners";
 import { businessRef, SITE_URL } from "@/lib/structured-data";
 
 const URL = `${SITE_URL}/planit-family`;
 const TITLE = "Free plan.It Family for Astro Maids Clients | Dallas, TX";
 const DESCRIPTION =
-  "Every Astro Maids client on a recurring cleaning plan gets plan.It Family free — a $10/month household planner with 5 seats. See eligibility and how to redeem your code.";
+  "Every Astro Maids client on a recurring cleaning plan gets plan.It Family free — a $10/month household planner with 5 seats. See eligibility and how the code is emailed after you book.";
 
 const FAQ = [
   {
@@ -34,20 +30,19 @@ const FAQ = [
     a: "One-time deep cleans, move-outs, and event cleans don't include the perk on their own. Switch to a recurring plan any time and we'll email your code.",
   },
   {
-    q: "Is plan.It a Astro Maids product?",
+    q: "Is plan.It an Astro Maids product?",
     a: "No — plan.It is our partner. We cover the cost of your Family plan; plan.It supports the app itself and owns their own terms and privacy policy.",
   },
 ];
 
 const STEPS = [
   { title: "Book a recurring cleaning", body: "Reserve a weekly, biweekly, or monthly plan at any price on our site — no card required." },
-  { title: "Check your confirmation email", body: "Your booking or quote confirmation includes your plan.It redemption code and a claim button." },
+  { title: "Check your confirmation email", body: "After you book, your confirmation email includes your plan.It redemption code and a claim button." },
   { title: "Create your plan.It account", body: "Open plan.It, enter the code at checkout, and the Family plan applies at $0." },
   { title: "Invite your household", body: "Add up to 5 seats for shared lists, appointments, bills, and per-person task assignments." },
 ];
 
 export const Route = createFileRoute("/planit-family")({
-  loader: async () => await getPlanitCode(),
   head: () => ({
     meta: [
       { title: TITLE },
@@ -94,7 +89,6 @@ export const Route = createFileRoute("/planit-family")({
 });
 
 function PlanitPerkPage() {
-  const { code } = Route.useLoaderData();
   const recurring = FREQUENCY_RATES.filter((f) => f.discount > 0).map((f) => f.key);
 
   return (
@@ -124,7 +118,7 @@ function PlanitPerkPage() {
                 Get my quote <ArrowRight className="h-4 w-4" />
               </Link>
               <a
-                href={PLANIT.partnerUrl}
+                href={PLANIT.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="tap-target inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card px-6 py-3.5 font-bold hover:border-primary transition"
@@ -161,24 +155,22 @@ function PlanitPerkPage() {
       <section className="mx-auto max-w-4xl px-4 sm:px-5 md:px-8 py-12 md:py-16">
         <div className="rounded-[2rem] border border-primary/40 bg-card p-6 sm:p-8 text-center">
           <Sparkles className="mx-auto h-7 w-7 text-brand" aria-hidden />
-          <h2 className="mt-3 font-display text-2xl sm:text-3xl font-semibold">Your redemption code</h2>
+          <h2 className="mt-3 font-display text-2xl sm:text-3xl font-semibold">Your code arrives by email</h2>
           <p className="mt-2 text-muted-foreground">
-            Use this code at plan.It checkout. We also email it with every booking and quote confirmation.
+            We email your personal plan.It redemption code, with a claim button, after you book a recurring plan.
+            There is no public code to copy.
           </p>
-          <CodeBox code={code} />
           <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
-            <a
-              href={planitClaimUrl(code)}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/booking"
               className="tap-target inline-flex items-center justify-center gap-2 rounded-full bg-brand-band text-primary-foreground px-6 py-3.5 font-bold shadow-brand hover:brightness-110 transition"
             >
-              Redeem on plan.It <ArrowRight className="h-4 w-4" />
-            </a>
+              Book a recurring plan <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
-          <EmailCodeForm />
           <p className="mt-4 text-xs text-muted-foreground">
-            No card required. Codes are for active Astro Maids clients on a recurring plan.
+            No card required. Codes are for active Astro Maids clients on a recurring plan. Already booked and
+            can't find the email? Call {PHONE_DISPLAY}.
           </p>
         </div>
       </section>
@@ -260,128 +252,6 @@ function PlanitPerkPage() {
       </section>
 
       <SiteFooter />
-    </div>
-  );
-}
-
-function EmailCodeForm() {
-  const send = useServerFn(requestPlanitCode);
-  const [email, setEmail] = useState("");
-  const [name, setName] = useState("");
-  const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
-  const [error, setError] = useState<string | null>(null);
-
-  if (state === "sent") {
-    return (
-      <div className="mt-7 rounded-2xl border border-primary/40 bg-brand-wash p-5 text-left sm:text-center">
-        <p className="font-display text-lg font-semibold flex items-center justify-center gap-2">
-          <Check className="h-5 w-5 text-primary" aria-hidden /> Check your inbox
-        </p>
-        <p className="mt-1.5 text-sm text-muted-foreground">
-          We just emailed your redemption code and the four redemption steps to {email}.
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <form
-      className="mt-7 rounded-2xl border border-border bg-brand-wash p-5 text-left"
-      onSubmit={async (e) => {
-        e.preventDefault();
-        setError(null);
-        setState("sending");
-        try {
-          await send({ data: { email: email.trim(), name: name.trim() } });
-          setState("sent");
-        } catch (err) {
-          setState("idle");
-          setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
-        }
-      }}
-    >
-      <p className="font-semibold flex items-center gap-2">
-        <Mail className="h-4 w-4 text-brand" aria-hidden /> Email me the code and steps
-      </p>
-      <p className="mt-1 text-sm text-muted-foreground">
-        We'll send your redemption code plus the four steps to activate plan.It {PLANIT.plan}.
-      </p>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <div>
-          <label htmlFor="planit-name" className="block text-xs font-semibold text-muted-foreground">
-            First name (optional)
-          </label>
-          <input
-            id="planit-name"
-            name="name"
-            autoComplete="given-name"
-            maxLength={120}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="tap-target mt-1 w-full rounded-xl border border-border bg-card px-4 py-3 text-base outline-none focus:border-primary"
-            placeholder="Jamie"
-          />
-        </div>
-        <div>
-          <label htmlFor="planit-email" className="block text-xs font-semibold text-muted-foreground">
-            Email address
-          </label>
-          <input
-            id="planit-email"
-            name="email"
-            type="email"
-            required
-            maxLength={255}
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="tap-target mt-1 w-full rounded-xl border border-border bg-card px-4 py-3 text-base outline-none focus:border-primary"
-            placeholder="you@email.com"
-          />
-        </div>
-      </div>
-      {error ? <p className="mt-3 text-sm font-medium text-destructive">{error}</p> : null}
-      <button
-        type="submit"
-        disabled={state === "sending"}
-        className="tap-target mt-4 inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-6 py-3.5 font-bold shadow-brand hover:brightness-110 transition disabled:opacity-60"
-      >
-        {state === "sending" ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Sending…
-          </>
-        ) : (
-          <>
-            <Mail className="h-4 w-4" aria-hidden /> Email me the code
-          </>
-        )}
-      </button>
-      <p className="mt-3 text-xs text-muted-foreground">
-        One email with your code. No spam, and you can reply any time to reach us.
-      </p>
-    </form>
-  );
-}
-
-function CodeBox({ code }: { code: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-      <span className="rounded-2xl border border-dashed border-primary/60 bg-secondary/60 px-6 py-4 font-mono text-xl font-bold tracking-widest text-brand-navy">
-        {code}
-      </span>
-      <button
-        type="button"
-        onClick={() => {
-          void navigator.clipboard?.writeText(code);
-          setCopied(true);
-          setTimeout(() => setCopied(false), 1800);
-        }}
-        className="tap-target inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-bold hover:border-primary transition"
-      >
-        {copied ? <Check className="h-4 w-4 text-brand" /> : <Copy className="h-4 w-4" />}
-        {copied ? "Copied" : "Copy code"}
-      </button>
     </div>
   );
 }

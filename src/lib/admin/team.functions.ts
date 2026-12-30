@@ -109,7 +109,7 @@ export const sendAdminWelcome = createServerFn({ method: "POST" })
       subject: rendered.subject,
       html: rendered.html,
       kind: "admin_welcome",
-      reply_to: "hello@magnoliamaids.pro",
+      reply_to: "hello@astromaids.com",
       idempotencyKey: `admin-welcome-${data.email.toLowerCase()}`,
     });
     if (!result.sent) throw new Error(`Email not sent: ${result.reason}`);

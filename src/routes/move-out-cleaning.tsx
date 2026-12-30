@@ -25,7 +25,7 @@ const AUDIENCES = [
   { icon: KeyRound, title: "Tenants chasing a deposit", desc: "Dallas apartments, duplexes, and rentals cleaned to the standard the walkthrough actually grades." },
   { icon: Building2, title: "Property managers", desc: "Standing turn crews for North Dallas units between leases — one invoice, photo proof per unit." },
   { icon: Home, title: "Home sellers & buyers", desc: "Spotless for listing photos and closing day, or move into a house cleaned before your boxes land." },
-  { icon: Boxes, title: "Military & relocation moves", desc: "Out-of-state closings, SMU staff relocations, and lake-house handoffs on a firm move date." },
+  { icon: Boxes, title: "Military & relocation moves", desc: "Out-of-state closings, SMU staff relocations, and second-home handoffs on a firm move date." },
 ];
 
 const CHECKLIST = [
@@ -61,7 +61,7 @@ const FAQS = [
   },
   {
     q: "Do you clean before I move in, too?",
-    a: "Same service, opposite direction. Move-in cleans are the most common request we get from Dallas buyers and renters who don't want to unpack into someone else's dust.",
+    a: "Same service, opposite direction. Move-in cleans are built for Dallas buyers and renters who don't want to unpack into someone else's dust.",
   },
   {
     q: "How far ahead should I book?",
@@ -214,7 +214,7 @@ function MoveOutPage() {
           <h2 className="font-display text-3xl md:text-5xl font-semibold text-foreground">Built for the Dallas move-out walkthrough.</h2>
           <p className="mt-4 text-lg text-muted-foreground">
             Tenants, landlords, sellers, and relocating families across Highland Park, University Park, Preston Hollow, Plano, Frisco, Allen, McKinney, Addison, Richardson, and Southlake
-            Collin County — all graded by the same clipboard.
+            — all graded by the same clipboard.
           </p>
         </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -340,7 +340,7 @@ function MoveOutPage() {
           <h2 className="font-display text-3xl md:text-5xl font-semibold">Got a move date? Lock the crew.</h2>
           <p className="mt-4 text-primary-foreground/90 text-lg max-w-xl mx-auto">
             End-of-month slots go first across North Dallas and the Park Cities. Reserve your move-out clean and we'll confirm
-            the crew and arrival window within the hour.
+            the crew and arrival window within one business hour (Mon–Fri 8–5 CST).
           </p>
           <Link
             to="/booking"

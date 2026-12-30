@@ -11,7 +11,7 @@ export const C = {
   white: "#ffffff",
 };
 
-export const SUPPORT_EMAIL = "hello@magnoliamaids.pro";
+export const SUPPORT_EMAIL = "hello@astromaids.com";
 export const SUPPORT_PHONE = "(214) 978-6445";
 
 export const main = {
