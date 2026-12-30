@@ -33,6 +33,10 @@ export const Route = createFileRoute("/api/public/simli/session-token")({
             faceId,
             maxSessionLength: AVATAR_MAX_SESSION_SECONDS,
             maxIdleTime: AVATAR_MAX_IDLE_SECONDS,
+            // Keep her face alive between sentences, and stream a sharp square picture.
+            handleSilence: true,
+            streaming_width: 768,
+            streaming_height: 768,
           }),
         });
         if (!res.ok) {
@@ -40,7 +44,8 @@ export const Route = createFileRoute("/api/public/simli/session-token")({
           console.error(`Simli token request failed [${res.status}]: ${body}`);
           return json({ error: "Avatar is unavailable right now" }, 502);
         }
-        const data = (await res.json()) as { session_token?: string };
+        const data = (await res.json()) as { session_token?: string; warnings?: string[] };
+        if (data.warnings?.length) console.warn(`Simli token warnings: ${data.warnings.join("; ")}`);
         if (!data.session_token) return json({ error: "Avatar is unavailable right now" }, 502);
         return json({ session_token: data.session_token });
       },
