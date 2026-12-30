@@ -97,7 +97,7 @@ export function SiteFooter() {
 
             <div className="mt-5 flex items-center gap-3">
               <a
-                href="https://www.facebook.com/MagnoliaMaidsOK"
+                href="https://facebook.com/AstroMaids"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Astro Maids on Facebook"

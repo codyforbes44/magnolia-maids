@@ -12,8 +12,8 @@ export const FACEBOOK_AD_ACCOUNT_LABEL = "Astro Maids";
 
 export const FACEBOOK_PAGE_ID = "1279466141909245";
 export const FACEBOOK_PAGE_NAME = "Astro Maids";
-export const FACEBOOK_PAGE_HANDLE = "MagnoliaMaidsOK";
-export const FACEBOOK_PAGE_URL = "https://facebook.com/MagnoliaMaidsOK";
+export const FACEBOOK_PAGE_HANDLE = "AstroMaids";
+export const FACEBOOK_PAGE_URL = "https://facebook.com/AstroMaids";
 
 /**
  * Lead Ads forms on the Astro Maids Page, pinned so each one lands in the

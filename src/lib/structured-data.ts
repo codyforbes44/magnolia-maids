@@ -70,7 +70,7 @@ export const localBusinessSchema = {
   paymentAccepted: "Cash, Credit Card, Debit Card",
   foundingDate: "2026",
   sameAs: [
-    "https://www.facebook.com/MagnoliaMaidsOK",
+    "https://facebook.com/AstroMaids",
     "https://x.com/MagnoliaMaidsOK",
     "https://www.instagram.com/AstroMaidsTX",
   "https://www.instagram.com/AstroMaidsTX",
@@ -175,7 +175,7 @@ export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
 /** Verified brand profiles. Only add a URL here once the profile is live. */
 export const SAME_AS = [
-  "https://www.facebook.com/MagnoliaMaidsOK",
+  "https://facebook.com/AstroMaids",
   "https://x.com/MagnoliaMaidsOK",
   "https://www.instagram.com/AstroMaidsTX",
 ];
