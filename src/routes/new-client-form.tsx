@@ -28,6 +28,30 @@ export const Route = createFileRoute("/new-client-form")({
 
 const PRINT_CSS = `
 @page { size: letter portrait; margin: 0.4in; }
+@media screen and (max-width: 639px) {
+  .client-form-page { padding-bottom: 7rem; }
+  .client-form-page .no-print { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .client-form-page .no-print button { flex-shrink: 0; }
+  .client-form-page .no-print svg { flex-shrink: 0; }
+  .client-form-page .sheet { width: 100%; padding: 1.25rem 1rem; }
+  .client-form-page .sheet header { flex-direction: column; align-items: stretch; }
+  .client-form-page .sheet header > div { min-width: 0; }
+  .client-form-page .sheet header > div:last-child { text-align: left; font-size: 11px; }
+  .client-form-page .sheet header img { flex-shrink: 0; }
+  .client-form-page .sheet h1 { font-size: 11px; line-height: 1.6; }
+  .client-form-page .sheet section { margin-top: 1.5rem; }
+  .client-form-page .sheet h2 { font-size: 12px; margin-bottom: 0.75rem; }
+  .client-form-page .sheet .grid { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .client-form-page .sheet .grid > * { min-width: 0; grid-column: auto; }
+  .client-form-page .sheet label > span:first-child { font-size: 11px; line-height: 1.5; }
+  .client-form-page .sheet section .inline-flex { white-space: normal; align-items: flex-start; }
+  .client-form-page .sheet section .inline-flex > span:first-child { margin-top: 3px; }
+  .client-form-page .sheet section span { overflow-wrap: anywhere; }
+  .client-form-page .sheet section span:not(.inline-block):not(.inline-flex) { font-size: 11px; line-height: 1.5; }
+  .client-form-page .sheet section span.inline-block { max-width: 100%; }
+  .client-form-page .sheet section p { font-size: 12px; line-height: 1.6; }
+  .client-form-page .sheet footer { font-size: 10px; line-height: 1.6; }
+}
 @media print {
   .no-print { display: none !important; }
   html, body { background: #fff !important; }
@@ -70,7 +94,7 @@ function Section({ n, title, children }: { n: number; title: string; children: R
 
 function NewClientForm() {
   return (
-    <main className="min-h-screen bg-muted/40 py-6 print:py-0">
+    <main className="client-form-page min-h-screen bg-muted/40 py-6 print:py-0">
       <style dangerouslySetInnerHTML={{ __html: PRINT_CSS }} />
 
       <div className="no-print mx-auto mb-4 flex max-w-[8.5in] items-center justify-between gap-3 px-4">
