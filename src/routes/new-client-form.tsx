@@ -93,9 +93,9 @@ function NewClientForm() {
             <img src={mark} alt="Astro Maids" className="h-9 w-9 object-contain" />
             <div>
               <p className="text-[13px] font-bold uppercase tracking-[0.18em]">Astro Maids</p>
-              <p className="text-[8px] uppercase tracking-[0.2em] text-muted-foreground">
+              <h1 className="text-[8px] font-normal uppercase tracking-[0.2em] text-muted-foreground">
                 New Client Booking Form · Dallas, TX
-              </p>
+              </h1>
             </div>
           </div>
           <div className="text-right text-[8px] leading-snug text-muted-foreground">

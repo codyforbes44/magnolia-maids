@@ -1,6 +1,6 @@
 # Astro Maids quality pass
 - [x] Move public search URLs, sitemap, robots and footer links to astromaids.com; add Google verification tag and request publication.
-- [ ] Verify astromaids.com in Search Console and submit sitemap — blocked: the live page still serves the previous publication without the new verification tag or sitemap domain.
+- [x] Verified astromaids.com in Search Console and submitted its live sitemap after reconnecting Cody’s account.
 - [x] Update public headline offers to Fresh $122, Bright $166 and Deep $280; preserve base calculations; 15 pricing tests and public offer controls verified.
 - [x] Unify pricing calculations and itemized estimates; 11 pricing tests and price handoffs verified.
 - [x] Handle unavailable billing gracefully and identify missing Stripe setup.
@@ -30,3 +30,7 @@
 
 # Pre-publication cleanup (Jessica, Dec 30)
 - [x] Verified homepage Airbnb starting labels ($139), voice-or-text invitations, and plan.It employee wording in preview; all other prices and content preserved.
+
+# SEO findings (Cody, Dec 30)
+- [x] Verified exactly one main heading on all five reported pages; corrected the printable form without changing its wording or print appearance. Build OK.
+- [x] Reconnected Google Search Console, verified the live tag, added and re-listed the Astro property, and submitted its sitemap successfully.
