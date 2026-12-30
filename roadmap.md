@@ -26,7 +26,7 @@
 - [x] All 20 items applied; 37 tests pass; pages, booking and Miya voice checked in the browser.
 - [x] Reviews: no sample review quotes found in the site or live pages — nothing to remove.
 - [ ] Old Magnolia identifiers left on purpose — waiting on the owner: plan.It partner link/code (MAGNOLIA-FAMILY), Nextdoor page address, Google review links, the inbox notifications are delivered to, and the sign-in email sender/webhook addresses.
-- [ ] Switch live video back on — waiting for Miya's new Simli face ID.
+- [x] Configured Miya's new Simli face and enabled live video; session accepted, video frames, End, typed chat and connected voice fallback verified; 10 avatar tests passed. Audible lip-sync awaits Cody's confirmation.
 
 # Pre-publication cleanup (Jessica, Dec 30)
 - [x] Verified homepage Airbnb starting labels ($139), voice-or-text invitations, and plan.It employee wording in preview; all other prices and content preserved.
