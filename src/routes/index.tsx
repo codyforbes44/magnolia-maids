@@ -1,5 +1,6 @@
 import { headlinePrice, HEADLINE_TERMS } from "@/lib/public-pricing";
 import homeShareImage from "@/assets/astro-maids-home-launch.jpg.asset.json";
+import homeShareVideo from "@/assets/astro-maids-home-launch.mp4.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { localBusinessSchema, SITE_URL } from "@/lib/structured-data";
@@ -42,6 +43,11 @@ export const Route = createFileRoute("/")({
       { property: "og:image:alt", content: "Astro Maids — North Dallas Home Cleaning. Grand Opening February 1, 2027. First 100 clients receive 15% off for life." },
       { name: "twitter:image", content: `${SITE_URL}${homeShareImage.url}` },
       { name: "twitter:image:alt", content: "Astro Maids Grand Opening February 1, 2027 — 15% off for life for the first 100 clients." },
+      { property: "og:video", content: `${SITE_URL}${homeShareVideo.url}` },
+      { property: "og:video:secure_url", content: `${SITE_URL}${homeShareVideo.url}` },
+      { property: "og:video:type", content: "video/mp4" },
+      { property: "og:video:width", content: "1200" },
+      { property: "og:video:height", content: "630" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

@@ -13,5 +13,5 @@
 - [ ] Replace legacy artwork inside downloadable collateral archives — not regenerated in this website pass; legal contents must stay unchanged.
 # Homepage sharing refresh
 - [x] Refine the Grand Opening still share image.
-- [ ] Render and inspect a seamless animated share preview.
-- [ ] Connect homepage share tags and verify media loading and playback.
+- [x] Render and inspect a seamless animated share preview.
+- [x] Connect homepage share tags and verify media loading and playback.
