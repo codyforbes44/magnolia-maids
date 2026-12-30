@@ -188,7 +188,7 @@ function PlanitPerkPage() {
               { t: "Recurring clients", b: `${recurring.join(", ")} plans all qualify, from your very first visit.` },
               { t: "New clients", b: "Book a recurring plan and the perk starts with your first cleaning." },
               { t: "Hosts and property managers", b: "Recurring turnover schedules qualify too — one Family workspace per account." },
-              { t: "Our team", b: "Every Astro Maids teammate gets it free from day one — W-2 specialists, team leads, and 1099 route partners." },
+              { t: "Our team", b: "Every Astro Maids teammate gets it free from day one. All roles are employee positions. Supplies, uniforms, and insurance are provided by Astro Maids." },
             ].map((c) => (
               <li key={c.t} className="rounded-3xl border border-border bg-card p-6">
                 <Check className="h-5 w-5 text-primary" aria-hidden />

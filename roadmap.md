@@ -27,3 +27,6 @@
 - [x] Reviews: no sample review quotes found in the site or live pages — nothing to remove.
 - [ ] Old Magnolia identifiers left on purpose — waiting on the owner: plan.It partner link/code (MAGNOLIA-FAMILY), Nextdoor page address, Google review links, the inbox notifications are delivered to, and the sign-in email sender/webhook addresses.
 - [ ] Switch live video back on — waiting for Miya's new Simli face ID.
+
+# Pre-publication cleanup (Jessica, Dec 30)
+- [x] Verified homepage Airbnb starting labels ($139), voice-or-text invitations, and plan.It employee wording in preview; all other prices and content preserved.

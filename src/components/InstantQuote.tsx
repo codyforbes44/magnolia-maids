@@ -90,7 +90,7 @@ export function InstantQuote() {
                   >
                     {serviceLabel(r.key)}
                     <span className={`ml-2 text-xs font-semibold ${on ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
-                      ${headlinePrice(r.key)}+
+                      ${r.key === "Airbnb Turnover" ? 139 : headlinePrice(r.key)}+
                     </span>
                   </button>
                 );

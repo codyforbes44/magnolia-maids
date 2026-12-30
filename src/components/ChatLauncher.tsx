@@ -50,7 +50,7 @@ export function ChatLauncher() {
               <div>
                 <p className="text-sm font-semibold text-brand">Hi, neighbor! 🤍</p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  I’m Miya — talk with me face to face or type your question about pricing, Airbnb turnovers, or booking!
+                  I’m Miya — talk with me by voice or type your question about pricing, Airbnb turnovers, or booking!
                 </p>
                 <button
                   onClick={() => setLoaded(true)}
