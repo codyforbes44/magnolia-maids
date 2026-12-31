@@ -42,7 +42,7 @@ function SmsTermsPage() {
     <LegalPage
       eyebrow="Legal"
       title="SMS Messaging Terms & Conditions"
-      updated="August 12, 2026"
+      updated="December 30, 2026"
       intro="These terms govern the Astro Maids text messaging program for customers and job applicants in Dallas, Texas and surrounding North Dallas communities."
       toc={TOC}
     >

@@ -740,10 +740,10 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
               <img
                 src={maggie.portrait}
                 alt="Miya, your Astro Maids neighbor"
-                width={896}
-                height={1344}
+                width={768}
+                height={768}
                 decoding="async"
-                className={`h-full w-full object-cover object-[50%_18%] transition-transform duration-700 md:object-[50%_15%] ${speakingNow ? "scale-[1.03]" : "scale-100"}`}
+                className={`h-full w-full object-cover object-[50%_40%] transition-transform duration-700 ${speakingNow ? "scale-[1.03]" : "scale-100"}`}
               />
             )}
             <div className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-navy to-transparent ${videoOn ? "via-transparent" : "via-brand-navy/60 md:via-brand-navy/30"}`} />

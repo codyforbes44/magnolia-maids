@@ -53,6 +53,8 @@ describe("status under Miya's face", () => {
     expect(maggieStatus({ ...base, speaking: true, lastSpeaker: "user" })).toBe("Speaking…");
     expect(maggieStatus({ ...base, lastSpeaker: "user" })).toBe("Thinking…");
     expect(maggieStatus({ ...base, lastSpeaker: "agent" })).toBe("Listening");
-    expect(maggieStatus({ ...base, voice: false, lastSpeaker: "user" })).toBe("Listening");
+    expect(maggieStatus({ ...base, voice: false, lastSpeaker: "user" })).toBe("Thinking…");
+    expect(maggieStatus({ ...base, voice: false, lastSpeaker: "agent" })).toBe("Ready to help");
+    expect(maggieStatus({ ...base, voice: false, lastSpeaker: null })).toBe("Ready to help");
   });
 });

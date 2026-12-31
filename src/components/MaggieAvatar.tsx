@@ -38,7 +38,7 @@ export function MaggieAvatar({
         src={poster}
         alt=""
         decoding="async"
-        className={`absolute inset-0 h-full w-full object-cover object-[50%_18%] transition-opacity duration-500 ${playing ? "opacity-0" : "opacity-100"}`}
+        className={`absolute inset-0 h-full w-full object-cover ${position} transition-opacity duration-500 ${playing ? "opacity-0" : "opacity-100"}`}
       />}
       <video
         ref={ref}

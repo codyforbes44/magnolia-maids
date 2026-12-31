@@ -24,8 +24,8 @@ describe("Site-wide policies", () => {
     expect(SERVICE_RATES.some((r) => r.key === "Office Cleaning")).toBe(false);
   });
 
-  it("keeps live video off until the new face ID arrives", () => {
-    expect(LIVE_AVATAR_ENABLED).toBe(false);
+  it("keeps live video on with Miya's approved face", () => {
+    expect(LIVE_AVATAR_ENABLED).toBe(true);
   });
 });
 
@@ -64,5 +64,25 @@ describe("Campaigns", () => {
     expect(
       campaignLeadSchema.safeParse({ ...base, referralEmail: "pat@example.com", referralConsent: true }).success,
     ).toBe(true);
+  });
+});
+
+describe("Booking summary explains founding-member prices", () => {
+  it("relates an Airbnb Turnover total to its regular rate", async () => {
+    const { quoteVisit } = await import("./pricing");
+    const { foundingRateNote } = await import("./public-pricing");
+    const q = quoteVisit({ service: "Airbnb Turnover", frequency: "Biweekly", bedrooms: 2, bathrooms: 2, sqft: "s" });
+    const note = foundingRateNote(q);
+    expect(q.total).toBe(108);
+    expect(note?.title).toBe("Founding-member rate applied");
+    expect(note?.body).toContain("Regular rate for this visit: $149");
+    expect(note?.body).toContain("15% off for life for our first 100 clients");
+  });
+  it("relates a Move In / Out total to its regular rate", async () => {
+    const { quoteVisit } = await import("./pricing");
+    const { foundingRateNote } = await import("./public-pricing");
+    const q = quoteVisit({ service: "Move In / Out", frequency: "One-time", bedrooms: 2, bathrooms: 2, sqft: "s" });
+    expect(q.total).toBe(305);
+    expect(foundingRateNote(q)?.body).toContain("Regular rate for this visit: $359");
   });
 });

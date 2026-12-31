@@ -28,7 +28,7 @@ import {
  * into /booking through the shared search params.
  */
 export function InstantQuote() {
-  const [sel, setSel] = useState<QuoteSelection>({ ...DEFAULT_SELECTION, service: "Bright Clean" });
+  const [sel, setSel] = useState<QuoteSelection>({ ...DEFAULT_SELECTION });
   const { direction, atTop } = useScrollDirection();
   // Slide the pinned mobile summary away while the reader scrolls down toward
   // the page's buttons, and bring it back the moment they scroll up.

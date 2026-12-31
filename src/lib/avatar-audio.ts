@@ -65,6 +65,7 @@ export function maggieStatus(input: {
 }): MaggieStatus {
   if (!input.connected) return input.connecting ? "Connecting…" : "Ready to help";
   if (input.speaking) return "Speaking…";
-  if (input.voice && input.lastSpeaker === "user") return "Thinking…";
-  return "Listening";
+  if (input.lastSpeaker === "user") return "Thinking…";
+  // Only a live microphone is "listening"; typed chat is simply ready once a reply lands.
+  return input.voice ? "Listening" : "Ready to help";
 }

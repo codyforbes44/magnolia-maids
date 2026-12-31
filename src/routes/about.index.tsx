@@ -60,7 +60,7 @@ const TIMELINE = [
   { year: "The idea", title: "A standard worth building", body: "A Dallas family kept hearing the same thing from neighbors: cleaning here is hit or miss, and nobody quotes an honest price up front." },
   { year: "2026", title: "Astro Maids is founded", body: "A clean star mark, a polished silver bucket, and a promise: flat pricing, trained crews, and immaculate homes." },
   { year: "Opened", title: "Doors open in Dallas", body: "In-house training on the Astro checklist, plus background checks, insurance, and bonding before a single home is booked." },
-  { year: "Now", title: "Cleaning across North Dallas", body: "Standing weekly, biweekly, and monthly days across Dallas, North Dallas, and the Collin County suburbs." },
+  { year: "February 2027", title: "First cleans across North Dallas", body: "Standing weekly, biweekly, and monthly days begin across Dallas, North Dallas, and the Collin County suburbs." },
 ];
 
 

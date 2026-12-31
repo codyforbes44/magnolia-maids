@@ -1,4 +1,6 @@
 import { QuoteBreakdown } from "@/components/quote/QuoteBreakdown";
+import { foundingRateNote } from "@/lib/public-pricing";
+import type { VisitQuote } from "@/lib/pricing";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod";
@@ -325,6 +327,7 @@ function BookingPage() {
   });
 
   const price = useMemo(() => estimate(data), [data]);
+  const foundingNote = foundingRateNote(price.quote);
   const update = <K extends keyof Data>(k: K, v: Data[K]) =>
     setData((prev) => ({ ...prev, [k]: v }));
 
@@ -584,6 +587,14 @@ function BookingPage() {
               pricing with your plan savings. <b>${price.high}</b> is the most it can be if the home differs
               from those details — confirmed with you before your first visit.
             </p>
+            {foundingNote && (
+              <div className="relative mt-4 rounded-2xl bg-card/10 p-3 text-xs ring-1 ring-white/20" data-testid="founding-rate-note">
+                <p className="flex items-center gap-1.5 font-bold">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" /> {foundingNote.title}
+                </p>
+                <p className="mt-1 text-primary-foreground/85">{foundingNote.body}</p>
+              </div>
+            )}
             <QuoteBreakdown quote={price.quote} />
             {data.pets && (
               <p className="mt-2 text-xs text-primary-foreground/70 relative">
@@ -1061,7 +1072,7 @@ function SentPanel({
   sent,
 }: {
   data: Data;
-  price: { low: number; high: number; savings: number; extras: number };
+  price: { low: number; high: number; savings: number; extras: number; quote: VisitQuote };
   sent: { confirmationSent: boolean; textSent: boolean };
 }) {
   const isTurnover = data.service === "Airbnb Turnover";
@@ -1116,6 +1127,11 @@ function SentPanel({
         <div>
           <span className="font-bold">Estimate:</span> ${price.low} flat rate (up to ${price.high} if home details differ)
         </div>
+        {foundingRateNote(price.quote) && (
+          <div data-testid="founding-rate-confirmation">
+            <span className="font-bold">Founding-member rate applied:</span> regular rate ${price.quote.regularTotal + price.quote.savings}
+          </div>
+        )}
       </div>
       {isTurnover && <TurnoverTimeline data={data} />}
       <div className="mt-6 mx-auto max-w-md text-left rounded-2xl border border-primary/25 bg-primary/5 p-5 text-sm">
