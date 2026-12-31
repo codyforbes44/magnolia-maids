@@ -1,6 +1,7 @@
 import { useConversation, ConversationProvider, useScribe, CommitStrategy } from "@elevenlabs/react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {MessageCircle,Mic,MicOff,X,Send,Sparkles,Maximize2,Minimize2,MapPin,Phone,Video,Volume2,VolumeX,Captions,CaptionsOff} from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import {MessageCircle,Mic,MicOff,X,Send,Sparkles,Maximize2,Minimize2,MapPin,Phone,Video,Volume2,VolumeX,Captions,CaptionsOff,CalendarHeart,ArrowLeft} from "lucide-react";
 import { useSimliAvatar } from "@/hooks/use-simli-avatar";
 import { LIVE_AVATAR_ENABLED } from "@/lib/avatar-access";
 import { MaggieAvatar } from "./MaggieAvatar";
@@ -22,18 +23,37 @@ function sessionOverrides(firstMessage: string) {
 
 type ChatMsg = { role: "agent" | "user"; text: string; id: string };
 
-export function AstroChatWidget({ initialOpen = false }: { initialOpen?: boolean }) {
+/** One-tap questions that get a visitor to a price or a booking quickly. */
+const QUICK_REPLIES = [
+  { label: "Get my price", text: "I'd like a price for cleaning my home." },
+  { label: "Airbnb turnovers", text: "Tell me about your Airbnb turnover cleaning and pricing." },
+  { label: "Founding offer", text: "What is the founding offer?" },
+  { label: "Book a visit", text: "I'd like to book a visit." },
+] as const;
+
+type WidgetProps = {
+  initialOpen?: boolean;
+  /** Open straight into the full window (phones). */
+  initialExpanded?: boolean;
+  /** "page" is the dedicated /talk page: always full window, no bubble, no close. */
+  variant?: "floating" | "page";
+};
+
+export function AstroChatWidget({ initialOpen = false, initialExpanded = false, variant = "floating" }: WidgetProps) {
   return (
     <ConversationProvider>
-      <AstroChatWidgetInner initialOpen={initialOpen} />
+      <AstroChatWidgetInner initialOpen={initialOpen || variant === "page"} initialExpanded={initialExpanded || variant === "page"} variant={variant} />
     </ConversationProvider>
   );
 }
 
-function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
+function AstroChatWidgetInner({ initialOpen, initialExpanded, variant }: Required<WidgetProps>) {
   const maggie = useMaggieImages();
+  const isPage = variant === "page";
   const [open, setOpen] = useState(initialOpen);
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(initialExpanded);
+  /** The part of the screen actually visible, so controls stay above a phone keyboard. */
+  const [viewport, setViewport] = useState<{ height: number; top: number } | null>(null);
   const [showNudge, setShowNudge] = useState(false);
   const [nudgeDismissed, setNudgeDismissed] = useState(initialOpen);
   const [messages, setMessages] = useState<ChatMsg[]>(
@@ -208,15 +228,25 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setExpanded(false);
+      if (e.key === "Escape" && !isPage) setExpanded(false);
     };
+    const vv = window.visualViewport;
+    const onViewport = () => {
+      if (vv) setViewport({ height: vv.height, top: vv.offsetTop });
+    };
+    onViewport();
+    vv?.addEventListener("resize", onViewport);
+    vv?.addEventListener("scroll", onViewport);
     document.addEventListener("keydown", onKey);
     overlayRef.current?.focus();
     return () => {
       document.body.style.overflow = prev;
       document.removeEventListener("keydown", onKey);
+      vv?.removeEventListener("resize", onViewport);
+      vv?.removeEventListener("scroll", onViewport);
+      setViewport(null);
     };
-  }, [expanded]);
+  }, [expanded, isPage]);
 
   const closeWidget = () => {
     // Closing the chat ends a live video conversation so it doesn't keep running unseen.
@@ -285,6 +315,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
         overrides: sessionOverrides(resume ? " " : FIRST_MESSAGE_VOICE),
       } as any);
       setMode("voice");
+      window.__lovableEvents?.track?.("project.miya_voice_started", { surface: variant });
       void startLiveTranscription();
       const withAvatar = await avatarReady;
       setAvatarLoading(false);
@@ -299,7 +330,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
       pushAgent("I couldn't start the conversation. Please try again, or type below!");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [conversation, startLiveTranscription, avatar]);
+  }, [conversation, startLiveTranscription, avatar, variant]);
 
   /** Turns Miya's video back on mid-conversation; her voice carries on meanwhile. */
   const resumeVideo = useCallback(async () => {
@@ -340,11 +371,12 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
         overrides: sessionOverrides(resume || messagesRef.current.length > 0 ? " " : FIRST_MESSAGE_TEXT),
       } as any);
       setMode("text");
+      if (!resume) window.__lovableEvents?.track?.("project.miya_text_started", { surface: variant });
     } catch (e) {
       console.error(e);
       pushAgent("I couldn't start the chat. Please try again.");
     }
-  }, [conversation]);
+  }, [conversation, variant]);
 
   /** Seamlessly swap the live session between voice and text, keeping the transcript. */
   const switchMode = useCallback(
@@ -408,11 +440,11 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
     }
   }, [status, conversation]);
 
-  const sendText = () => {
-    const t = input.trim();
+  const sendText = (preset?: string) => {
+    const t = (preset ?? input).trim();
     if (!t) return;
     pushUser(t);
-    setInput("");
+    if (!preset) setInput("");
     // Typing before picking Talk/Chat starts a text session automatically.
     if (mode === "idle") {
       pendingRef.current.push(t);
@@ -526,16 +558,30 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
             <button
               onClick={() => void startVoice()}
               disabled={avatarLoading}
-              className={`disabled:opacity-70 flex items-center justify-center gap-2 rounded-full bg-accent font-bold text-primary-foreground hover:opacity-90 ${big ? "px-4 py-3.5 text-base" : "px-3 py-2.5 text-sm"}`}
+              className={`disabled:opacity-70 flex items-center justify-center gap-2 rounded-full bg-accent font-bold text-primary-foreground hover:opacity-90 ${big ? "min-h-12 px-4 py-3.5 text-base" : "px-3 py-2.5 text-sm"}`}
             >
               {LIVE_AVATAR_ENABLED ? <Video className="h-4 w-4" /> : <Mic className="h-4 w-4" />} {avatarLoading ? "Connecting…" : "Talk to Miya"}
             </button>
             <button
               onClick={() => void startText()}
-              className={`flex items-center justify-center gap-2 rounded-full bg-brand-band font-bold text-primary-foreground hover:opacity-90 ${big ? "px-4 py-3.5 text-base" : "px-3 py-2.5 text-sm"}`}
+              className={`flex items-center justify-center gap-2 rounded-full bg-brand-band font-bold text-primary-foreground hover:opacity-90 ${big ? "min-h-12 px-4 py-3.5 text-base" : "px-3 py-2.5 text-sm"}`}
             >
-              <Sparkles className="h-4 w-4" /> Chat
+              <Sparkles className="h-4 w-4" /> {big ? "Type instead" : "Chat"}
             </button>
+          </div>
+        )}
+
+        {big && (
+          <div className="mb-2 mt-2 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible" aria-label="Quick questions">
+            {QUICK_REPLIES.map((q) => (
+              <button
+                key={q.label}
+                onClick={() => sendText(q.text)}
+                className="min-h-11 shrink-0 rounded-full border border-primary/30 bg-primary/5 px-4 text-sm font-semibold text-primary hover:bg-primary/10"
+              >
+                {q.label}
+              </button>
+            ))}
           </div>
         )}
 
@@ -550,7 +596,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
         )}
 
         {mode !== "idle" && (
-          <div className="mb-2 flex items-center gap-2">
+          <div className={`mb-2 flex items-center gap-2 ${big ? "[&_button]:min-h-11" : ""}`}>
             <div className="flex flex-1 rounded-full bg-slate-100 p-1">
               <button
                 onClick={() => void switchMode("voice")}
@@ -601,7 +647,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
               className={`flex-1 rounded-full border border-slate-200 focus:border-primary focus:outline-none ${big ? "px-5 py-3 text-base" : "px-4 py-2 text-sm"}`}
             />
             <button
-              onClick={sendText}
+              onClick={() => sendText()}
               aria-label="Send"
               className={`flex items-center justify-center rounded-full bg-brand-band text-primary-foreground hover:opacity-90 ${big ? "h-12 w-12" : "h-9 w-9"}`}
             >
@@ -610,7 +656,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
         </div>
 
         <p className="mt-2 text-center text-[10px] text-muted-foreground">
-          Miya is an AI assistant for Astro Maids · Voice by ElevenLabs{LIVE_AVATAR_ENABLED ? " · Video by Simli" : ""}
+          {big && mode === "idle" ? "Talk to Miya uses your microphone for the conversation. " : ""}Miya is an AI assistant for Astro Maids · Voice by ElevenLabs{LIVE_AVATAR_ENABLED ? " · Video by Simli" : ""}
         </p>
       </div>
     </div>
@@ -623,7 +669,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
       <audio ref={avatar.audioRef} autoPlay aria-hidden="true" />
 
       {/* Proactive nudge bubble */}
-      {showNudge && !open && (
+      {!isPage && showNudge && !open && (
         <div className="fixed bottom-24 right-5 z-50 max-w-[260px] animate-in fade-in slide-in-from-bottom-2">
           <div className="relative rounded-2xl bg-card shadow-2xl ring-1 ring-primary/10 p-4">
             <button
@@ -654,7 +700,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
       )}
 
       {/* Floating button */}
-      {!open && (
+      {!isPage && !open && (
         <button
           ref={launcherRef}
           onClick={openWidget}
@@ -678,7 +724,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
               <div className="flex items-center gap-2">
                 <img loading="lazy" decoding="async" src={maggie.avatar} srcSet={maggie.avatarSrcSet} sizes="36px" width={36} height={36} alt="Miya" className="h-9 w-9 rounded-full" />
                 <div>
-                  <div className="font-display font-bold leading-tight">Miya, Astro Maids Assistant</div>
+                  <div className="font-display font-bold leading-tight">Miya, Astro Maids</div>
                   <div className="flex items-center gap-1.5 text-[11px] opacity-90">
                     <span className={`h-1.5 w-1.5 rounded-full ${connected ? "bg-emerald-300 animate-pulse" : "bg-card/60"}`} />
                     {statusLabel}
@@ -688,11 +734,11 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => setExpanded(true)}
-                  aria-label="Expand chat to fullscreen"
-                  title="Fullscreen"
-                  className="rounded-full p-1.5 hover:bg-card/15"
+                  aria-label="Open full window"
+                  title="Open full window"
+                  className="flex items-center gap-1 rounded-full px-2 py-1.5 text-[11px] font-semibold hover:bg-card/15"
                 >
-                  <Maximize2 className="h-4.5 w-4.5" />
+                  <Maximize2 className="h-4 w-4" /> <span className="hidden sm:inline">Full window</span>
                 </button>
                 <button onClick={closeWidget} aria-label="Close chat" className="rounded-full p-1.5 hover:bg-card/15">
                   <X className="h-5 w-5" />
@@ -727,10 +773,11 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
           role="dialog"
           aria-modal="true"
           aria-label="Chat with Miya, your Astro Maids neighbor"
-          className="fixed inset-0 z-[60] flex flex-col bg-card outline-none animate-fade-in md:flex-row"
+          style={viewport ? { height: viewport.height, top: viewport.top, bottom: "auto" } : undefined}
+          className="fixed inset-0 z-[60] flex h-dvh flex-col bg-card pt-[env(safe-area-inset-top)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] outline-none animate-fade-in landscape:flex-row md:flex-row"
         >
           {/* Miya panel */}
-          <div className="relative h-[32vh] w-full shrink-0 overflow-hidden bg-gradient-to-b from-brand-blue/30 to-brand-navy/20 md:h-auto md:w-1/2 md:flex-1">
+          <div className={`relative w-full shrink-0 overflow-hidden bg-gradient-to-b from-brand-blue/30 to-brand-navy/20 ${mode === "text" ? "h-[24%]" : "h-[45%]"} landscape:h-auto landscape:w-1/2 md:h-auto md:w-1/2 md:flex-1`}>
             {videoOn ? (
               <>
                 <MaggieAvatar stream={avatar.stream} poster={maggie.portrait} />
@@ -756,6 +803,7 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
               )}
               <h2 className={`font-display text-2xl font-bold leading-tight sm:text-4xl ${videoOn ? "hidden md:block" : ""}`}>Miya</h2>
               <p className={`mt-1 text-sm opacity-90 sm:text-base ${videoOn ? "hidden md:block" : ""}`}>Your Astro Maids neighbor</p>
+              {mode === "idle" && <p className="mt-2 text-base font-semibold sm:text-xl">Get your price in under a minute.</p>}
               <div className="mt-3 flex items-center gap-2 text-xs sm:text-sm">
                 <span className={`h-2 w-2 rounded-full ${connected ? "bg-emerald-300 animate-pulse" : "bg-card/60"}`} />
                 {statusLabel}
@@ -775,30 +823,56 @@ function AstroChatWidgetInner({ initialOpen }: { initialOpen: boolean }) {
           </div>
 
           {/* Chat panel */}
-          <div className="flex min-h-0 flex-1 flex-col md:w-1/2">
-            <div className="flex items-center justify-between border-b border-slate-100 bg-card px-4 py-3 sm:px-8">
-              <div className="flex items-center gap-2">
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col landscape:w-1/2 md:w-1/2">
+            <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-card px-3 py-2 sm:px-8">
+              <div className="flex min-w-0 items-center gap-2">
                 <img loading="lazy" decoding="async" src={maggie.avatar} srcSet={maggie.avatarSrcSet} sizes="32px" width={32} height={32} alt="" className="h-8 w-8 rounded-full md:hidden" />
-                <div className="font-display text-sm font-bold text-brand sm:text-base">
-                  Astro Maids Assistant
+                {isPage && (
+                  <Link to="/" aria-label="Back to the Astro Maids website" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100">
+                    <ArrowLeft className="h-5 w-5" />
+                  </Link>
+                )}
+                <div className="truncate font-display text-sm font-bold text-brand sm:text-base">
+                  Astro Maids
                 </div>
               </div>
-              <div className="flex items-center gap-1">
-                <button
-                  onClick={() => setExpanded(false)}
-                  aria-label="Exit fullscreen"
-                  title="Exit fullscreen"
-                  className="rounded-full p-2 text-slate-500 hover:bg-slate-100"
+              <div className="flex shrink-0 items-center gap-1">
+                <a
+                  href="tel:+12149786445"
+                  aria-label="Call Astro Maids at (214) 978-6445"
+                  className="flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-2 text-sm font-bold text-brand hover:bg-slate-100"
                 >
-                  <Minimize2 className="h-5 w-5" />
-                </button>
-                <button
-                  onClick={closeWidget}
-                  aria-label="Close chat"
-                  className="rounded-full p-2 text-slate-500 hover:bg-slate-100"
+                  <Phone className="h-4 w-4" /> <span className="hidden lg:inline">(214) 978-6445</span>
+                </a>
+                <Link
+                  to="/booking"
+                  onClick={() => {
+                    window.__lovableEvents?.track?.("project.miya_booking_clicked", { surface: variant });
+                    if (!isPage) closeWidget();
+                  }}
+                  className="flex min-h-11 items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-bold text-primary-foreground hover:opacity-90"
                 >
-                  <X className="h-5 w-5" />
-                </button>
+                  <CalendarHeart className="h-4 w-4" /> Book now
+                </Link>
+                {!isPage && (
+                  <>
+                    <button
+                      onClick={() => setExpanded(false)}
+                      aria-label="Exit full window"
+                      title="Exit full window"
+                      className="hidden h-11 w-11 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 md:flex"
+                    >
+                      <Minimize2 className="h-5 w-5" />
+                    </button>
+                    <button
+                      onClick={closeWidget}
+                      aria-label="Close chat"
+                      className="flex h-11 w-11 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"
+                    >
+                      <X className="h-5 w-5" />
+                    </button>
+                  </>
+                )}
               </div>
             </div>
 

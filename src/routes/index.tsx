@@ -178,6 +178,14 @@ function Index() {
                 Or book a cleaning <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
+            <div>
+              <Link
+                to="/talk"
+                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-primary underline underline-offset-4"
+              >
+                Talk to Miya, our assistant <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
 
             <p className="mt-3 text-[13px] text-muted-foreground">
               Fresh from{" "}
@@ -233,6 +241,9 @@ function Index() {
               </Link>
               <Link to="/booking" className="inline-flex items-center justify-center gap-2 rounded-full bg-card text-foreground border border-border px-6 py-3.5 font-bold hover:bg-secondary transition">
                 <Play className="h-4 w-4 text-primary" /> Book a cleaning
+              </Link>
+              <Link to="/talk" className="inline-flex items-center justify-center gap-2 rounded-full bg-card text-foreground border border-border px-6 py-3.5 font-bold hover:bg-secondary transition">
+                Talk to Miya
               </Link>
             </div>
             <div className="mt-7 flex flex-wrap items-center gap-4 sm:gap-5 text-sm text-muted-foreground">

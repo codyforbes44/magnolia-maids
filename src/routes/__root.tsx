@@ -146,7 +146,7 @@ function RootComponent() {
   const bare = useRouterState({
     select: (s) => {
       const path = s.location.pathname.replace(/\/+$/, "");
-      return path === "/quote" || path.startsWith("/_authenticated/admin") || path.startsWith("/admin");
+      return path === "/quote" || path === "/talk" || path.startsWith("/_authenticated/admin") || path.startsWith("/admin");
     },
   });
 

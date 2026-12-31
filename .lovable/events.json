@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.miya_booking_clicked": {
+      "event_schema_version": 1,
+      "description": "A visitor clicked Book now from Miya's full window.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "surface": {
+            "enum": [
+              "floating",
+              "page"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "surface"
+        ],
+        "type": "object"
+      }
+    },
+    "project.miya_text_started": {
+      "event_schema_version": 1,
+      "description": "A visitor started a typed chat with Miya.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "surface": {
+            "enum": [
+              "floating",
+              "page"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "surface"
+        ],
+        "type": "object"
+      }
+    },
+    "project.miya_voice_started": {
+      "event_schema_version": 1,
+      "description": "A visitor started a live video or voice conversation with Miya.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "surface": {
+            "enum": [
+              "floating",
+              "page"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "surface"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

@@ -37,6 +37,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/service-areas/park-cities", changefreq: "monthly", priority: "0.8" },
           { path: "/service-areas/addison-richardson-southlake", changefreq: "monthly", priority: "0.8" },
           { path: "/booking", changefreq: "weekly", priority: "0.8" },
+          { path: "/talk", changefreq: "monthly", priority: "0.7" },
           { path: "/privacy", changefreq: "yearly", priority: "0.3" },
           { path: "/terms", changefreq: "yearly", priority: "0.3" },
           { path: "/sms-terms", changefreq: "yearly", priority: "0.3" },

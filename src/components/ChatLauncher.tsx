@@ -14,6 +14,12 @@ const AstroChatWidget = lazy(() =>
 export function ChatLauncher() {
   const maggie = useMaggieImages();
   const [loaded, setLoaded] = useState(false);
+  /** Phones open Miya in the full window; larger screens get the corner panel. */
+  const [fullWindow, setFullWindow] = useState(false);
+  const openMiya = () => {
+    setFullWindow(window.matchMedia("(max-width: 767px)").matches);
+    setLoaded(true);
+  };
   const [showNudge, setShowNudge] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
@@ -26,7 +32,7 @@ export function ChatLauncher() {
   if (loaded) {
     return (
       <Suspense fallback={null}>
-        <AstroChatWidget initialOpen />
+        <AstroChatWidget initialOpen initialExpanded={fullWindow} />
       </Suspense>
     );
   }
@@ -53,7 +59,7 @@ export function ChatLauncher() {
                   I’m Miya — talk with me by voice or type your question about pricing, Airbnb turnovers, or booking!
                 </p>
                 <button
-                  onClick={() => setLoaded(true)}
+                  onClick={openMiya}
                   onMouseEnter={prefetch}
                   className="mt-2 min-h-11 rounded-full bg-accent px-3 py-1.5 text-xs font-bold text-primary-foreground hover:opacity-90"
                 >
@@ -67,7 +73,7 @@ export function ChatLauncher() {
       )}
 
       <button
-        onClick={() => setLoaded(true)}
+        onClick={openMiya}
         onMouseEnter={prefetch}
         onFocus={prefetch}
         aria-label="Chat with Miya, your Astro Maids neighbor"

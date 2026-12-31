@@ -34,3 +34,5 @@
 # SEO findings (Cody, Dec 30)
 - [x] Verified exactly one main heading on all five reported pages; corrected the printable form without changing its wording or print appearance. Build OK.
 - [x] Reconnected Google Search Console, verified the live tag, added and re-listed the Astro property, and submitted its sitemap successfully.
+
+- [ ] Advertising: pick one ad platform and campaign type, set goal/audience/locations/starting budget, open that platform's account connection (requested Dec 31, 2026)

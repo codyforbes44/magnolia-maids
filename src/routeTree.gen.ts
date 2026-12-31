@@ -37,6 +37,7 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SmsTermsRouteImport } from './routes/sms-terms'
 import { Route as SummerOnTheLakeRouteImport } from './routes/summer-on-the-lake'
+import { Route as TalkRouteImport } from './routes/talk'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedAccountRouteRouteImport } from './routes/_authenticated/account/route'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
@@ -250,6 +251,11 @@ const SmsTermsRoute = SmsTermsRouteImport.update({
 const SummerOnTheLakeRoute = SummerOnTheLakeRouteImport.update({
   id: '/summer-on-the-lake',
   path: '/summer-on-the-lake',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TalkRoute = TalkRouteImport.update({
+  id: '/talk',
+  path: '/talk',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -703,6 +709,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sms-terms': typeof SmsTermsRoute
   '/summer-on-the-lake': typeof SummerOnTheLakeRoute
+  '/talk': typeof TalkRoute
   '/terms': typeof TermsRoute
   '/account': typeof AuthenticatedAccountRouteRouteWithChildren
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
@@ -806,6 +813,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sms-terms': typeof SmsTermsRoute
   '/summer-on-the-lake': typeof SummerOnTheLakeRoute
+  '/talk': typeof TalkRoute
   '/terms': typeof TermsRoute
   '/about/careers': typeof AboutCareersRouteWithChildren
   '/checkout/return': typeof CheckoutReturnRoute
@@ -910,6 +918,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sms-terms': typeof SmsTermsRoute
   '/summer-on-the-lake': typeof SummerOnTheLakeRoute
+  '/talk': typeof TalkRoute
   '/terms': typeof TermsRoute
   '/_authenticated/account': typeof AuthenticatedAccountRouteRouteWithChildren
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
@@ -1016,6 +1025,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sms-terms'
     | '/summer-on-the-lake'
+    | '/talk'
     | '/terms'
     | '/account'
     | '/admin'
@@ -1119,6 +1129,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sms-terms'
     | '/summer-on-the-lake'
+    | '/talk'
     | '/terms'
     | '/about/careers'
     | '/checkout/return'
@@ -1222,6 +1233,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sms-terms'
     | '/summer-on-the-lake'
+    | '/talk'
     | '/terms'
     | '/_authenticated/account'
     | '/_authenticated/admin'
@@ -1328,6 +1340,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SmsTermsRoute: typeof SmsTermsRoute
   SummerOnTheLakeRoute: typeof SummerOnTheLakeRoute
+  TalkRoute: typeof TalkRoute
   TermsRoute: typeof TermsRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
   DocsSplatRoute: typeof DocsSplatRoute
@@ -1561,6 +1574,13 @@ declare module '@tanstack/react-router' {
       path: '/summer-on-the-lake'
       fullPath: '/summer-on-the-lake'
       preLoaderRoute: typeof SummerOnTheLakeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/talk': {
+      id: '/talk'
+      path: '/talk'
+      fullPath: '/talk'
+      preLoaderRoute: typeof TalkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -2254,6 +2274,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SmsTermsRoute: SmsTermsRoute,
   SummerOnTheLakeRoute: SummerOnTheLakeRoute,
+  TalkRoute: TalkRoute,
   TermsRoute: TermsRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
   DocsSplatRoute: DocsSplatRoute,
