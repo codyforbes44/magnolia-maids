@@ -83,6 +83,12 @@ export function checkDate(iso: string, service: ServiceKey, now = new Date()): D
   const date = fromISODate(iso);
   if (Number.isNaN(date.getTime())) return { available: false, reason: "That date isn't valid." };
   if (date.getDay() === 0) return { available: false, reason: "We're closed on Sundays." };
+  if (date.getDay() === 6) {
+    return {
+      available: false,
+      reason: "Saturday windows are by request only by phone or message, not through the calendar.",
+    };
+  }
   const min = earliestDate(service, now);
   if (date < min) {
     const opening = fromISODate(OPENING_DATE);
@@ -123,7 +129,7 @@ export function slotsForDate(iso: string, service: ServiceKey, now = new Date())
 /** Plain-language rules shown under the calendar. */
 export function availabilityNotes(service: ServiceKey): string[] {
   const notes = [
-    "Monday–Friday 8:00 AM–5:00 PM CST. Closed Saturday and Sunday — Saturday windows are by request only.",
+    "Monday–Friday 8:00 AM–5:00 PM CST. Closed Saturday and Sunday — Saturday windows are by request only by phone or message, not through the calendar.",
     `${leadDays(service)}-day minimum notice${RUSH_SERVICES.includes(service) ? " — turnovers and post-event resets get next-day priority." : "."}`,
     "Arrival windows are 3 hours; we text an exact ETA the morning of your visit.",
   ];

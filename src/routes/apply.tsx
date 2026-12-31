@@ -11,7 +11,7 @@ import { normalizeContactPref, type ContactPref } from "@/lib/contact-pref";
 import { breadcrumbSchema, SITE_URL } from "@/lib/structured-data";
 import { HeroBackground } from "@/components/HeroBackground";
 import { PLANIT } from "@/lib/partners";
-import heroCareers from "@/assets/hero-careers.webp";
+import heroApplyAsset from "@/assets/hero-apply.jpg.asset.json";
 import mascot from "@/assets/astro-mark.webp";
 import {ArrowRight,Check,Clock,MapPin,Gift} from "lucide-react";
 
@@ -84,7 +84,7 @@ function ApplyPage() {
       <SiteNav />
       <main>
         <section className="relative overflow-hidden">
-          <HeroBackground src={heroCareers} />
+          <HeroBackground src={heroApplyAsset.url} />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-5 md:px-8 py-16 md:py-24">
             <Link
               to="/about/careers"

@@ -8,7 +8,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { AccountPromo } from "@/components/AccountPromo";
 import { PartnerPerk } from "@/components/PartnerPerk";
 import mascot from "@/assets/astro-mark.webp";
-import heroBooking from "@/assets/hero-booking.webp";
+import heroBookingAsset from "@/assets/hero-booking.jpg.asset.json";
 import { HeroBackground } from "@/components/HeroBackground";
 import {
   CheckCircle2,
@@ -407,7 +407,7 @@ function BookingPage() {
       <SiteNav />
 
       <section className="relative overflow-hidden bg-brand-wash">
-        <HeroBackground src={heroBooking} position="center 55%" />
+        <HeroBackground src={heroBookingAsset.url} position="center 55%" />
         <div className="relative mx-auto max-w-6xl px-4 sm:px-5 md:px-8 pt-12 md:pt-16 pb-6 text-center">
           <p className="text-primary font-bold text-sm uppercase tracking-wider inline-flex items-center gap-2 justify-center">
             <Star className="h-4 w-4" /> Dallas, TX · Mon–Fri 8:00 AM–5:00 PM CST

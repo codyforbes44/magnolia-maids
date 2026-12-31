@@ -23,4 +23,10 @@ describe("Grand opening scheduling rules (February 1, 2027)", () => {
     const res = checkDate("2027-02-01", "Standard Clean", beforeOpening);
     expect(res.available).toBe(true);
   });
+
+  it("keeps Saturdays unavailable in the booking calendar", () => {
+    const res = checkDate("2027-02-06", "Standard Clean", beforeOpening);
+    expect(res.available).toBe(false);
+    expect(res.reason).toBe("Saturday windows are by request only by phone or message, not through the calendar.");
+  });
 });
