@@ -36,3 +36,7 @@
 - [x] Reconnected Google Search Console, verified the live tag, added and re-listed the Astro property, and submitted its sitemap successfully.
 
 - [ ] Advertising: Google Search chosen; brief saved (ads/briefs/founding_offer_google_search.md). Waiting on owner: connect Google Ads account, confirm daily budget. Then creative, tracking, creation.
+- [x] Talk to Miya: instant "Connecting…", face-first start, microphone guidance, one video retry, voice-only notice
+- [x] Miya booking confirmation: reference, price, next steps in her message and the email
+- [ ] Ask Cody where the four dead clicks happened (site/preview, device, browser)
+- [ ] Not yet done: an end-to-end test booking through Miya (it would email the team and add a calendar entry) and the same checks on the live site after publishing

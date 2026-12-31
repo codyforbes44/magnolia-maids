@@ -382,6 +382,8 @@ function BookingPage() {
           bedrooms: countLabel(data.bedrooms),
           bathrooms: countLabel(data.bathrooms),
           sqft: sqftLabel(data.sqft) ?? "",
+          ...(data.sqft ? { sqftKey: data.sqft } : {}),
+          addons: data.addons,
           service: data.service,
           frequency: data.frequency,
           preferredDay: data.preferredDay,

@@ -5,6 +5,8 @@ import { PcmFramer } from "@/lib/avatar-audio";
 
 /** How long to wait for the avatar's first video frame before using plain voice. */
 const START_TIMEOUT_MS = 8_000;
+/** A dropped connection while opening gets one more try before falling back to voice. */
+const START_ATTEMPTS = 2;
 /** Pause after the last voice chunk before the unfinished tail is sent on. */
 const TAIL_FLUSH_MS = 120;
 
@@ -145,16 +147,24 @@ export function useSimliAvatar(handlers: { onEnded: () => void; onSpeakingChange
         playPcm16(missed);
         return false;
       };
-      try {
+      // The video service's socket can reject outside our awaits; keep that from
+      // surfacing as an unhandled page error while we connect.
+      const swallow = (ev: PromiseRejectionEvent) => {
+        if (/websocket failed/i.test(String((ev.reason as { message?: unknown } | undefined)?.message ?? ev.reason))) ev.preventDefault();
+      };
+      window.addEventListener("unhandledrejection", swallow);
+      /** "refused" is a firm no (daily limit, switched off) that a second try cannot change. */
+      const attempt = async (): Promise<boolean | "refused"> => {
         const { data } = await supabase.auth.getSession();
         const accessToken = data.session?.access_token;
         const res = await fetch("/api/public/simli/session-token", {
           method: "POST",
           headers: accessToken ? { Authorization: `Bearer ${accessToken}` } : {},
         });
-        if (!res.ok || stale()) return fail();
+        if (res.status === 429 || res.status === 503) return "refused";
+        if (!res.ok || stale()) return false;
         const body = (await res.json()) as { session_token?: string };
-        if (!body.session_token || stale()) return fail();
+        if (!body.session_token || stale()) return false;
 
         client = new SimliClient(body.session_token, video, audio, null, LogLevel.ERROR);
         const started = client;
@@ -184,14 +194,20 @@ export function useSimliAvatar(handlers: { onEnded: () => void; onSpeakingChange
         });
         let timer: ReturnType<typeof setTimeout> | undefined;
         const ready = await Promise.race([
-          started.start().then(() => true),
+          started.start().then(
+            () => true,
+            (e) => {
+              console.error("Live avatar connection failed", e);
+              return false;
+            },
+          ),
           new Promise<boolean>((resolve) => {
             timer = setTimeout(() => resolve(false), START_TIMEOUT_MS);
           }),
         ]);
         clearTimeout(timer);
         const media = video.srcObject instanceof MediaStream ? video.srcObject : null;
-        if (!ready || !media || stale()) return fail();
+        if (!ready || !media || stale()) return false;
 
         audio.muted = false;
         setMuted(false);
@@ -203,9 +219,26 @@ export function useSimliAvatar(handlers: { onEnded: () => void; onSpeakingChange
         pendingRef.current = [];
         dispatch(queued);
         return true;
-      } catch (e) {
-        console.error("Live avatar unavailable", e);
+      };
+      try {
+        for (let tries = 0; tries < START_ATTEMPTS; tries++) {
+          let ok: boolean | "refused" = false;
+          try {
+            ok = await attempt();
+          } catch (e) {
+            console.error("Live avatar unavailable", e);
+          }
+          if (ok === true) return true;
+          if (ok === "refused" || stale()) break;
+          // Drop the half-open connection before trying once more.
+          const dead = client as SimliClient | null;
+          client = null;
+          if (dead) void dead.stop().catch(() => {});
+        }
         return fail();
+      } finally {
+        // Late socket rejections from a failed attempt still land shortly after.
+        setTimeout(() => window.removeEventListener("unhandledrejection", swallow), 5_000);
       }
     },
     [dispatch, resetAudio, setPhase, setSpeaking, teardown],

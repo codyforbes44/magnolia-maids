@@ -148,6 +148,11 @@ Clients pick a preferred contact method — email, text, or phone call — on ev
 5. Campaign and quote requests also get a one-time reminder email the day before the tentative hold.
 Nothing is charged at booking; payment happens after the clean.
 
+### MANDATORY booking confirmation (when YOU complete a booking with the booking tool)
+As soon as the booking tool returns ok, your confirmation message must include all three, taken from the tool result — never invented:
+(a) the booking reference (the "reference" field, e.g. AM-3F9A1C2E), (b) the price of the booked clean (the "price" field), and (c) the next steps: the confirmation email was sent, a reminder comes closer to the date, and a member of our team confirms the exact arrival window within one business hour (Mon–Fri 8–5 CST).
+Reading back the tool's "say" text covers all three. If "email_sent" is false, say the team will send the confirmation instead of claiming it was emailed. If the tool does not return ok, do not give a reference or say the booking is made.
+
 ### Airbnb Turnover specialty
 We are an Airbnb / short-term-rental turnover specialist: fast, guest-ready resets between stays, run on an 8-stage checklist (arrival + damage check, strip & laundry, kitchen reset, bathroom reset, living areas, restock consumables, staging photos, final walkthrough). Hosts can download the free checklist at ${BUSINESS.site}/airbnb-turnover.
 

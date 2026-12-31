@@ -17,6 +17,8 @@ import {
   val,
 } from "./layout";
 
+import { bookingReference } from "@/lib/booking-reference";
+
 export type Rendered = { subject: string; html: string };
 
 /* ---------------------------- BOOKINGS ---------------------------- */
@@ -40,6 +42,7 @@ export type BookingDetails = {
 
 function bookingRows(b: BookingDetails) {
   return kvTable([
+    ...(isBlank(b.id) ? [] : ([["Booking reference", bookingReference(b.id)]] as [string, string][])),
     ["Service", val(b.service, "To be confirmed")],
     ["Frequency", val(b.frequency, "To be confirmed")],
     [
@@ -58,7 +61,7 @@ function bookingRows(b: BookingDetails) {
     ["Preferred day", val(b.preferredDay, "Flexible — we'll suggest times")],
     ["Preferred time", val(b.preferredTime, "Flexible — we'll suggest times")],
     ["Notes", val(b.notes, "None added")],
-    ["Estimate", val(b.estimate, "We'll confirm on the call")],
+    ["Price", val(b.estimate, "We'll confirm on the call")],
   ]);
 }
 
@@ -73,6 +76,7 @@ export function bookingConfirmationCustomer(b: BookingDetails, planitCode?: stri
     ${nextSteps([
       { title: "We confirm your details (within 1 business hour)", detail: `An Astro Maids coordinator reviews your request and ${isBlank(b.phone) ? "emails you" : `texts <strong>${esc(val(b.phone))}</strong>`} to lock in an exact arrival window.` },
       { title: "You get a written confirmation", detail: "Final flat-rate price, arrival window, and your cleaner's name — in writing, before anyone shows up." },
+      { title: "A reminder closer to the date", detail: "We send a reminder before your visit so the day never sneaks up on you." },
       { title: "Cleaning day", detail: "Your Dallas crew arrives with every supply needed. No prep required — you just unlock the door." },
       { title: "Your 24-hour guarantee window opens", detail: "Payment is due the day of service. If anything falls short, tell us within 24 hours and we re-clean it free." },
     ])}
@@ -80,7 +84,7 @@ export function bookingConfirmationCustomer(b: BookingDetails, planitCode?: stri
     ${callout("Founder rate", `Our grand opening is <strong>February 1, 2027</strong>. As one of our first 100 clients, you get <strong>15% off every cleaning, for life</strong>.`, "success")}
     ${planitPerkBlock(planitCode)}
     ${paragraph(`Something look wrong? Just reply to this email or call <a href="tel:${esc(SITE.phone.replace(/[^0-9+]/g, ""))}" style="color:${BRAND.forest};">${esc(SITE.phone)}</a> and we'll fix it.`)}
-    ${referenceLine(b.id)}
+    ${referenceLine(isBlank(b.id) ? b.id : bookingReference(b.id))}
   `;
   return {
     subject: `We got your Astro Maids request 🤍 — confirming within one business hour`,
@@ -225,7 +229,7 @@ export function airbnbTurnoverConfirmation(b: BookingDetails, checkoutTime?: str
     ${paragraph(`We'll email you at each milestone — no wondering where things stand.`)}
     ${timeline(steps)}
     ${callout("Same-day turnover promise", `We arrive within 15 minutes of guest checkout${isBlank(checkoutTime) ? "" : ` (${esc(val(checkoutTime))})`} and finish before the next check-in window. Photos of the finished space land in your inbox.`, "success")}
-    ${referenceLine(b.id)}
+    ${referenceLine(isBlank(b.id) ? b.id : bookingReference(b.id))}
   `;
   return {
     subject: `🏝️ Your Airbnb turnover is booked with Astro Maids`,

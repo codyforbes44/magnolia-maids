@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import type { ServiceKey } from "@/lib/pricing";
 import { SERVICE_RATES, bandForSqft, quoteVisit, serviceLabel, sqftLabel } from "@/lib/pricing";
+import { bookingConfirmationMessage, bookingReference } from "@/lib/booking-reference";
 import { TIME_SLOTS, checkDate, slotsForDate, slotLabel } from "@/lib/availability";
 
 const CORS = {
@@ -146,7 +147,7 @@ export const Route = createFileRoute("/api/public/agent/book")({
                 `Home: ${d.bedrooms} bd / ${d.bathrooms} ba${sqftBand ? ` · ${sqftLabel(sqftBand)}` : ""} · ${d.frequency}`,
                 `Estimate: $${estimate.total}`,
                 d.notes ? `Notes: ${d.notes}` : null,
-                `Ref: ${saved.id}`,
+                `Ref: ${bookingReference(saved.id)} (${saved.id})`,
               ]
                 .filter(Boolean)
                 .join("\n"),
@@ -158,6 +159,8 @@ export const Route = createFileRoute("/api/public/agent/book")({
           }
         }
 
+        const reference = bookingReference(saved.id);
+        let emailSent = false;
         try {
           const { sendResendEmail, NOTIFY_EMAIL } = await import("@/lib/resend.server");
           const { bookingConfirmationCustomer, bookingNotificationAdmin } = await import("@/lib/email/templates");
@@ -174,11 +177,13 @@ export const Route = createFileRoute("/api/public/agent/book")({
             preferredDay: d.date,
             preferredTime: window,
             notes: d.notes || null,
+            sqft: sqftBand ? sqftLabel(sqftBand) : null,
+            estimate: `$${estimate.total} per visit (founding-member rate)`,
           };
           const { loadPlanitCode } = await import("@/lib/partners.server");
           const customer = bookingConfirmationCustomer(details, await loadPlanitCode());
           const admin = bookingNotificationAdmin(details);
-          await Promise.all([
+          const [customerResult] = await Promise.all([
             sendResendEmail({
               to: d.email,
               subject: customer.subject,
@@ -195,21 +200,35 @@ export const Route = createFileRoute("/api/public/agent/book")({
               relatedId: saved.id,
             }),
           ]);
+          emailSent = customerResult.sent === true;
         } catch (e) {
           console.error("[agent/book] email failed", e);
         }
+        const confirmation = bookingConfirmationMessage({
+          reference,
+          price: estimate.total,
+          service: serviceLabel(d.service),
+          date: d.date,
+          window,
+          email: d.email,
+          emailSent,
+        });
 
         return Response.json(
           {
             ok: true,
-            reference: saved.id,
+            reference,
+            booking_id: saved.id,
+            price: `$${estimate.total}`,
+            email_sent: emailSent,
+            next_steps: confirmation.nextSteps,
             date: d.date,
             window,
             service: serviceLabel(d.service),
             estimate: `$${estimate.total}`,
             calendar_event: Boolean(calendarLink),
             calendarLink,
-            say: `You're on the schedule for ${d.date}, ${window}. I emailed the confirmation to ${d.email} and the office will confirm within one business hour.`,
+            say: confirmation.say,
           },
           { status: 200, headers: CORS },
         );

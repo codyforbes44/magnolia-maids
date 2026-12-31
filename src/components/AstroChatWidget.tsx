@@ -9,6 +9,9 @@ import { CAPTION_MAX_HOLD_MS, avatarWarningDelayMs, maggieStatus, shouldHoldCapt
 import { useMaggieImages } from "@/lib/maggie-images";
 import { buildAgentKnowledge, FIRST_MESSAGE_TEXT, FIRST_MESSAGE_VOICE } from "@/agents/knowledge";
 
+/** How long the browser's microphone question may go unanswered before we explain it. */
+const MIC_PROMPT_NOTICE_MS = 6_000;
+
 const AGENT_ID = "agent_0001kygbk76rfwxrf6bef7z6xf1t";
 
 /** Keeps the ElevenLabs agent in sync with the app's live pricing & offerings. */
@@ -71,6 +74,14 @@ function AstroChatWidgetInner({ initialOpen, initialExpanded, variant }: Require
   const [mode, setMode] = useState<"idle" | "voice" | "text">("idle");
   const [switching, setSwitching] = useState(false);
   const [avatarLoading, setAvatarLoading] = useState(false);
+  /** The browser has not answered the microphone request yet. */
+  const [micWaiting, setMicWaiting] = useState(false);
+  /** Video could not start; the conversation carries on by voice. */
+  const [videoNotice, setVideoNotice] = useState(false);
+  /** Bumped on every start and cancel so an abandoned start can tell it is stale. */
+  const startAttemptRef = useRef(0);
+  const startingRef = useRef(false);
+  const micTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const messagesRef = useRef<ChatMsg[]>([]);
   const [liveHeard, setLiveHeard] = useState("");
   /** Messages typed before the session finished connecting; flushed on connect. */
@@ -292,22 +303,51 @@ function AstroChatWidgetInner({ initialOpen, initialExpanded, variant }: Require
     }
   };
 
+  /** Abandons a start that is still waiting (on the microphone or the video). */
+  const cancelStart = () => {
+    startAttemptRef.current++;
+    startingRef.current = false;
+    clearTimeout(micTimerRef.current);
+    setMicWaiting(false);
+    setAvatarLoading(false);
+  };
+
   const startVoice = useCallback(async (resume = false) => {
+    if (startingRef.current) return; // one start at a time, however often the button is pressed
+    startingRef.current = true;
+    const attempt = ++startAttemptRef.current;
+    const stale = () => attempt !== startAttemptRef.current;
+    // Show "Connecting…" at once, before the browser is asked for anything.
+    setAvatarLoading(true);
+    setMicWaiting(false);
+    setVideoNotice(false);
+    setHadVideo(false);
+    setVideoUnavailable(false);
+    // Miya's face starts connecting straight away, alongside the microphone request.
+    const avatarReady = LIVE_AVATAR_ENABLED ? avatar.start({ buffer: true }) : Promise.resolve(false);
+    clearTimeout(micTimerRef.current);
+    micTimerRef.current = setTimeout(() => {
+      if (!stale()) setMicWaiting(true);
+    }, MIC_PROMPT_NOTICE_MS);
     try {
-      await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!navigator.mediaDevices?.getUserMedia) throw new Error("This browser has no microphone support");
+      const probe = await navigator.mediaDevices.getUserMedia({ audio: true });
+      // Only the permission was needed; the conversation opens its own microphone.
+      probe.getTracks().forEach((t) => t.stop());
     } catch (e) {
       console.error(e);
+      if (stale()) return;
+      cancelStart();
+      avatar.stop();
       pushAgent("I need microphone access to chat by voice. You can also type below!");
       await startText(resume);
       return;
     }
+    clearTimeout(micTimerRef.current);
+    if (stale()) return;
+    setMicWaiting(false);
     try {
-      setHadVideo(false);
-      setVideoUnavailable(false);
       resumePendingRef.current = resume;
-      // Miya's face and voice connect together; her first words wait for the face.
-      setAvatarLoading(LIVE_AVATAR_ENABLED);
-      const avatarReady = LIVE_AVATAR_ENABLED ? avatar.start({ buffer: true }) : Promise.resolve(false);
       conversation.startSession({
         agentId: AGENT_ID,
         // The avatar needs Miya's raw audio, which only the WebSocket link exposes.
@@ -318,16 +358,22 @@ function AstroChatWidgetInner({ initialOpen, initialExpanded, variant }: Require
       window.__lovableEvents?.track?.("project.miya_voice_started", { surface: variant });
       void startLiveTranscription();
       const withAvatar = await avatarReady;
+      if (stale()) return;
       setAvatarLoading(false);
-      // If the avatar couldn't load, carry on with voice only.
+      // If the avatar couldn't load, carry on with voice only and say so.
       applyVoiceVolume();
       if (withAvatar) setHadVideo(true);
-      else releaseHeldCaptions();
+      else {
+        releaseHeldCaptions();
+        if (LIVE_AVATAR_ENABLED) setVideoNotice(true);
+      }
     } catch (e) {
       console.error(e);
       setAvatarLoading(false);
       avatar.stop();
       pushAgent("I couldn't start the conversation. Please try again, or type below!");
+    } finally {
+      if (!stale()) startingRef.current = false;
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [conversation, startLiveTranscription, avatar, variant]);
@@ -338,12 +384,15 @@ function AstroChatWidgetInner({ initialOpen, initialExpanded, variant }: Require
     const ok = await avatar.start({ buffer: false });
     setAvatarLoading(false);
     applyVoiceVolume();
+    setVideoNotice(!ok);
     if (ok) setHadVideo(true);
     else setVideoUnavailable(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [avatar]);
 
   const stopAvatar = useCallback(() => {
+    cancelStart();
+    setVideoNotice(false);
     dropHeldCaptions();
     setCaption("");
     setAvatarLoading(false);
@@ -447,6 +496,7 @@ function AstroChatWidgetInner({ initialOpen, initialExpanded, variant }: Require
     if (!preset) setInput("");
     // Typing before picking Talk/Chat starts a text session automatically.
     if (mode === "idle") {
+      if (startingRef.current) stopAvatar();
       pendingRef.current.push(t);
       void startText();
       return;
@@ -563,7 +613,10 @@ function AstroChatWidgetInner({ initialOpen, initialExpanded, variant }: Require
               {LIVE_AVATAR_ENABLED ? <Video className="h-4 w-4" /> : <Mic className="h-4 w-4" />} {avatarLoading ? "Connecting…" : "Talk to Miya"}
             </button>
             <button
-              onClick={() => void startText()}
+              onClick={() => {
+                if (startingRef.current) stopAvatar();
+                void startText();
+              }}
               className={`flex items-center justify-center gap-2 rounded-full bg-brand-band font-bold text-primary-foreground hover:opacity-90 ${big ? "min-h-12 px-4 py-3.5 text-base" : "px-3 py-2.5 text-sm"}`}
             >
               <Sparkles className="h-4 w-4" /> {big ? "Type instead" : "Chat"}
@@ -583,6 +636,27 @@ function AstroChatWidgetInner({ initialOpen, initialExpanded, variant }: Require
               </button>
             ))}
           </div>
+        )}
+
+        {micWaiting && (
+          <div role="status" className="mb-2 mt-2 rounded-2xl border border-primary/30 bg-primary/5 p-3 text-sm text-slate-800">
+            <p>Allow the microphone in your browser's address bar to talk with Miya — or type instead.</p>
+            <button
+              onClick={() => {
+                stopAvatar();
+                void startVoice();
+              }}
+              className="mt-2 min-h-11 rounded-full bg-accent px-4 text-sm font-bold text-primary-foreground hover:opacity-90"
+            >
+              Try again
+            </button>
+          </div>
+        )}
+
+        {videoNotice && mode === "voice" && !videoOn && (
+          <p role="status" className="mb-2 rounded-2xl bg-slate-100 px-3 py-2 text-center text-xs font-medium text-slate-700">
+            Live video isn't available right now — we're continuing by voice.
+          </p>
         )}
 
         {LIVE_AVATAR_ENABLED && mode === "voice" && !videoOn && !videoUnavailable && connected && (

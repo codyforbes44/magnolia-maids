@@ -25,6 +25,8 @@ const bookingSchema = z.object({
   bedrooms: z.string().min(1).max(20),
   bathrooms: z.string().min(1).max(20),
   sqft: z.string().trim().max(40).optional().or(z.literal("")),
+  sqftKey: z.string().trim().max(10).optional(),
+  addons: z.array(z.string().trim().max(30)).max(10).optional(),
   service: z.string().min(1).max(80),
   frequency: z.string().min(1).max(40),
   preferredDay: z.string().max(20).optional().or(z.literal("")),
@@ -36,6 +38,25 @@ const bookingSchema = z.object({
 });
 
 export type BookingInput = z.infer<typeof bookingSchema>;
+
+/** The founding-member total for what was booked, from the shared price calculation. */
+async function bookingEstimate(data: BookingInput): Promise<string | null> {
+  const { SERVICE_RATES, FREQUENCY_RATES, getSqftBand, quoteVisit } = await import("./pricing");
+  const service = SERVICE_RATES.find((r) => r.key === data.service);
+  const frequency = FREQUENCY_RATES.find((f) => f.key === data.frequency);
+  const bedrooms = /studio/i.test(data.bedrooms) ? 0 : Number.parseFloat(data.bedrooms);
+  const bathrooms = Number.parseFloat(data.bathrooms);
+  if (!service || !frequency || !Number.isFinite(bedrooms) || !Number.isFinite(bathrooms)) return null;
+  const quote = quoteVisit({
+    service: service.key,
+    frequency: service.recurring ? frequency.key : "One-time",
+    bedrooms,
+    bathrooms,
+    sqft: getSqftBand(data.sqftKey)?.key ?? null,
+    addons: data.addons ?? [],
+  });
+  return `$${quote.total} per visit (founding-member rate)`;
+}
 
 export const submitBooking = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => bookingSchema.parse(data))
@@ -100,6 +121,7 @@ export const submitBooking = createServerFn({ method: "POST" })
       preferredDay: data.preferredDay || null,
       preferredTime: data.preferredTime || null,
       notes: data.notes || null,
+      estimate: await bookingEstimate(data),
     };
     const isTurnover = /airbnb|turnover/i.test(data.service);
     // Persist the checkbox opt-in centrally so every later channel honors it.
